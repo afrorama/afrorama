@@ -157,7 +157,9 @@
       try {
         const fmtRes = await fetch('https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/format-listing', {
           method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
+          // apikey is required: without it the Supabase gateway returns 401
+          // and every direct post silently falls back to the raw text.
+          headers: { 'Content-Type': 'application/json', 'apikey': typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '' },
           body: JSON.stringify({
             title:        jobData.title,
             organisation: jobData.organisation,
