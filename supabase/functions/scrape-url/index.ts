@@ -40,7 +40,7 @@ function stripHtml(html: string): string {
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (req.method !== 'POST') return Response.json({ error: 'POST only' }, { status: 405, headers: CORS });
-  if (!isAdmin(req)) return Response.json({ error: 'Unauthorized' }, { status: 401, headers: CORS });
+  if (!(await isAdmin(req))) return Response.json({ error: 'Unauthorized' }, { status: 401, headers: CORS });
 
   try {
     const { url } = await req.json();
@@ -62,7 +62,7 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'ANTHROPIC_API_KEY not configured.' }, { status: 500, headers: CORS });
     }
 
-    const prompt = `You are extracting structured job-posting data for Afrorama, Africa's social impact job board. Read the page text below (scraped from ${url}) and extract the role details.
+    const prompt = `You are extracting structured job-posting data for afrorama, Africa's social impact job board. Read the page text below (scraped from ${url}) and extract the role details.
 
 Return STRICT JSON only, no markdown, matching this exact shape:
 {

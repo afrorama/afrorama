@@ -12,10 +12,10 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment confirmed | Afrorama</title>
+  <title>Payment confirmed | afrorama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/post.css">
   <style>
@@ -29,29 +29,27 @@
     }
     .success-card {
       background: var(--white);
-      border: 2.5px solid var(--dark);
+      border: 1px solid var(--line);
       border-radius: var(--radius-xl);
       max-width: 520px; width: 100%;
-      box-shadow: 8px 8px 0 var(--dark);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
     }
     .success-card-head {
-      background: var(--green-dk);
-      background-image: radial-gradient(circle, rgba(255,255,255,.08) 2px, transparent 2px);
+      background: var(--cream);
       background-size: 18px 18px;
       padding: 36px 28px; text-align: center;
     }
     .success-card-head .s-eyebrow {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: .85rem; letter-spacing: .2em; text-transform: uppercase;
-      color: rgba(255,228,0,.65); margin-bottom: 10px; display: block;
-    }
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: .875rem; letter-spacing: -0.01em; text-transform: none;
+      color: var(--dark-2); margin-bottom: 10px; display: block; font-weight: 700;}
     .success-card-head h1 {
-      font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: clamp(2.5rem, 7vw, 5rem);
-      font-weight: 400; letter-spacing: .04em; text-transform: uppercase;
-      color: var(--yellow);
-      text-shadow: 3px 3px 0 var(--dark), 5px 5px 0 rgba(0,0,0,.2);
+      font-weight: 700; letter-spacing: -0.01em; text-transform: none;
+      color: var(--dark);
+      text-shadow: none;
       line-height: 1;
     }
     .success-card-body { padding: 32px 28px; }
@@ -59,26 +57,26 @@
     .success-actions { display: flex; flex-direction: column; gap: 10px; }
     .calendly-box {
       background: var(--yellow);
-      border: 2.5px solid var(--dark);
+      border: 1px solid var(--line);
       border-radius: var(--radius-lg);
       padding: 20px;
-      box-shadow: 4px 4px 0 var(--dark);
+      box-shadow: var(--shadow-card);
       text-align: center; margin-bottom: 20px;
     }
     .calendly-box h4 {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 1.3rem; letter-spacing: .04em; text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .calendly-box p { font-size: .84rem; color: rgba(28,29,28,.65); margin-bottom: 14px; }
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.25rem; letter-spacing: -0.01em; text-transform: none;
+      margin-bottom: 6px; font-weight: 700;}
+    .calendly-box p { font-size: .875rem; color: rgba(28,29,28,.65); margin-bottom: 14px; }
   </style>
+  <meta name="robots" content="noindex, follow">
 </head>
 <body>
 
 <nav class="nav" id="main-nav" role="navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/">
+      <img src="assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
   </div>
@@ -113,44 +111,43 @@
   const { getUser, getProfile, upsertProfile } = window.AfroramaAuth;
 
   const CONFIGS = {
-    membership: {
-      heading: 'Welcome!',
-      intro:   'Your membership to the Afrorama Lab is now active. You now have access to unlimited No Wahala CV Boosts!',
-      actions: [
-        { href: 'profile.html',     label: 'Go to my profile', cls: 'btn-primary' },
-        { href: 'cv-analyser.html', label: 'Boost my CV',      cls: 'btn-yellow'  },
-      ],
-    },
     cv_boost: {
       heading: 'Boost unlocked!',
       intro:   'You now have one additional CV analysis. Head back to the No Wahala CV Booster, upload your updated CV and track your progress.',
       actions: [
-        { href: 'cv-analyser.html',  label: 'Boost my CV now', cls: 'btn-primary' },
-        { href: 'opportunities.html',label: 'Browse opportunities', cls: 'btn-outline' },
+        { href: '/cv-analyser',  label: 'Boost my CV now', cls: 'btn-primary' },
+        { href: '/opportunities',label: 'Browse opportunities', cls: 'btn-outline' },
       ],
     },
     office_hours: {
       heading: 'Session booked!',
-      intro:   'Your $49 payment is confirmed. Book your 30-minute Office Hours session with the Afrorama team using the link below.',
+      intro:   'Your $49 payment is confirmed. Book your 30-minute Office Hours session with the afrorama team using the link below.',
       calendly: true,
       actions: [
-        { href: 'opportunities.html', label: 'Browse opportunities', cls: 'btn-outline' },
-        { href: 'profile.html',       label: 'My profile',           cls: 'btn-secondary' },
+        { href: '/opportunities', label: 'Browse opportunities', cls: 'btn-outline' },
+        { href: '/profile',       label: 'My profile',           cls: 'btn-secondary' },
       ],
     },
     job_listing: {
       heading: 'Listing live!',
       intro:   'Your job listing payment is confirmed and your opportunity is now visible to thousands of Africa-focused professionals. It will automatically expire after 30 days or on your deadline date.',
       actions: [
-        { href: 'opportunities.html', label: 'View listings', cls: 'btn-primary' },
-        { href: 'post.html',          label: 'Post another', cls: 'btn-outline'  },
+        { href: '/opportunities', label: 'View listings', cls: 'btn-primary' },
+        { href: '/post',          label: 'Post another', cls: 'btn-outline'  },
+      ],
+    },
+    sponsor_month: {
+      heading: 'Thank you!',
+      intro:   'Your payment for a sponsored card is confirmed. We check every card by hand, usually within one working day, and we will email you as soon as it is approved. It goes live on the start date you chose.',
+      actions: [
+        { href: '/opportunities', label: 'See the job list', cls: 'btn-primary' },
       ],
     },
     unknown: {
       heading: 'Payment confirmed!',
       intro:   'Thank you for your payment. Your account has been updated.',
       actions: [
-        { href: 'index.html', label: 'Go home', cls: 'btn-primary' },
+        { href: '/', label: 'Go home', cls: 'btn-primary' },
       ],
     },
   };

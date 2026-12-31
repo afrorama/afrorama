@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://www.afrorama.org/sitemap.xml
 Sitemap: https://www.afrorama.org/sitemap-jobs.xml
+Sitemap: https://www.afrorama.org/sitemap-employers.xml

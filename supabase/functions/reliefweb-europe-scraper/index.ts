@@ -19,6 +19,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
 import { extractApplyUrl, findAfricanCountriesInText } from '../_shared/reliefweb.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -167,7 +168,7 @@ async function formatDescription(bodyText: string, title: string, org: string): 
   if (!apiKey || !bodyText || bodyText.length < 80) {
     return { description: fallbackDesc(bodyText, org), salary: 'See listing' };
   }
-  const prompt = `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.
+  const prompt = `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.
 
 Task 1 — Write exactly 5 bullet points:
 - Bullet 1: what the role is actually about (from the opening/overview)
@@ -211,7 +212,9 @@ SALARY: [salary or none]`;
   }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   const pass = new URL(req.url).searchParams.get('pass') || 'all';
   console.log(`[reliefweb-europe-scraper] Starting… pass=${pass}`);
 

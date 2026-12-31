@@ -1,4 +1,4 @@
-/* ===== AFRORAMA AUTH HELPERS =====
+/* ===== afrorama AUTH HELPERS =====
  * Wraps Supabase auth with a localStorage demo fallback.
  * When SUPABASE_URL is configured, real auth is used.
  * In demo mode, auth state is stored in localStorage.
@@ -83,7 +83,7 @@
   async function signOut() {
     clearDemoUser();
     if (!isDemoMode()) await getSupabase()?.auth.signOut();
-    window.location.href = 'index.html';
+    window.location.href = '/';
   }
 
   async function getUser() {
@@ -97,7 +97,7 @@
   async function requireAuth(redirectTo) {
     const user = await getUser();
     if (!user) {
-      window.location.href = (redirectTo || 'auth.html') + '?next=' + encodeURIComponent(window.location.pathname);
+      window.location.href = (redirectTo || '/auth') + '?next=' + encodeURIComponent(window.location.pathname);
       return null;
     }
     return user;
@@ -304,7 +304,7 @@
   async function requireCompleteProfile(userId) {
     const complete = await isProfileComplete(userId);
     if (!complete) {
-      window.location.href = 'profile.html?setup=1';
+      window.location.href = '/profile?setup=1';
       return false;
     }
     return true;

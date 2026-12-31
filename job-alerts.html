@@ -11,603 +11,411 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Alerts | Afrorama</title>
-  <meta name="description" content="Get social impact job alerts for Africa straight to your inbox. Filter by sector, region, and type — free.">
+  <title>Job alerts | afrorama</title>
+  <meta name="description" content="Free email alerts for social impact jobs, internships, consultancies and fellowships in Africa. Choose the type, region and sector. Weekly or daily.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.afrorama.org/job-alerts">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <style>
-    /* ── Page layout ── */
-    .alerts-hero {
-      background: #1a1a1a;
-      padding: 64px 24px 56px;
-      text-align: center;
-    }
-    .alerts-hero-eyebrow {
-      font-size: .72rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #FFE400;
-      margin-bottom: 14px;
-    }
-    .alerts-hero h1 {
-      font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-      font-size: clamp(2.4rem, 7vw, 4.2rem);
-      font-weight: 400;
-      letter-spacing: .03em;
-      color: #fff;
-      line-height: 1.05;
-      max-width: 640px;
-      margin: 0 auto 18px;
-    }
-    .alerts-hero h1 span { color: #FFE400; }
-    .alerts-hero p {
-      font-size: .95rem;
-      color: rgba(255,255,255,.55);
-      max-width: 400px;
-      margin: 0 auto;
-      line-height: 1.6;
-    }
+    .ja { background: var(--white); padding: clamp(28px, 5vh, 56px) 24px clamp(32px, 6vh, 64px); }
+    .ja-grid { max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+    body:has(#main-nav) #ja-h { font-size: clamp(2.2rem, 4vw, 3.5rem) !important; line-height: 1.08; margin: 0 0 18px; }
+    .ja-lead { font-size: var(--text-lg); line-height: 1.6; color: var(--dark-2); margin: 0 0 22px; max-width: 34em; }
+    .ja-points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .ja-points li { position: relative; padding-left: 28px; line-height: 1.5; color: var(--dark-2); }
+    .ja-points li::before { content: ""; position: absolute; left: 0; top: .35em; width: 16px; height: 16px; border-radius: 50%; background: var(--yellow); box-shadow: inset 0 0 0 4px #FFF7A8; }
+    .ja-points strong { color: var(--dark); }
 
-    /* ── Form section ── */
-    .alerts-section {
-      background: #F6F5F2;
-      padding: 48px 24px 72px;
-    }
-    .alerts-card {
-      background: #fff;
-      border: 2.5px solid #1a1a1a;
-      border-radius: 20px;
-      max-width: 620px;
-      margin: 0 auto;
-      box-shadow: 6px 6px 0 #1a1a1a;
-      overflow: hidden;
-    }
+    .ja-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow-card); padding: 24px 26px; }
+    .ja-set { border: 0; padding: 0; margin: 0 0 16px; min-width: 0; }
+    .ja-set legend { font-weight: 700; font-size: var(--text-sm); margin-bottom: 8px; padding: 0; }
+    .ja-opt { font-weight: 400; color: var(--gray-dark); margin-left: 6px; }
+    .ja-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .ja-chips label { position: relative; display: inline-flex; }
+    .ja-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .ja-chips label > span { display: inline-block; padding: 7px 14px; border: 1px solid var(--line-strong); border-radius: 100px; font-size: var(--text-sm); font-weight: 600; background: #fff; cursor: pointer; line-height: 1.3; }
+    .ja-chips label > span:hover { border-color: var(--dark); }
+    .ja-chips input:checked + span { background: var(--yellow); border-color: var(--dark); }
+    .ja-chips input:focus-visible + span { outline: 3px solid var(--dark); outline-offset: 2px; }
+    /* Type chips use the same colours as the job labels */
+    .ja-chips input:checked + .t-jobs        { background: #E6EFFA; color: #1B4A80; border-color: #1B4A80; }
+    .ja-chips input:checked + .t-internship  { background: #E4F3E8; color: #1E5B30; border-color: #1E5B30; }
+    .ja-chips input:checked + .t-consultancy { background: #EFE8F8; color: #4A2D80; border-color: #4A2D80; }
+    .ja-chips input:checked + .t-capacity    { background: #FCEADF; color: #84380F; border-color: #84380F; }
+    .ja-chips-sm label > span { padding: 5px 12px; font-size: .8125rem; }
 
-    /* ── Card sections ── */
-    .form-block {
-      padding: 24px 28px;
-      border-bottom: 2px solid #F6F5F2;
-    }
-    .form-block:last-of-type { border-bottom: none; }
-    .form-block-title {
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-      color: #888;
-      margin-bottom: 14px;
-    }
+    .ja-country-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+    .ja-country-select { padding: 6px 12px; border: 1px dashed var(--line-strong); border-radius: 100px; background: #fff; font: inherit; font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+    .ja-picked { list-style: none; display: contents; }
+    .ja-picked li { display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px 5px 12px; border-radius: 100px; background: var(--yellow); border: 1px solid var(--dark); font-size: var(--text-sm); font-weight: 600; }
+    .ja-picked button { border: 0; background: transparent; width: 24px; height: 24px; border-radius: 50%; cursor: pointer; font-size: 1rem; line-height: 1; color: var(--dark); }
+    .ja-picked button:hover { background: rgba(0,0,0,.08); }
+    .ja-more { border: 1px solid var(--line); border-radius: 12px; }
+    .ja-more summary { list-style: none; cursor: pointer; padding: 9px 14px; display: flex; justify-content: space-between; gap: 12px; font-size: var(--text-sm); }
+    .ja-more summary::-webkit-details-marker { display: none; }
+    .ja-more summary:focus-visible { outline: 3px solid var(--dark); outline-offset: 2px; border-radius: 12px; }
+    .ja-change { font-weight: 700; text-decoration: underline; }
+    .ja-more[open] .ja-change { text-decoration: none; }
+    .ja-more .ja-chips { padding: 4px 14px 14px; }
 
-    /* ── Pill checkboxes ── */
-    .pill-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .pill-grid.cols-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 7px;
-    }
-    @media (max-width: 500px) { .pill-grid.cols-2 { grid-template-columns: 1fr; } }
+    .ja-email { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px; }
+    .ja-email > label { display: block; font-weight: 700; font-size: var(--text-sm); margin-bottom: 8px; }
+    .ja-email-row { display: flex; gap: 10px; }
+    .ja-email-row input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 12px; font: inherit; }
+    .ja-email-row input:focus-visible { outline: 3px solid var(--dark); outline-offset: 1px; }
+    .ja-email-row .btn { white-space: nowrap; }
+    .ja-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .ja-msg:empty { display: none; }
+    .ja-msg { margin: 10px 0 0; font-size: var(--text-sm); font-weight: 600; }
+    .ja-msg.err { color: #B3261E; }
+    .ja-fine { margin: 10px 0 0; font-size: var(--text-xs); color: var(--gray-dark); }
+    .ja-fine a { color: inherit; }
 
-    .pill-label {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
-      border: 2px solid #e0e0e0;
-      border-radius: 100px;
-      cursor: pointer;
-      font-size: .83rem;
-      font-weight: 600;
-      color: #444;
-      transition: border-color .12s, background .12s, color .12s;
-      user-select: none;
-      white-space: nowrap;
-    }
-    .pill-label input[type=checkbox] { display: none; }
-    .pill-label:hover { border-color: #1a1a1a; }
-    .pill-label.checked {
-      background: #1a1a1a;
-      border-color: #1a1a1a;
-      color: #FFE400;
-    }
+    .ja-done { text-align: left; }
+    .ja-done:focus { outline: none; }
+    .ja-done h2 { font-size: var(--text-2xl); margin: 0 0 10px; }
+    .ja-done p { line-height: 1.6; color: var(--dark-2); margin: 0 0 20px; }
+    .ja-done-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    /* region pills with icon */
-    .pill-label .pill-icon { font-size: .9rem; }
-
-    /* ── Frequency toggle ── */
-    .freq-toggle {
-      display: flex;
-      gap: 10px;
+    @media (max-width: 860px) {
+      .ja-grid { grid-template-columns: minmax(0, 1fr); }
+      .ja-card { padding: 20px; }
     }
-    .freq-label {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 4px;
-      padding: 14px 16px;
-      border: 2px solid #e0e0e0;
-      border-radius: 12px;
-      cursor: pointer;
-      text-align: center;
-      transition: border-color .12s, background .12s;
-      user-select: none;
+    @media (max-width: 480px) {
+      .ja-email-row { flex-direction: column; }
+      .ja-email-row .btn { justify-content: center; }
     }
-    .freq-label input[type=radio] { display: none; }
-    .freq-label:hover { border-color: #1a1a1a; }
-    .freq-label.checked {
-      background: #FFE400;
-      border-color: #1a1a1a;
-    }
-    .freq-label .freq-name {
-      font-size: .88rem;
-      font-weight: 800;
-      color: #1a1a1a;
-    }
-    .freq-label .freq-hint {
-      font-size: .72rem;
-      color: #666;
-    }
-    .freq-label.checked .freq-hint { color: #555; }
-
-    /* ── Email / name inputs ── */
-    .input-group { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
-    .input-group input {
-      width: 100%;
-      padding: 12px 14px;
-      border: 2px solid #e0e0e0;
-      border-radius: 10px;
-      font-size: .9rem;
-      font-family: inherit;
-      outline: none;
-      transition: border-color .12s;
-      box-sizing: border-box;
-    }
-    .input-group input:focus { border-color: #1a1a1a; }
-    .input-group input.error { border-color: #E5243B; }
-
-    .btn-subscribe {
-      width: 100%;
-      margin-top: 4px;
-      padding: 14px;
-      background: #FFE400;
-      color: #1a1a1a;
-      font-weight: 800;
-      font-size: 1rem;
-      font-family: inherit;
-      border: 2.5px solid #1a1a1a;
-      border-radius: 100px;
-      cursor: pointer;
-      box-shadow: 3px 3px 0 #1a1a1a;
-      transition: transform .1s, box-shadow .1s;
-    }
-    .btn-subscribe:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #1a1a1a; }
-    .btn-subscribe:active { transform: translate(1px,1px); box-shadow: 2px 2px 0 #1a1a1a; }
-    .btn-subscribe:disabled { opacity: .6; pointer-events: none; }
-
-    /* ── Fine print ── */
-    .form-fine { font-size: .72rem; color: #aaa; text-align: center; margin-top: 12px; line-height: 1.5; }
-
-    /* ── Success / error states ── */
-    .form-msg {
-      display: none;
-      padding: 14px 20px;
-      border-radius: 10px;
-      font-size: .87rem;
-      font-weight: 600;
-      margin-top: 12px;
-      text-align: center;
-    }
-    .form-msg.success { background: #e8f7f0; color: #1a7a4a; border: 1.5px solid #c0e8d0; display: block; }
-    .form-msg.error   { background: #fef2f2; color: #c0392b; border: 1.5px solid #f5c6c6; display: block; }
-
-    /* ── Unsubscribe confirmation page ── */
-    .unsub-wrap {
-      display: none;
-      min-height: calc(100vh - 64px);
-      align-items: center;
-      justify-content: center;
-      padding: 48px 24px;
-      background: #F6F5F2;
-    }
-    .unsub-wrap.visible { display: flex; }
-    .unsub-card {
-      background: #fff;
-      border: 2.5px solid #1a1a1a;
-      border-radius: 20px;
-      max-width: 420px;
-      width: 100%;
-      box-shadow: 6px 6px 0 #1a1a1a;
-      padding: 36px 28px;
-      text-align: center;
-    }
-    .unsub-card h2 {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: .04em;
-      color: #1a1a1a;
-      margin-bottom: 10px;
-    }
-    .unsub-card p { font-size: .9rem; color: #666; line-height: 1.6; margin-bottom: 20px; }
   </style>
+  <meta property="og:image" content="https://www.afrorama.org/assets/hero.jpg">
 </head>
 <body>
 
-<nav class="nav" id="main-nav" role="navigation">
+<nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/" aria-label="afrorama home">
+      <img src="/assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="cv-analyser.html">No Wahala CV</a></li>
-      <li><a href="salary.html">Salary</a></li>
+      <li><a href="/opportunities">Find opportunities</a></li>
+      <li><a href="/career-explorer">Find your path</a></li>
+      <li><a href="/cv-analyser">Prepare your CV</a></li>
+      <li><a href="/salary">Compare salaries</a></li>
     </ul>
-    <div class="nav-cta-group"></div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="nav-cta-group">
+      <a href="/post" class="btn btn-primary btn-sm">Post a role</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="nav-mobile-menu" id="nav-mobile-menu">
-  <a href="opportunities.html">Opportunities</a>
-  <a href="cv-analyser.html">No Wahala CV Booster</a>
-  <a href="salary.html">Salary</a>
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Mobile menu">
+  <a href="/opportunities">Find opportunities</a>
+  <a href="/career-explorer">Find your path</a>
+  <a href="/cv-analyser">Prepare your CV</a>
+  <a href="/salary">Compare salaries</a>
+  <a href="/post" class="btn btn-primary">Post a role</a>
 </div>
 
-<!-- ── UNSUBSCRIBE VIEW (shown when ?unsubscribe= is in URL) ── -->
-<div class="unsub-wrap" id="unsub-view">
-  <div class="unsub-card">
-    <h2 id="unsub-heading">Unsubscribing…</h2>
-    <p id="unsub-msg">Please wait.</p>
-    <a href="/" class="btn btn-outline" style="display:inline-block;">Back to Afrorama</a>
+<main id="main-content" class="ja">
+  <div class="ja-grid">
+
+    <section class="ja-intro" aria-labelledby="ja-h">
+      <h1 id="ja-h">Social impact jobs in Africa, sent to your <span class="hl">inbox</span></h1>
+      <p class="ja-lead">Pick what you're looking for and we'll email you the new roles that match. It's free, and you can stop any time.</p>
+      <ul class="ja-points">
+        <li><strong>Weekly on Mondays</strong>, or every morning if you prefer.</li>
+        <li><strong>Only roles based in Africa</strong> or open to remote work.</li>
+        <li><strong>No account needed.</strong> Just your email.</li>
+      </ul>
+    </section>
+
+    <!-- Sign-up form -->
+    <section class="ja-card" id="ja-form-card" aria-labelledby="ja-form-h">
+      <h2 id="ja-form-h" class="sr-only">Set up your job alerts</h2>
+      <form id="ja-form" novalidate>
+
+        <fieldset class="ja-set">
+          <legend>What are you looking for?</legend>
+          <div class="ja-chips" id="ja-types">
+            <label><input type="checkbox" value="jobs" checked><span class="t-jobs">Jobs</span></label>
+            <label><input type="checkbox" value="internship" checked><span class="t-internship">Internships &amp; volunteering</span></label>
+            <label><input type="checkbox" value="consultancy" checked><span class="t-consultancy">Consultancies</span></label>
+            <label><input type="checkbox" value="capacity" checked><span class="t-capacity">Fellowships &amp; funding</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="ja-set">
+          <legend>Where? <span class="ja-opt">Pick regions or countries, or leave blank for all of Africa</span></legend>
+          <div class="ja-chips" id="ja-regions">
+            <label><input type="checkbox" value="East Africa"><span>East</span></label>
+            <label><input type="checkbox" value="West Africa"><span>West</span></label>
+            <label><input type="checkbox" value="Southern Africa"><span>Southern</span></label>
+            <label><input type="checkbox" value="North Africa"><span>North</span></label>
+            <label><input type="checkbox" value="Central Africa"><span>Central</span></label>
+          </div>
+          <div class="ja-country-row">
+            <label class="sr-only" for="ja-country">Add a country</label>
+            <select id="ja-country" class="ja-country-select"><option value="">+ Add a country</option></select>
+            <ul class="ja-picked" id="ja-picked" aria-label="Countries you chose" role="list"></ul>
+          </div>
+        </fieldset>
+
+        <fieldset class="ja-set">
+          <legend>Which sectors? <span class="ja-opt">Leave blank for all sectors</span></legend>
+          <details class="ja-more" id="ja-sector-box">
+            <summary><span id="ja-sector-sum">All sectors</span> <span class="ja-change">Choose</span></summary>
+            <div class="ja-chips ja-chips-sm" id="ja-sectors"></div>
+          </details>
+        </fieldset>
+
+        <fieldset class="ja-set">
+          <legend>How often?</legend>
+          <div class="ja-chips" id="ja-freq">
+            <label><input type="radio" name="frequency" value="weekly" checked><span>Weekly, on Mondays</span></label>
+            <label><input type="radio" name="frequency" value="daily"><span>Every morning</span></label>
+          </div>
+        </fieldset>
+
+        <div class="ja-email">
+          <label for="ja-email">Your email</label>
+          <div class="ja-email-row">
+            <input id="ja-email" type="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="ja-msg">
+            <button class="btn btn-primary" type="submit" id="ja-submit">Get job alerts</button>
+          </div>
+          <!-- Only bots fill this in -->
+          <div class="ja-hp" aria-hidden="true"><label for="ja-website">Website</label><input id="ja-website" type="text" tabindex="-1" autocomplete="off"></div>
+          <p class="ja-msg" id="ja-msg" role="status" aria-live="polite"></p>
+          <p class="ja-fine">We'll send one email to confirm it's you. See our <a href="/privacy">privacy policy</a>.</p>
+        </div>
+      </form>
+    </section>
+
+    <!-- Shown after sign-up, after confirming, or after unsubscribing -->
+    <section class="ja-card ja-done" id="ja-done" hidden aria-labelledby="ja-done-h" tabindex="-1">
+      <h2 id="ja-done-h">Check your inbox</h2>
+      <p id="ja-done-text">We've sent you an email. Press the button in it to confirm your alerts.</p>
+      <div class="ja-done-actions" id="ja-done-actions">
+        <a class="btn btn-primary" href="/opportunities">Browse opportunities</a>
+        <a class="btn btn-outline" href="/job-alerts" id="ja-again">Change my choices</a>
+      </div>
+    </section>
+
   </div>
-</div>
+</main>
 
-<!-- ── MAIN SIGN-UP VIEW ── -->
-<div id="subscribe-view">
-
-<section class="alerts-hero">
-  <div class="alerts-hero-eyebrow">Free job alerts</div>
-  <h1>Africa's social impact jobs <span>to your inbox</span></h1>
-  <p>New opportunities filtered to match what you're looking for. No spam, unsubscribe anytime.</p>
-</section>
-
-<section class="alerts-section">
-  <div class="alerts-card">
-
-    <!-- TYPES -->
-    <div class="form-block">
-      <div class="form-block-title">What are you looking for?</div>
-      <div class="pill-grid" id="type-pills">
-        <label class="pill-label checked" data-type="jobs">
-          <input type="checkbox" value="jobs" checked>
-          <span class="pill-icon">💼</span> Jobs
-        </label>
-        <label class="pill-label checked" data-type="internship">
-          <input type="checkbox" value="internship" checked>
-          <span class="pill-icon">🌱</span> Internships
-        </label>
-        <label class="pill-label checked" data-type="consultancy">
-          <input type="checkbox" value="consultancy" checked>
-          <span class="pill-icon">🔬</span> Consultancies
-        </label>
-        <label class="pill-label checked" data-type="capacity">
-          <input type="checkbox" value="capacity" checked>
-          <span class="pill-icon">🚀</span> Capacity Building
-        </label>
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-signup">
+      <div class="footer-signup-text">
+        <h2>Social impact jobs in your inbox</h2>
+        <p>A free weekly email with new roles across Africa. Unsubscribe anytime.</p>
       </div>
+      <form class="footer-signup-form" data-footer-signup novalidate>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="footer-signup-msg" role="status" aria-live="polite"></p>
+      </form>
     </div>
-
-    <!-- REGIONS -->
-    <div class="form-block">
-      <div class="form-block-title">Where in Africa?</div>
-      <div class="pill-grid" id="region-pills">
-        <label class="pill-label" data-region="all">
-          <input type="checkbox" value="all">
-          🌍 All of Africa
-        </label>
-        <label class="pill-label" data-region="East Africa">
-          <input type="checkbox" value="East Africa">
-          East Africa
-        </label>
-        <label class="pill-label" data-region="West Africa">
-          <input type="checkbox" value="West Africa">
-          West Africa
-        </label>
-        <label class="pill-label" data-region="Southern Africa">
-          <input type="checkbox" value="Southern Africa">
-          Southern Africa
-        </label>
-        <label class="pill-label" data-region="North Africa">
-          <input type="checkbox" value="North Africa">
-          North Africa
-        </label>
-        <label class="pill-label" data-region="Central Africa">
-          <input type="checkbox" value="Central Africa">
-          Central Africa
-        </label>
-      </div>
-    </div>
-
-    <!-- SECTORS -->
-    <div class="form-block">
-      <div class="form-block-title">Which sectors? <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:.68rem;color:#bbb;">(leave blank for all)</span></div>
-      <div class="pill-grid cols-2" id="sector-pills">
-        <label class="pill-label" data-sector="Agriculture &amp; Food Security">
-          <input type="checkbox" value="Agriculture &amp; Food Security">Agriculture &amp; Food Security
-        </label>
-        <label class="pill-label" data-sector="Climate &amp; Environment">
-          <input type="checkbox" value="Climate &amp; Environment">Climate &amp; Environment
-        </label>
-        <label class="pill-label" data-sector="Education">
-          <input type="checkbox" value="Education">Education
-        </label>
-        <label class="pill-label" data-sector="Finance &amp; Economics">
-          <input type="checkbox" value="Finance &amp; Economics">Finance &amp; Economics
-        </label>
-        <label class="pill-label" data-sector="Gender &amp; Social Inclusion">
-          <input type="checkbox" value="Gender &amp; Social Inclusion">Gender &amp; Social Inclusion
-        </label>
-        <label class="pill-label" data-sector="Governance &amp; Public Policy">
-          <input type="checkbox" value="Governance &amp; Public Policy">Governance &amp; Public Policy
-        </label>
-        <label class="pill-label" data-sector="Health">
-          <input type="checkbox" value="Health">Health
-        </label>
-        <label class="pill-label" data-sector="Human Rights">
-          <input type="checkbox" value="Human Rights">Human Rights
-        </label>
-        <label class="pill-label" data-sector="Infrastructure &amp; Urban Development">
-          <input type="checkbox" value="Infrastructure &amp; Urban Development">Infrastructure &amp; Urban Development
-        </label>
-        <label class="pill-label" data-sector="Innovation &amp; Technology">
-          <input type="checkbox" value="Innovation &amp; Technology">Innovation &amp; Technology
-        </label>
-        <label class="pill-label" data-sector="Peacebuilding">
-          <input type="checkbox" value="Peacebuilding">Peacebuilding
-        </label>
-        <label class="pill-label" data-sector="Private Sector Development">
-          <input type="checkbox" value="Private Sector Development">Private Sector Development
-        </label>
-        <label class="pill-label" data-sector="Youth &amp; Employment">
-          <input type="checkbox" value="Youth &amp; Employment">Youth &amp; Employment
-        </label>
-      </div>
-    </div>
-
-    <!-- FREQUENCY -->
-    <div class="form-block">
-      <div class="form-block-title">How often?</div>
-      <div class="freq-toggle">
-        <label class="freq-label" id="freq-weekly-label">
-          <input type="radio" name="frequency" value="weekly" checked id="freq-weekly">
-          <span class="freq-name">Weekly</span>
-          <span class="freq-hint">Every Monday morning</span>
-        </label>
-        <label class="freq-label" id="freq-daily-label">
-          <input type="radio" name="frequency" value="daily" id="freq-daily">
-          <span class="freq-name">Daily</span>
-          <span class="freq-hint">Every morning with new listings</span>
-        </label>
-      </div>
-    </div>
-
-    <!-- SUBMIT -->
-    <div class="form-block" style="border-bottom:none;">
-
-      <!-- Shown when NOT logged in -->
-      <div id="auth-gate">
-        <div class="form-block-title">Almost there</div>
-        <p style="font-size:.85rem;color:#555;margin-bottom:16px;line-height:1.6;">Sign in or create a free account to activate your alerts.</p>
-        <a href="/auth.html?next=/job-alerts.html" class="btn-subscribe" style="display:block;text-align:center;text-decoration:none;" id="btn-auth">
-          Sign in / Create free account →
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="/assets/logo-mark-96.png" class="footer-logo-icon" alt="" aria-hidden="true">
+          <span style="font-size:1.125rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
+        </div>
+        <p>Africa's dedicated platform for social impact careers. Connecting talent with organisations driving meaningful change across all 54 countries.</p>
+        <a href="https://www.linkedin.com/company/afrorama" class="footer-social" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>Follow us on LinkedIn</span>
         </a>
-        <p class="form-fine">Free. No spam. Unsubscribe anytime.</p>
       </div>
-
-      <!-- Shown when logged in -->
-      <div id="logged-in-gate" style="display:none;">
-        <div class="form-block-title">Your account</div>
-        <p id="logged-in-email" style="font-size:.85rem;color:#555;margin-bottom:16px;"></p>
-        <button class="btn-subscribe" id="btn-subscribe">Get job alerts →</button>
-        <div class="form-msg" id="form-msg"></div>
-        <p class="form-fine">Free. No spam. Unsubscribe anytime.</p>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/cv-analyser">Prepare your CV</a></li>
+          <li><a href="/salary">Compare salaries</a></li>
+          <li><a href="/employers">Find employers</a></li>
+          <li><a href="/post">Post an opportunity</a></li>
+        </ul>
       </div>
-
+      <div class="footer-col">
+        <h3>Opportunities</h3>
+        <ul>
+          <li><a href="/opportunities?type=jobs">Jobs</a></li>
+          <li><a href="/opportunities?type=internship">Internships</a></li>
+          <li><a href="/opportunities?type=capacity">Fellowships</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/advertise">Advertise</a></li>
+        </ul>
+      </div>
     </div>
-
+    <div class="footer-bottom">
+      <span>© <span class="footer-year">2027</span> afrorama. All rights reserved.</span>
+      <span>Social impact jobs across Africa, updated every morning</span>
+    </div>
   </div>
-</section>
-
-</div><!-- end #subscribe-view -->
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="js/supabase.js"></script>
-<script src="js/auth.js"></script>
 <script src="js/main.js"></script>
 <script>
 (function () {
-  const SUPABASE_URL  = 'https://vqchwioyhyiuunpyildz.supabase.co';
-  const ANON_KEY      = 'sb_publishable_HeGZfQZEDI_IR46a2Ezp-Q_tIUdhF6_';
+  const BASE = 'https://vqchwioyhyiuunpyildz.supabase.co';
+  const KEY  = 'sb_publishable_HeGZfQZEDI_IR46a2Ezp-Q_tIUdhF6_'; // public key, safe in the browser
+  const INBOX = ['hello', 'afrorama.org'].join('@');
+  const SECTORS = [
+    'Agriculture & Food Security', 'Climate & Environment', 'Education', 'Finance & Economics',
+    'Gender & Social Inclusion', 'Governance & Public Policy', 'Health', 'Human Rights',
+    'Humanitarian Response', 'Infrastructure & Urban Development', 'Innovation & Technology',
+    'Peacebuilding', 'Private Sector Development', 'Youth & Employment',
+  ];
+  const $ = id => document.getElementById(id);
 
-  /* ── Unsubscribe flow ── */
-  const params     = new URLSearchParams(location.search);
-  const unsubToken = params.get('unsubscribe');
-  if (unsubToken) {
-    document.getElementById('subscribe-view').style.display = 'none';
-    document.getElementById('unsub-view').classList.add('visible');
+  // Sector chips
+  $('ja-sectors').innerHTML = SECTORS.map(s => {
+    const safe = s.replace(/&/g, '&amp;');
+    return `<label><input type="checkbox" value="${safe}"><span>${safe}</span></label>`;
+  }).join('');
+  function sectorSummary() {
+    const n = document.querySelectorAll('#ja-sectors input:checked').length;
+    $('ja-sector-sum').textContent = n === 0 ? 'All sectors' : n === 1 ? '1 sector chosen' : n + ' sectors chosen';
+  }
+  $('ja-sectors').addEventListener('change', sectorSummary);
 
-    (async () => {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/unsubscribe_job_alerts`, {
-        method:  'POST',
-        headers: {
-          'Content-Type':  'application/json',
-          'apikey':        ANON_KEY,
-          'Authorization': 'Bearer ' + ANON_KEY,
-        },
-        body: JSON.stringify({ token: unsubToken }),
-      });
-      const heading = document.getElementById('unsub-heading');
-      const msg     = document.getElementById('unsub-msg');
-      if (res.ok) {
-        heading.textContent = 'Unsubscribed.';
-        msg.textContent     = 'You\'ve been removed from Afrorama job alerts. We\'re sorry to see you go — good luck with your job search!';
-      } else {
-        heading.textContent = 'Link expired';
-        msg.textContent     = 'This unsubscribe link is invalid or already used. If you\'re still receiving emails, contact hello@afrorama.org.';
-      }
-    })();
+  // Countries: one compact dropdown, each choice shown as a removable tag
+  const ISO = 'DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW'.split(' ');
+  const NAMES = { CD: 'DR Congo', CG: 'Republic of the Congo', CI: "Côte d'Ivoire" };
+  let regionNames; try { regionNames = new Intl.DisplayNames(['en-GB'], { type: 'region' }); } catch (e) {}
+  const cname = c => NAMES[c] || (regionNames && regionNames.of(c)) || c;
+  const picked = [];
+  ISO.map(c => [c, cname(c)]).sort((a, b) => a[1].localeCompare(b[1])).forEach(([c, n]) => $('ja-country').add(new Option(n, c)));
+  function drawPicked() {
+    $('ja-picked').innerHTML = picked.map(c => `<li>${cname(c)}<button type="button" data-c="${c}" aria-label="Remove ${cname(c)}">×</button></li>`).join('');
+    [...$('ja-country').options].forEach(o => { if (o.value) o.disabled = picked.includes(o.value); });
+  }
+  $('ja-country').addEventListener('change', e => {
+    const c = e.target.value;
+    if (c && !picked.includes(c) && picked.length < 20) picked.push(c);
+    e.target.value = ''; drawPicked();
+  });
+  $('ja-picked').addEventListener('click', e => {
+    const b = e.target.closest('button[data-c]'); if (!b) return;
+    picked.splice(picked.indexOf(b.dataset.c), 1); drawPicked(); $('ja-country').focus();
+  });
+
+  function showDone(title, text, opts = {}) {
+    $('ja-form-card').hidden = true;
+    $('ja-done').hidden = false;
+    $('ja-done-h').textContent = title;
+    $('ja-done-text').textContent = text;
+    $('ja-again').hidden = !!opts.hideAgain;
+    if (opts.againText) $('ja-again').textContent = opts.againText;
+    $('ja-done').focus();
+  }
+
+  async function call(body, token) {
+    const res = await fetch(BASE + '/functions/v1/subscribe-alerts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + (token || KEY) },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+    return data;
+  }
+
+  const params = new URLSearchParams(location.search);
+
+  /* ---- Unsubscribe link from an alert email ---- */
+  const unsub = params.get('unsubscribe');
+  if (unsub) {
+    showDone('Unsubscribing…', 'Please wait a moment.', { hideAgain: true });
+    fetch(BASE + '/rest/v1/rpc/unsubscribe_job_alerts', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+      body: JSON.stringify({ token: unsub }),
+    }).then(res => {
+      if (!res.ok) throw 0;
+      showDone("You're unsubscribed", "You won't get any more job alerts from us. Good luck with your search.", { againText: 'Sign up again' });
+    }).catch(() => {
+      showDone("That link didn't work", 'If you still get alerts, write to ' + INBOX + ' and we will remove you.', { againText: 'Back to job alerts' });
+    });
+    history.replaceState(null, '', '/job-alerts');
     return;
   }
 
-  /* ── Pill toggle logic ── */
-  function initPills(containerId) {
-    document.querySelectorAll(`#${containerId} .pill-label`).forEach(label => {
-      label.addEventListener('click', () => {
-        const cb = label.querySelector('input[type=checkbox]');
-        cb.checked = !cb.checked;
-        label.classList.toggle('checked', cb.checked);
-
-        // "All of Africa" is exclusive — checking it unchecks all others
-        if (containerId === 'region-pills' && label.dataset.region === 'all' && cb.checked) {
-          document.querySelectorAll('#region-pills .pill-label:not([data-region="all"])').forEach(l => {
-            l.querySelector('input').checked = false;
-            l.classList.remove('checked');
-          });
-        }
-        // Checking a specific region unchecks "All of Africa"
-        if (containerId === 'region-pills' && label.dataset.region !== 'all' && cb.checked) {
-          const allLabel = document.querySelector('#region-pills [data-region="all"]');
-          if (allLabel) {
-            allLabel.querySelector('input').checked = false;
-            allLabel.classList.remove('checked');
-          }
-        }
-      });
-    });
+  /* ---- Confirm link from the confirm email ---- */
+  const confirmToken = params.get('confirm');
+  if (confirmToken) {
+    showDone('Confirming…', 'Please wait a moment.', { hideAgain: true });
+    history.replaceState(null, '', '/job-alerts');
+    call({ action: 'confirm', token: confirmToken }).then(d => {
+      const when = d.frequency === 'daily' ? 'tomorrow morning' : 'next Monday';
+      showDone("You're in", 'Your job alerts are on. The first one arrives ' + when + '. Every email has a link to change or stop them.', { againText: 'Change my choices' });
+      if (typeof gtag === 'function') gtag('event', 'job_alert_confirm', { frequency: d.frequency });
+    }).catch(err => showDone("That link didn't work", err.message, { againText: 'Sign up again' }));
+    return;
   }
 
-  initPills('type-pills');
-  initPills('region-pills');
-  initPills('sector-pills');
+  /* ---- Came from the footer sign-up: fill in their email ---- */
+  try {
+    const carried = sessionStorage.getItem('afrorama_alert_email');
+    if (carried) { $('ja-email').value = carried; sessionStorage.removeItem('afrorama_alert_email'); }
+  } catch (e) { /* storage blocked */ }
 
-  /* ── Frequency toggle ── */
-  document.getElementById('freq-weekly').closest('label').classList.add('checked');
-  document.querySelectorAll('input[name=frequency]').forEach(radio => {
-    radio.addEventListener('change', () => {
-      document.querySelectorAll('.freq-label').forEach(l => l.classList.remove('checked'));
-      radio.closest('.freq-label').classList.add('checked');
-    });
-  });
+  /* ---- Signed in: fill in their email ---- */
+  let session = null;
+  (async () => {
+    try {
+      const sb = window.AfroramaSupabase && window.AfroramaSupabase.getSupabase();
+      if (!sb) return;
+      session = (await sb.auth.getSession()).data.session;
+      if (session && session.user && session.user.email && !$('ja-email').value) $('ja-email').value = session.user.email;
+    } catch (e) { /* not signed in */ }
+  })();
 
-  /* ── Collect form values ── */
-  function getPrefs() {
-    const types     = [...document.querySelectorAll('#type-pills .pill-label.checked input')].map(cb => cb.value).filter(v => v !== 'all');
-    const sectors   = [...document.querySelectorAll('#sector-pills .pill-label.checked input')].map(cb => cb.value).filter(v => v !== 'all');
-    const frequency = document.querySelector('input[name=frequency]:checked').value;
-    const allRegion = document.querySelector('#region-pills [data-region="all"] input')?.checked;
-    const regions   = allRegion ? [] : [...document.querySelectorAll('#region-pills .pill-label.checked input')].map(cb => cb.value).filter(v => v !== 'all');
-    return { types, sectors, frequency, regions };
-  }
-
-  /* ── Check auth and show correct gate ── */
-  async function initAuthGate() {
-    const Auth = window.AfroramaSupabase?.getSupabase
-      ? (await window.AfroramaSupabase.getSupabase().auth.getUser()).data?.user
-      : null;
-
-    // Try AfroramaAuth too
-    const user = Auth || (window.AfroramaAuth ? await window.AfroramaAuth.getUser().catch(() => null) : null);
-
-    if (user) {
-      document.getElementById('auth-gate').style.display       = 'none';
-      document.getElementById('logged-in-gate').style.display  = 'block';
-      const name  = user.full_name || user.user_metadata?.full_name || '';
-      const email = user.email || '';
-      document.getElementById('logged-in-email').textContent =
-        (name ? name + ' · ' : '') + email;
-
-      // If returning from auth with saved prefs, auto-subscribe
-      const saved = localStorage.getItem('afrorama_alert_prefs');
-      if (saved) {
-        localStorage.removeItem('afrorama_alert_prefs');
-        await doSubscribe(user, JSON.parse(saved));
-      }
-    }
-  }
-
-  /* ── Save prefs + redirect to auth if not logged in ── */
-  document.getElementById('btn-auth').addEventListener('click', e => {
+  /* ---- Sign up ---- */
+  const values = sel => [...document.querySelectorAll(sel + ' input:checked')].map(i => i.value);
+  $('ja-email').addEventListener('input', () => { $('ja-msg').textContent = ''; });
+  $('ja-form').addEventListener('submit', async e => {
     e.preventDefault();
-    localStorage.setItem('afrorama_alert_prefs', JSON.stringify(getPrefs()));
-    window.location.href = '/auth.html?next=' + encodeURIComponent('/job-alerts.html');
-  });
-
-  /* ── Do the actual Supabase insert ── */
-  async function doSubscribe(user, prefs) {
-    const btn   = document.getElementById('btn-subscribe');
-    const msgEl = document.getElementById('form-msg');
-    if (btn) { btn.disabled = true; btn.textContent = 'Subscribing…'; }
-
-    const res = await fetch(`${SUPABASE_URL}/rest/v1/job_alert_subscriptions`, {
-      method:  'POST',
-      headers: {
-        'Content-Type':  'application/json',
-        'apikey':        ANON_KEY,
-        'Authorization': 'Bearer ' + ANON_KEY,
-        'Prefer':        'return=minimal',
-      },
-      body: JSON.stringify({
-        email:     user.email,
-        name:      user.full_name || user.user_metadata?.full_name || null,
-        countries: [],
-        regions:   prefs.regions,
-        sectors:   prefs.sectors,
-        types:     prefs.types,
-        frequency: prefs.frequency,
-      }),
-    });
-
-    if (res.ok || res.status === 201) {
-      if (msgEl) { msgEl.className = 'form-msg success'; msgEl.textContent = '✓ You\'re subscribed! Your first alert will arrive soon.'; }
-      if (btn) btn.textContent = 'Subscribed ✓';
-      // Mark email_alerts: true in their profile so the profile page toggle reflects it
-      if (window.AfroramaAuth && user?.id) {
-        window.AfroramaAuth.upsertProfile(user.id, { email_alerts: true }).catch(() => {});
+    const msg = $('ja-msg'), btn = $('ja-submit');
+    const email = $('ja-email').value.trim().toLowerCase();
+    const types = values('#ja-types');
+    msg.className = 'ja-msg err';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; $('ja-email').focus(); return; }
+    if (!types.length) { msg.textContent = 'Pick at least one type of opportunity.'; document.querySelector('#ja-types input').focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; msg.textContent = '';
+    try {
+      const sameUser = session && session.user && (session.user.email || '').toLowerCase() === email;
+      const d = await call({
+        action: 'subscribe', email, types,
+        regions: values('#ja-regions'), countries: picked.slice(), sectors: values('#ja-sectors'),
+        frequency: document.querySelector('input[name="frequency"]:checked').value,
+        website: $('ja-website').value,
+      }, sameUser ? session.access_token : null);
+      const freq = document.querySelector('input[name="frequency"]:checked').value;
+      if (typeof gtag === 'function') gtag('event', 'job_alert_subscribe', { frequency: freq });
+      if (d.status === 'subscribed') {
+        showDone("You're in", 'Your job alerts are on. The first one arrives ' + (freq === 'daily' ? 'tomorrow morning' : 'next Monday') + '.');
+      } else {
+        showDone('Check your inbox', 'We sent an email to ' + email + '. Press the button in it to confirm your alerts. If you can\u2019t see it, check your spam folder.');
       }
-      if (typeof gtag === 'function') gtag('event', 'job_alert_subscribe', { frequency: prefs.frequency });
-    } else {
-      const err = await res.json().catch(() => ({}));
-      if (msgEl) {
-        msgEl.className = 'form-msg error';
-        msgEl.textContent = err?.code === '23505'
-          ? 'You\'re already subscribed with this account.'
-          : 'Something went wrong. Please try again or email hello@afrorama.org.';
-      }
-      if (btn) { btn.disabled = false; btn.textContent = 'Get job alerts →'; }
+    } catch (err) {
+      msg.textContent = err.message;
+      btn.disabled = false; btn.textContent = 'Get job alerts';
     }
-  }
-
-  /* ── Logged-in submit button ── */
-  document.getElementById('btn-subscribe').addEventListener('click', async () => {
-    const user = window.AfroramaAuth ? await window.AfroramaAuth.getUser().catch(() => null) : null;
-    if (!user) return;
-    await doSubscribe(user, getPrefs());
   });
-
-  initAuthGate();
-
 })();
 </script>
 

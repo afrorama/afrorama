@@ -1,5 +1,5 @@
 /**
- * Afrorama — shared salary-text parsing + USD conversion.
+ * afrorama: shared salary-text parsing + USD conversion.
  *
  * Scraped salary text is freeform ("USD 50k/year", "Kshs.4.3m/year",
  * "CHF 3k/month", "Negotiable", "not disclosed", "unpaid"...). This module
@@ -76,7 +76,11 @@ const VAGUE_PATTERNS = [
 const UNPAID_PATTERNS = ['unpaid', 'volunteer', 'no compensation', 'no salary'];
 
 function parseAmount(raw: string): number | null {
-  const cleaned = raw.replace(/,/g, '').trim();
+  let cleaned = raw.trim();
+  // Decimal comma ("70006,61" in South Africa and francophone Africa): a comma
+  // followed by exactly two final digits is a decimal point, not thousands.
+  if (/^\d+,\d{2}$/.test(cleaned)) cleaned = cleaned.replace(',', '.');
+  cleaned = cleaned.replace(/,/g, '');
   const m = cleaned.match(/^([\d.]+)\s*([km])?$/i);
   if (!m) return null;
   let n = parseFloat(m[1]);
@@ -122,7 +126,7 @@ function parseAmountFromText(t: string): number | null {
     // The bare single-letter "r" (ZAR) is the only alias short enough to turn up
     // inside ordinary words ("volunteer", "director", "year"...) — require it to
     // start a word and lead straight into a figure, like real "R1,500" notation.
-    return a.length === 1 ? `\\b${escaped}(?=\\s?\\d)` : escaped;
+    return a === 'r' ? `\\b${escaped}(?=\\s?\\d)` : escaped;
   }).join('|');
   const currencyMatch = t.match(new RegExp(`(${aliasPattern})`, 'i'));
   if (!currencyMatch) return null;
@@ -130,15 +134,31 @@ function parseAmountFromText(t: string): number | null {
   const rate = FX_TO_USD[currency];
   if (!rate) return null;
 
-  // Period: month/year/week/day/project — project/one-time isn't a comparable rate, skip.
-  if (/\/\s*project\b/.test(t)) return null;
-  const isMonthly = /\/\s*month\b|\bmonth(ly)?\b/.test(t);
-  const isWeekly  = /\/\s*week\b|\bweek(ly)?\b/.test(t);
-  const isDaily   = /\/\s*day\b|\bdaily\b/.test(t);
+  // Several different currencies ("£46k (UK); $62k (Belize); IDR …") means
+  // several pay scales for different places: no single figure to take.
+  const allCurrencies = new Set(
+    [...t.matchAll(new RegExp(`(${aliasPattern})`, 'gi'))].map(m => CURRENCY_ALIASES[m[1].toLowerCase()]),
+  );
+  if (allCurrencies.size > 1) return null;
 
-  // Amount or range — take the rest of the string after the currency token.
-  const afterCurrency = t.slice(currencyMatch.index! + currencyMatch[1].length);
-  const tokens = afterCurrency.match(/[\d.,]+\s*[km]?/gi)?.slice(0, 2) || [];
+  // Only read the clause the salary sits in: "USD 20,000 annually, plus USD 60
+  // monthly health insurance" is annual, not monthly. The clause runs from the
+  // start of the sentence to the first ";", "(" or "plus".
+  const start = currencyMatch.index!;
+  const before = t.slice(0, start).split(/[;.(]/).pop() || '';
+  let afterCurrency = t.slice(start + currencyMatch[1].length);
+  const stop = afterCurrency.search(/[;(]|\bplus\b|\+/i);
+  if (stop > 0) afterCurrency = afterCurrency.slice(0, stop);
+  const clause = before + ' ' + afterCurrency;
+
+  // Period: month/year/week/day/project — project/one-time isn't a comparable rate, skip.
+  if (/\/\s*project\b|per project|lump sum/.test(clause)) return null;
+  const isAnnual  = /annual|annum|\/\s*y(ea)?r\b|per year|a year|\byearly\b|p\.a\./.test(clause);
+  const isMonthly = !isAnnual && /\/\s*month\b|\bmonth(ly)?\b|per month|\/\s*mo\b|mensuel/.test(clause);
+  const isWeekly  = !isAnnual && !isMonthly && /\/\s*week\b|\bweek(ly)?\b/.test(clause);
+  const isDaily   = !isAnnual && !isMonthly && !isWeekly && /\/\s*day\b|\bdaily\b|per day/.test(clause);
+  // "k"/"m" only as a suffix, never the start of "monthly" or "month"
+  const tokens = afterCurrency.match(/\d[\d.,]*(?:\s*[km](?![a-z]))?/gi)?.slice(0, 2) || [];
   if (tokens.length === 0) return null;
 
   // Shorthand ranges like "41-60k" mean 41k-60k — the suffix on the second
@@ -166,7 +186,13 @@ function parseAmountFromText(t: string): number | null {
   const amountUSD = Math.round(annual * rate);
   // Sanity floor/ceiling — guards against mis-parses or source-data typos
   // (e.g. a real-world "USD 150" with no /month or /year qualifier).
-  if (!amountUSD || amountUSD < 1_000 || amountUSD > 500_000) return null;
+  // $250k a year is above any Africa-based role we list; more is a mis-read.
+  if (!amountUSD || amountUSD < 1_000 || amountUSD > 250_000) return null;
+
+  // A local-currency figure with no period that comes out tiny per year is
+  // almost always a monthly salary ("R45,000"): skip rather than guess.
+  const hardCurrency = ['USD', 'EUR', 'GBP', 'CHF', 'CFH', 'CAD', 'AUD'].includes(currency);
+  if (!hardCurrency && !isAnnual && !isMonthly && !isWeekly && !isDaily && amountUSD < 6_000) return null;
 
   return amountUSD;
 }

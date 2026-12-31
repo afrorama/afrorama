@@ -23,6 +23,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -41,7 +42,7 @@ async function sendEmail(to: string, subject: string, html: string) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to, bcc: FROM_EMAIL, subject, html }),
+    body: JSON.stringify({ from: `afrorama <${FROM_EMAIL}>`, to, bcc: FROM_EMAIL, subject, html }),
   });
   if (!res.ok) {
     console.error('[listing-expiry-notify] Email send failed:', await res.text());
@@ -66,7 +67,7 @@ function emailHTML(opts: { title: string; organisation: string; views: number; c
   <div style="max-width:560px;margin:0 auto;background:#fff;border:2.5px solid #1a1a1a;border-radius:16px;padding:36px;">
     <p style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:0 0 6px;">Listing performance summary</p>
     <h1 style="font-size:1.4rem;margin:0 0 18px;color:#1a1a1a;">${title} at ${organisation}</h1>
-    <p style="color:#333;line-height:1.6;font-size:.95rem;">Your listing's application window has now closed. Here's how it performed on Afrorama:</p>
+    <p style="color:#333;line-height:1.6;font-size:.95rem;">Your listing's application window has now closed. Here's how it performed on afrorama:</p>
     <div style="display:flex;gap:16px;margin:24px 0;">
       <div style="flex:1;background:#F6F5F2;border-radius:10px;padding:16px;text-align:center;">
         <div style="font-size:1.8rem;font-weight:800;color:#1a1a1a;">${views}</div>
@@ -78,16 +79,18 @@ function emailHTML(opts: { title: string; organisation: string; views: number; c
       </div>
     </div>
     <p style="color:#333;line-height:1.6;font-size:.95rem;">${performanceLine(views, clicks)}</p>
-    <p style="color:#333;line-height:1.6;font-size:.95rem;">Thousands of Africa-focused social impact professionals check Afrorama every week. If you're hiring again, your next listing could reach them too.</p>
+    <p style="color:#333;line-height:1.6;font-size:.95rem;">Thousands of Africa-focused social impact professionals check afrorama every week. If you're hiring again, your next listing could reach them too.</p>
     <div style="margin:28px 0;text-align:center;">
       <a href="${SITE_URL}/post.html" style="display:inline-block;background:#FFE400;color:#1a1a1a;font-weight:800;padding:12px 28px;border-radius:100px;border:2px solid #1a1a1a;text-decoration:none;">Post another role</a>
     </div>
-    <p style="color:#999;font-size:.8rem;margin-top:28px;">Thank you for posting with Afrorama — Africa's social impact job board.</p>
+    <p style="color:#999;font-size:.8rem;margin-top:28px;">Thank you for posting with afrorama — Africa's social impact job board.</p>
   </div>
 </body></html>`;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[listing-expiry-notify] Starting...');
 
   const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -111,7 +114,7 @@ Deno.serve(async () => {
   for (const listing of expired || []) {
     const ok = await sendEmail(
       listing.contact_email,
-      `How "${listing.title}" performed on Afrorama`,
+      `How "${listing.title}" performed on afrorama`,
       emailHTML({
         title:        listing.title,
         organisation: listing.organisation,

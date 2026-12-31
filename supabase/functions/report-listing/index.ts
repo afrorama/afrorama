@@ -13,7 +13,7 @@
 const CORS = {
   'Access-Control-Allow-Origin':  '*',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') || '';
@@ -28,7 +28,7 @@ async function sendEmail(subject: string, html: string) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to: TO_EMAIL, subject, html }),
+    body: JSON.stringify({ from: `afrorama <${FROM_EMAIL}>`, to: TO_EMAIL, subject, html }),
   });
   if (!res.ok) console.error('[report-listing] Email send failed:', await res.text());
 }

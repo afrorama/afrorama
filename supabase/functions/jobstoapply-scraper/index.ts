@@ -21,6 +21,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -136,7 +137,7 @@ async function formatWithClaude(title: string, org: string, bodyText: string): P
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001', max_tokens: 350,
         messages: [{ role: 'user', content:
-          `Write exactly 5 bullet points for this Africa-focused job listing for Afrorama. British English.
+          `Write exactly 5 bullet points for this Africa-focused job listing for afrorama. British English.
 • Bullet 1: what the role is fundamentally about
 • Bullets 2–5: strong imperative verbs (Lead, Manage, Build, Drive, Develop, Coordinate, Deliver)
 Concise, parallel structure, no passive voice.
@@ -172,7 +173,9 @@ interface JtaJob {
   content?: string;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[jobstoapply] Starting…');
 
   // Fetch all Africa jobs — API returns 46 total; per_page=100 gets them in one shot

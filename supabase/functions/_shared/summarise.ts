@@ -51,7 +51,7 @@ export async function summariseJob(title: string, org: string, bodyText: string)
   const text = payLine && !bodyText.slice(0, 2700).includes(payLine)
     ? `${bodyText.slice(0, 2700)}\n\nCompensation: ${payLine}` : bodyText.slice(0, 3000);
 
-  const prompt = `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.
+  const prompt = `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.
 
 Task 1 — Write exactly 5 bullet points:
 - Bullet 1 must be drawn directly from the opening or overview — capture what the role is actually about

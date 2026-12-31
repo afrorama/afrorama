@@ -12,11 +12,11 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Privacy Policy | Afrorama</title>
-  <meta name="description" content="How Afrorama collects, uses and protects your personal data, including account information, CV uploads, community activity and payments.">
+  <title>Privacy Policy | afrorama</title>
+  <meta name="description" content="How afrorama collects, uses and protects your personal data, including account information, CV uploads, community activity and payments.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
@@ -28,32 +28,38 @@
     .legal-content ul, .legal-content ol { margin: 0 0 14px 22px; color: #4a4a48; }
     .legal-content li { margin-bottom: 6px; }
     .legal-content a { color: var(--dark); font-weight: 700; text-decoration: underline; }
-    .legal-updated { font-size: .82rem; color: var(--gray-dark); margin-bottom: 28px; }
+    .legal-updated { font-size: .875rem; color: var(--gray-dark); margin-bottom: 28px; }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="canonical" href="https://www.afrorama.org/privacy">
+  <meta property="og:image" content="https://www.afrorama.org/assets/hero.jpg">
 </head>
 <body>
 
-<nav class="nav" id="main-nav" role="navigation">
+<nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/" aria-label="afrorama home">
+      <img src="/assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="cv-analyser.html">No Wahala CV</a></li>
-      <li><a href="salary.html">Salary</a></li>
+      <li><a href="/opportunities">Find opportunities</a></li>
+      <li><a href="/career-explorer">Find your path</a></li>
+      <li><a href="/cv-analyser">Prepare your CV</a></li>
+      <li><a href="/salary">Compare salaries</a></li>
     </ul>
     <div class="nav-cta-group">
+      <a href="/post" class="btn btn-primary btn-sm">Post a role</a>
     </div>
     <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="nav-mobile-menu" id="nav-mobile-menu">
-  <a href="opportunities.html">Opportunities</a>
-  <a href="cv-analyser.html">No Wahala CV Booster</a>
-  <a href="salary.html">Salary</a>
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Mobile menu">
+  <a href="/opportunities">Find opportunities</a>
+  <a href="/career-explorer">Find your path</a>
+  <a href="/cv-analyser">Prepare your CV</a>
+  <a href="/salary">Compare salaries</a>
+  <a href="/post" class="btn btn-primary">Post a role</a>
 </div>
 
 <header class="member-page-header">
@@ -65,21 +71,21 @@
 
 <section class="legal-content">
 
-  <p class="legal-updated">Last updated: 13 June 2026</p>
+  <p class="legal-updated">Last updated: 31 December 2026</p>
 
   <h2>1. Who we are</h2>
-  <p>Afrorama ("Afrorama", "we", "us" or "our") operates afrorama.org, a platform connecting Africa's talent and Afro-optimists with social impact opportunities, community and career development resources. This Privacy Policy explains what personal data we collect, why we collect it, and the choices and rights you have. If you have any questions, contact us at <a href="mailto:hello@afrorama.org">hello@afrorama.org</a>.</p>
+  <p>afrorama ("afrorama", "we", "us" or "our") operates afrorama.org, a platform connecting Africa's talent and Afro-optimists with social impact opportunities, community and career development resources. This Privacy Policy explains what personal data we collect, why we collect it, and the choices and rights you have. If you have any questions, contact us at <a href="mailto:hello@afrorama.org">hello@afrorama.org</a>.</p>
 
   <h2>2. Information we collect</h2>
 
   <h3>Account &amp; profile information</h3>
-  <p>When you create an Afrorama account, we collect your name, email address and password. Authentication is handled by our database provider, Supabase, which stores your password securely (we never see it in plain text). If you complete your profile, you may also provide your LinkedIn URL, location, job-type and sector preferences, whether you are actively looking for opportunities, and your email alert preferences.</p>
+  <p>When you create an afrorama account, we collect your name, email address and password. Authentication is handled by our database provider, Supabase, which stores your password securely (we never see it in plain text). If you complete your profile, you may also provide your LinkedIn URL, location, job-type and sector preferences, whether you are actively looking for opportunities, and your email alert preferences.</p>
 
   <h3>No Wahala CV Booster</h3>
   <p>If you use the CV Booster, the contents of the CV you upload (up to 5MB) are sent securely to our AI provider, Anthropic, for the sole purpose of generating feedback. We do not retain the uploaded file itself. We do save the resulting score, and a short history of your scores, to your profile so you can track your progress over time.</p>
 
-  <h3>Community</h3>
-  <p>If you post, comment or react in the Community section, that content is linked to your account and visible to other members. Please do not share sensitive personal information in public posts or comments.</p>
+  <h3>CV Bank</h3>
+  <p>The CV Bank is optional. If you switch on "Put me forward to organisations" on your account page, the afrorama team can see your name, email, location, LinkedIn link, experience, the sectors and roles you're interested in, and your CV scores, so we can tell you about suitable roles and, with your agreement, introduce you to organisations that are hiring. If you also add a CV there, we keep that file in private storage that only the afrorama team can open. We will always tell you before we share your details or CV with an organisation. You can switch the CV Bank off, or remove your CV, at any time from your account page; when you switch it off, you no longer appear to the afrorama team as available.</p>
 
   <h3>Posting an opportunity</h3>
   <p>If you submit a role via "Post a Role", we collect the organisation's details, your name and contact email, and the job description and requirements you provide, so that we can review, publish and respond to the listing.</p>
@@ -88,40 +94,41 @@
   <p>Salary submissions are anonymous. We do not collect or store any information that identifies you alongside a salary data point, and we never share individual submissions.</p>
 
   <h3>Payments</h3>
-  <p>Paid features (Membership, CV Boost, Office Hours and paid job listings) are processed by Stripe. We do not see or store your full card details. Stripe handles payment information directly in line with industry security standards (PCI-DSS). We retain a record that a payment was made, its amount, and the product purchased.</p>
+  <p>Paid features (CV reviews, Office Hours, paid job listings and sponsored cards) are processed by Stripe. We do not see or store your full card details. Stripe handles payment information directly in line with industry security standards (PCI-DSS). We retain a record that a payment was made, its amount, and the product purchased.</p>
 
   <h3>Cookies &amp; local storage</h3>
   <p>We use your browser's local storage (not third-party advertising cookies) to keep you signed in and to remember things like in-progress job posts, saved listings and CV Booster results. See "Cookies and local storage" below.</p>
 
   <h2>3. How we use your information</h2>
   <ul>
-    <li>To provide, operate and maintain the Afrorama platform</li>
+    <li>To provide, operate and maintain the afrorama platform</li>
     <li>To create and manage your account and profile</li>
     <li>To generate CV feedback and track your score history</li>
     <li>To publish and manage opportunity listings</li>
     <li>To process payments for paid features</li>
     <li>To moderate community content and keep the platform safe</li>
     <li>To communicate with you about your account, relevant opportunities, or important service updates</li>
-    <li>To understand how Afrorama is used, so we can improve it</li>
+    <li>To understand how afrorama is used, so we can improve it</li>
   </ul>
 
   <h2>4. Our legal bases for processing</h2>
   <p>Where UK and EU data protection law applies, we rely on the following legal bases: performance of a contract (to provide the account and features you sign up for), your consent (for example, when you opt in to email alerts or submit a CV for analysis), and our legitimate interests (for example, keeping the platform secure and improving our services), balanced against your rights.</p>
 
   <h2>5. Who we share your data with</h2>
-  <p>We share personal data only with the service providers ("processors") that help us run Afrorama, and only to the extent necessary:</p>
+  <p>We share personal data only with the service providers ("processors") that help us run afrorama, and only to the extent necessary:</p>
   <ul>
-    <li><strong>Supabase</strong>: database, authentication and hosting infrastructure for accounts, profiles, community posts and listings</li>
+    <li><strong>Supabase</strong>: database, authentication, file storage and hosting infrastructure for accounts, profiles, CV Bank files and listings</li>
     <li><strong>Anthropic</strong>: receives your CV content when you use the CV Booster, solely to generate your feedback</li>
-    <li><strong>Stripe</strong>: processes payments for memberships and paid features</li>
+    <li><strong>Stripe</strong>: processes payments for paid features</li>
+    <li><strong>Organisations that are hiring</strong>: only if you are in the CV Bank, only for a specific role, and only after we have told you</li>
   </ul>
-  <p>We do not sell your personal data, and we do not share it with third parties for their own marketing purposes. We may disclose information if required by law, or to protect the rights, safety and security of Afrorama, our members or the public.</p>
+  <p>We do not sell your personal data, and we do not share it with third parties for their own marketing purposes. We may disclose information if required by law, or to protect the rights, safety and security of afrorama, our members or the public.</p>
 
   <h2 id="cookies">6. Cookies and local storage</h2>
-  <p>Afrorama currently uses only essential browser local storage to operate the site, for example, to keep you signed in, remember your in-progress job post, saved opportunities, and your CV Booster history. We do not currently use third-party advertising or analytics cookies. If this changes in future, we will update this policy and request your consent where required by law.</p>
+  <p>afrorama currently uses only essential browser local storage to operate the site, for example, to keep you signed in, remember your in-progress job post, saved opportunities, and your CV Booster history. We do not currently use third-party advertising or analytics cookies. If this changes in future, we will update this policy and request your consent where required by law.</p>
 
   <h2>7. Data retention</h2>
-  <p>We retain your account and profile data for as long as your account remains active. If you delete your account, we will delete or anonymise your personal data within a reasonable period, except where we are legally required to retain certain records (for example, payment records for tax and accounting purposes).</p>
+  <p>We retain your account and profile data for as long as your account remains active. You can delete your account at any time from your account page: this immediately deletes your profile, CV scores, saved jobs and any CV Bank file. Otherwise, if you ask us to delete your account, we will delete or anonymise your personal data within a reasonable period, except where we are legally required to retain certain records (for example, payment records for tax and accounting purposes).</p>
 
   <h2>8. Your rights</h2>
   <p>Depending on where you live, you may have the right to:</p>
@@ -136,10 +143,10 @@
   <p>To exercise any of these rights, email <a href="mailto:hello@afrorama.org">hello@afrorama.org</a>. If you are in the UK or EU and are not satisfied with our response, you have the right to lodge a complaint with your local data protection authority (in the UK, the <a href="https://ico.org.uk" target="_blank" rel="noopener">Information Commissioner's Office</a>).</p>
 
   <h2>9. International data transfers</h2>
-  <p>Afrorama serves members across Africa, the UK, Europe and beyond. Our service providers may process and store data in countries other than your own. Where this involves a transfer outside the UK or European Economic Area, we rely on appropriate safeguards, such as our providers' standard contractual clauses and security certifications.</p>
+  <p>afrorama serves members across Africa, the UK, Europe and beyond. Our service providers may process and store data in countries other than your own. Where this involves a transfer outside the UK or European Economic Area, we rely on appropriate safeguards, such as our providers' standard contractual clauses and security certifications.</p>
 
   <h2>10. Children's privacy</h2>
-  <p>Afrorama is intended for working professionals, students and jobseekers aged 16 and over. We do not knowingly collect personal data from children under 16. If you believe a child has provided us with personal data, please contact us so we can remove it.</p>
+  <p>afrorama is intended for working professionals, students and jobseekers aged 16 and over. We do not knowingly collect personal data from children under 16. If you believe a child has provided us with personal data, please contact us so we can remove it.</p>
 
   <h2>11. Security</h2>
   <p>We take reasonable technical and organisational measures to protect your data, including encryption in transit, access controls, and database-level security policies (row-level security) that restrict who can read or modify your data. No method of transmission or storage is completely secure, but we work to protect your information appropriately.</p>
@@ -152,42 +159,61 @@
 
 </section>
 
-<footer class="footer">
+<footer class="footer" aria-label="Site footer">
   <div class="container">
+    <div class="footer-signup">
+      <div class="footer-signup-text">
+        <h2>Social impact jobs in your inbox</h2>
+        <p>A free weekly email with new roles across Africa. Unsubscribe anytime.</p>
+      </div>
+      <form class="footer-signup-form" data-footer-signup novalidate>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="footer-signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <img src="assets/logo-icon.svg" class="footer-logo-icon" alt="" aria-hidden="true">
-          <span style="font-size:1.1rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
+          <img src="/assets/logo-mark-96.png" class="footer-logo-icon" alt="" aria-hidden="true">
+          <span style="font-size:1.125rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
         </div>
         <p>Africa's dedicated platform for social impact careers. Connecting talent with organisations driving meaningful change across all 54 countries.</p>
+        <a href="https://www.linkedin.com/company/afrorama" class="footer-social" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
       </div>
       <div class="footer-col">
-        <h5>Platform</h5>
+        <h3>Tools</h3>
         <ul>
-          <li><a href="opportunities.html">Opportunities</a></li>
-          <li><a href="cv-analyser.html">No Wahala CV</a></li>
-          <li><a href="salary.html">Salary</a></li>
+          <li><a href="/cv-analyser">Prepare your CV</a></li>
+          <li><a href="/salary">Compare salaries</a></li>
+          <li><a href="/employers">Find employers</a></li>
+          <li><a href="/post">Post an opportunity</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Company</h5>
+        <h3>Opportunities</h3>
         <ul>
-          <li><a href="post.html">Post a Role</a></li>
-          <li><a href="mailto:hello@afrorama.org">Contact</a></li>
+          <li><a href="/opportunities?type=jobs">Jobs</a></li>
+          <li><a href="/opportunities?type=internship">Internships</a></li>
+          <li><a href="/opportunities?type=capacity">Fellowships</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Legal</h5>
+        <h3>Company</h3>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
-          <li><a href="privacy.html#cookies">Cookie Policy</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/advertise">Advertise</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Afrorama. All rights reserved. Founded by Chloé Bertrand.</span>
+      <span>© <span class="footer-year">2027</span> afrorama. All rights reserved.</span>
+      <span>Social impact jobs across Africa, updated every morning</span>
     </div>
   </div>
 </footer>

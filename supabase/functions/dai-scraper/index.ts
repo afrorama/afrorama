@@ -22,6 +22,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -54,7 +55,7 @@ const COUNTRY_NAME_ISO: Record<string, string> = {
   'egypt':'EG','morocco':'MA','tunisia':'TN','algeria':'DZ','libya':'LY',
   'madagascar':'MG','mauritania':'MR','mauritius':'MU','eswatini':'SZ',
   'lesotho':'LS','gabon':'GA','gambia':'GM','benin':'BJ','togo':'TG',
-  'eritrea':'ER','djibouti':'DJ','somalia':'SO','comoros':'KM',
+  'eritrea':'ER','djibouti':'DJ','comoros':'KM',
   // Cities
   'nairobi':'KE','addis ababa':'ET','accra':'GH','abuja':'NG','kampala':'UG',
   'dar es salaam':'TZ','kigali':'RW','lusaka':'ZM','harare':'ZW','maputo':'MZ',
@@ -151,7 +152,7 @@ async function formatWithClaude(title: string, bodyText: string): Promise<string
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001', max_tokens: 350,
         messages: [{ role: 'user', content:
-          `Write exactly 5 bullet points for this DAI Global job listing for Afrorama, Africa's social impact job board. British English.
+          `Write exactly 5 bullet points for this DAI Global job listing for afrorama, Africa's social impact job board. British English.
 • Bullet 1: what the role is fundamentally about (from the overview)
 • Bullets 2–5: strong imperative verbs (Lead, Manage, Develop, Build, Drive, Coordinate, Deliver)
 Concise, parallel structure, no passive voice.
@@ -172,7 +173,9 @@ Return only the 5 bullets starting with •`
   }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[dai-scraper] Starting…');
 
   // Fetch all job requisitions

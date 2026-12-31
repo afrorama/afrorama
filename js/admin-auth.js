@@ -1,5 +1,5 @@
 /**
- * Afrorama — admin page login
+ * afrorama — admin page login
  *
  * The password is checked server-side by the admin-login Edge Function
  * (against the ADMIN_PASSWORD secret), never in page code. Once it's

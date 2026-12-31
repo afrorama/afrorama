@@ -1,4 +1,4 @@
-/* ===== AFRORAMA SALARY INTELLIGENCE DATA =====
+/* ===== afrorama SALARY INTELLIGENCE DATA =====
  * Real salary data comes from member submissions, stored in Supabase
  * (table: salary_submissions) and loaded at runtime by salary.html.
  * All salaries in USD annual equivalent unless noted.

@@ -12,7 +12,7 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Newsletter Generator | Afrorama</title>
+  <title>Newsletter Generator | afrorama</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,10 +27,10 @@
     h1 { font-size: 1.6rem; font-weight: 800; margin-top: 16px; }
     p.sub { color: #888; font-size: .9rem; margin-top: 6px; line-height: 1.5; }
 
-    .card { background: white; border: 2px solid #1C1D1C; border-radius: 16px; padding: 28px; box-shadow: 4px 4px 0 #1C1D1C; margin-bottom: 24px; }
-    .card h2 { font-size: .95rem; font-weight: 800; margin-bottom: 18px; text-transform: uppercase; letter-spacing: .06em; }
+    .card { background: white; border: 2px solid #1C1D1C; border-radius: 16px; padding: 28px; box-shadow: none; margin-bottom: 24px; }
+    .card h2 { font-size: .95rem; font-weight: 800; margin-bottom: 18px; text-transform: none; letter-spacing: 0; }
 
-    label { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #888; display: block; margin-bottom: 6px; }
+    label { font-size: .78rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: #888; display: block; margin-bottom: 6px; }
     input[type="date"], input[type="text"] {
       width: 100%; padding: 10px 13px; font-family: inherit; font-size: .9rem;
       border: 1.5px solid #DDDCDA; border-radius: 8px; outline: none; color: #1C1D1C; background: white;
@@ -43,16 +43,16 @@
     .btn-primary {
       width: 100%; padding: 13px; font-family: inherit; font-size: .95rem; font-weight: 700;
       background: #FFE400; color: #1C1D1C; border: 2px solid #1C1D1C; border-radius: 100px;
-      cursor: pointer; box-shadow: 3px 3px 0 #1C1D1C; transition: all .12s;
+      cursor: pointer; box-shadow: none; transition: all .12s;
     }
-    .btn-primary:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 #1C1D1C; }
-    .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: 3px 3px 0 #1C1D1C; }
+    .btn-primary:hover { transform: translate(-1px,-1px); box-shadow: none; }
+    .btn-primary:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-dark {
       padding: 7px 18px; font-family: inherit; font-size: .78rem; font-weight: 700;
       background: #1C1D1C; color: #FFE400; border: 2px solid #1C1D1C; border-radius: 100px;
-      cursor: pointer; box-shadow: 2px 2px 0 rgba(0,0,0,.25); transition: all .12s;
+      cursor: pointer; box-shadow: none; transition: all .12s;
     }
-    .btn-dark:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 rgba(0,0,0,.3); }
+    .btn-dark:hover { transform: translate(-1px,-1px); box-shadow: none; }
 
     .status { font-size: .85rem; padding: 10px 14px; border-radius: 8px; margin-bottom: 16px; display: none; }
     .status.loading { display: block; background: #FFF8CC; border: 1.5px solid #FFE400; color: #7a6800; }
@@ -67,7 +67,7 @@
       padding-bottom: 10px; border-bottom: 2px solid #1C1D1C; margin-bottom: 10px;
     }
     .section-meta { display: flex; align-items: center; gap: 10px; }
-    .section-title { font-size: .88rem; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; }
+    .section-title { font-size: .88rem; font-weight: 800; text-transform: none; letter-spacing: 0; }
     .section-badge {
       background: #FFE400; border: 1.5px solid #1C1D1C; border-radius: 100px;
       padding: 2px 10px; font-size: .72rem; font-weight: 800; color: #1C1D1C;
@@ -146,6 +146,8 @@
     /* Divider */
     .divider { border: none; border-top: 1.5px solid #DDDCDA; margin: 20px 0; }
   </style>
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 <div class="container">
@@ -206,11 +208,11 @@
         </div>
         <div>
           <label>ISO2</label>
-          <input type="text" id="song-iso" value="ZA" maxlength="2" style="text-transform:uppercase">
+          <input type="text" id="song-iso" value="ZA" maxlength="2" style="text-transform: none">
         </div>
       </div>
       <div class="song-preview">
-        <div class="song-flag-big" id="song-flag">🌍</div>
+        <div class="song-flag-big" id="song-flag"></div>
         <div>
           <div class="song-preview-text" id="song-preview-title">She Did It Again — Tyla</div>
           <div class="song-preview-sub" id="song-preview-country">South Africa</div>
@@ -313,7 +315,7 @@ const COUNTRY_NAMES = {
 };
 
 function toFlag(_iso) {
-  return '🌍';
+  return '';
 }
 
 // Job page URL — same slug rule as api/_shared.js (a stale slug still 301s to the right page)
@@ -327,8 +329,8 @@ function jobUrl(l) {
 
 function locationDisplay(listing) {
   const loc = (listing.location || '').trim();
-  if (/remote/i.test(loc)) return { flag: '🌍', name: 'Remote' };
-  if (/multiple/i.test(loc)) return { flag: '🌍', name: 'Multiple Locations' };
+  if (/remote/i.test(loc)) return { flag: '', name: 'Remote' };
+  if (/multiple/i.test(loc)) return { flag: '', name: 'Multiple Locations' };
   const iso = listing.country?.toUpperCase();
   const flag = toFlag(iso);
   const name = COUNTRY_NAMES[iso] || loc || iso || 'Africa';
@@ -439,7 +441,7 @@ function updateSongPreview() {
   const title  = document.getElementById('song-title').value.trim();
   const artist = document.getElementById('song-artist').value.trim();
   const iso    = document.getElementById('song-iso').value.trim().toUpperCase();
-  document.getElementById('song-flag').textContent = '🌍';
+  document.getElementById('song-flag').textContent = '';
   document.getElementById('song-preview-title').textContent = [title, artist].filter(Boolean).join(' — ') || '—';
   document.getElementById('song-preview-country').textContent = COUNTRY_NAMES[iso] || iso || '';
 }
@@ -507,7 +509,12 @@ document.getElementById('btn-fetch').addEventListener('click', async () => {
       }
       if (new Date(l.created_at) > new Date(existing.created_at)) seen.set(key, l);
     }
-    const all = [...seen.values()];
+    // Same Africa rule as the site (is_africa_role in supabase/africa-only.sql)
+    const AFRICA_ISO = new Set('DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH ZZ'.split(' '));
+    const AFRICA_WORDS = /remote|africa|afrique|algeria|angola|benin|botswana|burkina|burundi|cabo verde|cape verde|cameroon|chad|comoros|congo|kinshasa|ivoire|ivory coast|djibouti|egypt|guinea|eritrea|eswatini|swaziland|ethiopia|gabon|gambia|ghana|kenya|lesotho|liberia|libya|madagascar|malawi|mali|mauritania|mauritius|morocco|mozambique|namibia|niger|nigeria|rwanda|sao tome|senegal|seychelles|sierra leone|somalia|sudan|tanzania|togo|tunisia|uganda|zambia|zimbabwe|sahel|horn of africa/i;
+    const AFRICA_TITLE = /\bafric|\bafriq|\bsahel\b/i;
+    const inAfrica = l => { const c = String(l.country || '').toUpperCase(); return !c || AFRICA_ISO.has(c) || AFRICA_TITLE.test(l.title || '') || AFRICA_WORDS.test(l.location || ''); };
+    const all = [...seen.values()].filter(inAfrica);
 
     // Apply diversity per section. Featured listings are always included in
     // full, on top of the diversified regular pool filling out the rest of
@@ -595,7 +602,7 @@ function renderSections() {
           <span class="listing-flag">${flag}</span>
           <span class="listing-text">
             <div class="listing-org">${listing.organisation}</div>
-            <div class="listing-title">${listing.paid_listing ? '<span class="listing-featured-tag">★ Featured</span> ' : ''}${listing.title}</div>
+            <div class="listing-title">${listing.paid_listing ? '<span class="listing-featured-tag"> Featured</span> ' : ''}${listing.title}</div>
           </span>
           <span class="listing-country-tag">${name}</span>`;
         item.querySelector('input').addEventListener('change', e => {
@@ -679,7 +686,7 @@ document.getElementById('btn-generate').addEventListener('click', () => {
   const songCountry = COUNTRY_NAMES[songIso] || songIso;
 
   const lines = [
-    '📢 afrorama provides a weekly digest of Africa-based and African related social impact opportunities.',
+    ' afrorama provides a weekly digest of Africa-based and African related social impact opportunities.',
   ];
 
   let hasContent = false;
@@ -703,9 +710,9 @@ document.getElementById('btn-generate').addEventListener('click', () => {
   lines.push('');
   if (songTitle && songArtist) {
     const countryPart = songFlag && songCountry ? ` (${songFlag} ${songCountry})` : '';
-    lines.push(`🎶 This week's newsletter was produced while listening to ${songTitle} by ${songArtist}${countryPart}. To listen to our Spotify playlist, visit ${SPOTIFY_URL}`);
+    lines.push(` This week's newsletter was produced while listening to ${songTitle} by ${songArtist}${countryPart}. To listen to our Spotify playlist, visit ${SPOTIFY_URL}`);
   } else {
-    lines.push(`🎶 To listen to our Spotify playlist, visit ${SPOTIFY_URL}`);
+    lines.push(` To listen to our Spotify playlist, visit ${SPOTIFY_URL}`);
   }
 
   document.getElementById('output').value = lines.join('\n');
@@ -749,18 +756,18 @@ document.getElementById('btn-wa-generate').addEventListener('click', () => {
     return (a.deadline || '9999') .localeCompare(b.deadline || '9999');
   }).slice(0, max);
 
-  const lines = [`🌍 *${heading}*`, ''];
+  const lines = [` *${heading}*`, ''];
   roles.forEach(l => {
     const { flag, name } = locationDisplay(l);
     const days = waDaysLeft(l.deadline);
     const when = days === null ? '' : days <= 0 ? ' · ⏳ closes today' : ` · ⏳ ${days} day${days === 1 ? '' : 's'} left`;
-    lines.push(`💼 *${l.title}* — ${l.organisation}`);
+    lines.push(` *${l.title}* — ${l.organisation}`);
     lines.push(`${flag} ${name}${when}`);
-    lines.push(`👉 ${jobUrl(l)}?${utm}`);
+    lines.push(` ${jobUrl(l)}?${utm}`);
     lines.push('');
   });
-  lines.push(`🔔 Get roles like these by email, free: https://www.afrorama.org/job-alerts?${utm}`);
-  lines.push(`🔎 More opportunities: https://www.afrorama.org/opportunities?${utm}`);
+  lines.push(` Get roles like these by email, free: https://www.afrorama.org/job-alerts?${utm}`);
+  lines.push(` More opportunities: https://www.afrorama.org/opportunities?${utm}`);
 
   document.getElementById('wa-output').value = lines.join('\n');
   document.getElementById('wa-copy-hint').textContent = '';
@@ -771,7 +778,7 @@ document.getElementById('btn-wa-copy').addEventListener('click', async () => {
   if (!el.value) return;
   try { await navigator.clipboard.writeText(el.value); }
   catch { el.select(); document.execCommand('copy'); }
-  document.getElementById('wa-copy-hint').textContent = '✓ Copied!';
+  document.getElementById('wa-copy-hint').textContent = ' Copied!';
   setTimeout(() => { document.getElementById('wa-copy-hint').textContent = ''; }, 2500);
 });
 
@@ -781,14 +788,16 @@ document.getElementById('btn-copy').addEventListener('click', async () => {
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
-    document.getElementById('copy-hint').textContent = '✓ Copied!';
+    document.getElementById('copy-hint').textContent = ' Copied!';
     setTimeout(() => { document.getElementById('copy-hint').textContent = ''; }, 2500);
   } catch {
     document.getElementById('output').select();
     document.execCommand('copy');
-    document.getElementById('copy-hint').textContent = '✓ Copied!';
+    document.getElementById('copy-hint').textContent = ' Copied!';
   }
 });
 </script>
+<script src="/js/admin-auth.js"></script>
+<script src="/js/admin-shell.js"></script>
 </body>
 </html>

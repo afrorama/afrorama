@@ -12,8 +12,8 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Payment cancelled | Afrorama</title>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Payment cancelled | afrorama</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <style>
     .cancel-wrap {
@@ -22,25 +22,25 @@
       padding: 48px 24px; background: #F6F5F2;
     }
     .cancel-card {
-      background: var(--white); border: 2.5px solid var(--dark);
+      background: var(--white); border: 1px solid var(--line);
       border-radius: var(--radius-xl); max-width: 420px; width: 100%;
-      box-shadow: 6px 6px 0 var(--dark); overflow: hidden; text-align: center;
+      box-shadow: var(--shadow-card); overflow: hidden; text-align: center;
     }
-    .cancel-card-head { background: var(--orange); padding: 28px; border-bottom: 2px solid var(--dark); }
+    .cancel-card-head { background: var(--cream); padding: 28px; border-bottom: 1px solid var(--line); }
     .cancel-card-head h1 {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 2.4rem; letter-spacing: .04em; text-transform: uppercase;
-      color: var(--white); text-shadow: 2px 2px 0 rgba(0,0,0,.2);
-    }
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 2.5rem; letter-spacing: -0.01em; text-transform: none;
+      color: var(--dark); text-shadow: none; font-weight: 700;}
     .cancel-card-body { padding: 28px; }
     .cancel-card-body p { color: var(--gray-dark); margin-bottom: 20px; line-height: 1.65; }
   </style>
+  <meta name="robots" content="noindex, follow">
 </head>
 <body>
 <nav class="nav" id="main-nav">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/">
+      <img src="assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
   </div>
@@ -51,8 +51,8 @@
     <div class="cancel-card-body">
       <p>You cancelled before completing payment. No charge was made to your card.</p>
       <div style="display:flex;flex-direction:column;gap:10px;">
-        <a href="opportunities.html" class="btn btn-primary" style="justify-content:center;">Browse opportunities</a>
-        <a href="index.html"       class="btn btn-outline"  style="justify-content:center;">Go home</a>
+        <a href="/opportunities" class="btn btn-primary" style="justify-content:center;">Browse opportunities</a>
+        <a href="/"       class="btn btn-outline"  style="justify-content:center;">Go home</a>
       </div>
     </div>
   </div>

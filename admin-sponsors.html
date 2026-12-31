@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Sponsors admin | afrorama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { background: #F6F5F2; color: var(--dark); }
+    [hidden] { display: none !important; }
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; max-width: 380px; width: 100%; padding: 28px; }
+    .gate-card h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin: 0 0 4px; }
+    .gate-card p { color: var(--gray-dark); margin: 0 0 20px; font-size: .875rem; }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 32px 24px 80px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .top h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+    .top a { color: var(--dark); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 24px; }
+    .panel h2 { font-size: 1.25rem; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.01em; }
+    .panel > p.lead { margin: 0 0 20px; color: #3D3C39; font-size: .9375rem; line-height: 1.55; }
+
+    .howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .howto div { background: #F6F5F2; border-radius: 14px; padding: 16px 18px; font-size: .875rem; line-height: 1.55; color: #3D3C39; }
+    .howto strong { display: block; color: var(--dark); margin-bottom: 4px; font-size: .9375rem; }
+    .howto ul { margin: 6px 0 0; padding-left: 18px; }
+
+    .editor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 700; font-size: .9375rem; margin-bottom: 4px; }
+    .field .hint { display: block; font-size: .8125rem; color: var(--gray-dark); margin-bottom: 8px; line-height: 1.45; }
+    .field input[type=text], .field input[type=url], .field input[type=date], .field input[type=number], .field textarea {
+      width: 100%; box-sizing: border-box; font: inherit; font-size: .9375rem; padding: 10px 14px;
+      border: 1px solid #CFCDC6; border-radius: 12px; background: #fff; color: var(--dark);
+    }
+    .field textarea { min-height: 84px; resize: vertical; }
+    .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--dark); }
+    .count { display: block; text-align: right; font-size: .75rem; color: var(--gray-dark); margin-top: 4px; }
+    .count.over { color: #B3261E; font-weight: 700; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; margin-bottom: 12px; }
+    .check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--dark); }
+    .logo-row { display: flex; align-items: center; gap: 14px; }
+    .logo-row img { width: 48px; height: 48px; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .msg { font-size: .875rem; margin: 10px 0 0; min-height: 1.3em; }
+    .msg.err { color: #B3261E; font-weight: 600; }
+    .msg.ok { color: #1E6B3A; font-weight: 600; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+    .preview-wrap { position: sticky; top: 20px; }
+    .preview-wrap h3 { font-size: .875rem; font-weight: 800; margin: 0 0 10px; color: var(--gray-dark); }
+    .preview-phone { max-width: 360px; margin-top: 18px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: .75rem; color: var(--gray-dark); font-weight: 800; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: .75rem; font-weight: 800; }
+    .st-live { background: var(--yellow); }
+    .st-scheduled { background: #E8F0FB; color: #1D4F91; }
+    .st-ended { background: #F0EFEB; color: #5F5E5A; }
+    .st-paused { background: #FDE8E6; color: #8C1D18; }
+    .st-review { background: #1A1A1A; color: #FFE400; }
+    .st-unpaid { background: #F0EFEB; color: #5F5E5A; border: 1px dashed #A9A7A0; }
+    tr.needs-you td { background: #FFFBE0; }
+    .linkbtn.approve { color: #1E6B3A; }
+    .linkbtn { background: none; border: 0; padding: 4px 0; margin-right: 12px; font: inherit; font-size: .8125rem; font-weight: 700; color: var(--dark); text-decoration: underline; cursor: pointer; }
+    .empty { color: var(--gray-dark); font-size: .9375rem; }
+    @media (max-width: 900px) { .editor, .howto { grid-template-columns: 1fr; } .preview-wrap { position: static; } .table-wrap { overflow-x: auto; } }
+  </style>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- Password -->
+<div class="gate-wrap" id="gate">
+  <form class="gate-card" id="gate-form">
+    <h1>Sponsors</h1>
+    <p>afrorama admin. Use the same password as the other admin pages.</p>
+    <div class="field">
+      <label for="admin-pass">Admin password</label>
+      <input id="admin-pass" type="password" autocomplete="current-password" style="width:100%;box-sizing:border-box;font:inherit;padding:10px 14px;border:1px solid #CFCDC6;border-radius:12px">
+    </div>
+    <button class="btn btn-yellow" type="submit" style="width:100%;justify-content:center">Sign in</button>
+    <p class="msg err" id="gate-msg" role="alert"></p>
+  </form>
+</div>
+
+<main class="wrap" id="admin" hidden>
+  <div class="top">
+    <h1>Sponsored spots</h1>
+    <div class="admin-old-nav"><a href="/admin-free-posts">Free NGO posts</a> &nbsp;·&nbsp; <a href="/opportunities" target="_blank" rel="noopener">See the job list</a> &nbsp;·&nbsp; <button class="linkbtn" id="logout" type="button">Sign out</button></div>
+  </div>
+
+  <section class="panel" aria-labelledby="howto-h">
+    <h2 id="howto-h">How it works</h2>
+    <p class="lead">One sponsor shows at a time, on the job list and every country page: after the 3rd job, then after every 10 more. It always carries a "Sponsored" label. It appears on the start date and disappears after the end date on its own; you don't need to push the website.</p>
+    <div class="howto">
+      <div><strong>1. Ask the sponsor for</strong>
+        <ul>
+          <li>A square logo (PNG, JPG or WebP, under 500 KB)</li>
+          <li>A headline: up to <b>60 characters</b></li>
+          <li>One sentence: up to <b>140 characters</b></li>
+          <li>A button label: up to <b>20 characters</b>, e.g. "Book a free call"</li>
+          <li>The web address the button opens</li>
+        </ul></div>
+      <div><strong>2. Before you accept, check</strong>
+        <ul>
+          <li>It helps people working in social impact: training, CV help, fellowships, tools</li>
+          <li>No loans, no "guaranteed job" or visa offers, no fees to apply for jobs</li>
+          <li>You'd recommend it to a friend</li>
+          <li>The link works and starts with https://</li>
+        </ul></div>
+      <div><strong>3. After it runs</strong>
+        <ul>
+          <li>Views and clicks appear in the table below</li>
+          <li>At the end of each month, click "Copy report" and email it to the sponsor</li>
+          <li>Two bookings with overlapping dates: the newest start date shows</li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="form-h">
+    <h2 id="form-h"><span id="form-title">Add a sponsor</span></h2>
+    <p class="lead">Fill in the form; the preview on the right shows exactly what visitors will see.</p>
+    <div class="editor">
+      <form id="sp-form" novalidate>
+        <input type="hidden" id="sp-id">
+        <div class="field">
+          <label for="sp-name">Sponsor name</label>
+          <span class="hint" id="sp-name-hint">The company's name, as they write it.</span>
+          <input type="text" id="sp-name" data-max="40" aria-describedby="sp-name-hint sp-name-count" required>
+          <span class="count" id="sp-name-count" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="sp-logo">Logo</label>
+          <span class="hint" id="sp-logo-hint">Square works best. PNG, JPG or WebP, under 500 KB. Without one, the card shows their initials.</span>
+          <div class="logo-row"><img id="sp-logo-img" alt="" hidden><input type="file" id="sp-logo" accept="image/png,image/jpeg,image/webp" aria-describedby="sp-logo-hint"></div>
+          <input type="hidden" id="sp-logo-url">
+        </div>
+        <div class="field">
+          <label for="sp-headline">Headline</label>
+          <span class="hint" id="sp-headline-hint">What they offer, in plain words. Up to 60 characters (about 8 to 10 words).</span>
+          <input type="text" id="sp-headline" data-max="60" aria-describedby="sp-headline-hint sp-headline-count" required>
+          <span class="count" id="sp-headline-count" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="sp-body">Sentence</label>
+          <span class="hint" id="sp-body-hint">One or two short sentences on why it helps. Up to 140 characters (about 20 to 25 words).</span>
+          <textarea id="sp-body" data-max="140" aria-describedby="sp-body-hint sp-body-count" required></textarea>
+          <span class="count" id="sp-body-count" aria-live="polite"></span>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="sp-button">Button label</label>
+            <span class="hint" id="sp-button-hint">Up to 20 characters, e.g. "Book a free call".</span>
+            <input type="text" id="sp-button" data-max="20" aria-describedby="sp-button-hint sp-button-count" required>
+            <span class="count" id="sp-button-count" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="sp-link">Button link</label>
+            <span class="hint" id="sp-link-hint">Must start with https://. We add tracking so they can see visits from afrorama.</span>
+            <input type="url" id="sp-link" placeholder="https://" aria-describedby="sp-link-hint" required>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="sp-start">Start date</label><input type="date" id="sp-start" required></div>
+          <div class="field"><label for="sp-end">End date</label><span class="hint">Last day it shows.</span><input type="date" id="sp-end" required></div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="sp-price">Price paid (USD)</label>
+            <span class="hint">Only you see this.</span>
+            <input type="number" id="sp-price" min="0" step="1">
+          </div>
+          <div class="field">
+            <label for="sp-notes">Notes</label>
+            <span class="hint">Only you see this: contact, invoice number...</span>
+            <input type="text" id="sp-notes">
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="sp-newsletter"> <span>Also include a line in the weekly job alert (bundle)</span></label>
+        <label class="check"><input type="checkbox" id="sp-paused"> <span>Paused (hidden from the site until you untick this)</span></label>
+        <div class="actions">
+          <button class="btn btn-yellow" type="submit" id="sp-save">Save sponsor</button>
+          <button class="btn btn-outline" type="button" id="sp-reset">Clear the form</button>
+        </div>
+        <p class="msg" id="sp-msg" role="status" aria-live="polite"></p>
+      </form>
+      <div class="preview-wrap" aria-hidden="true">
+        <h3>Preview on a laptop</h3>
+        <div id="preview"></div>
+        <h3 style="margin-top:22px">Preview on a phone</h3>
+        <div class="preview-phone" id="preview-phone"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="list-h">
+    <h2 id="list-h">Bookings</h2>
+    <p class="lead">Cards booked on the public <a href="/advertise" target="_blank" rel="noopener">Advertise</a> page arrive here after payment as <strong>Waiting for you</strong>, highlighted in yellow. Nothing shows on the site until you click Approve. If you reject one, refund it in Stripe (Payments, find the payment, Refund). Views count a visitor once per visit, when the card is on their screen; clicks count each press of the button.</p>
+    <div class="table-wrap"><div id="list"><p class="empty">Loading…</p></div></div>
+    <p class="msg" id="list-msg" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<script src="js/admin-auth.js"></script>
+<script src="js/sponsor.js"></script>
+<script>
+(function () {
+  const FN  = 'https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/admin-sponsors';
+  const KEY = 'sb_publishable_HeGZfQZEDI_IR46a2Ezp-Q_tIUdhF6_';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  let sponsors = [];
+
+  async function call(action, payload) {
+    const res = await fetch(FN, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'x-admin-password': AfroramaAdmin.password() },
+      body: JSON.stringify({ action, ...payload }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { AfroramaAdmin.logout(); location.reload(); }
+    return { ok: res.ok, data };
+  }
+
+  /* ── Sign in ── */
+  $('gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (await AfroramaAdmin.login($('admin-pass').value)) show();
+    else $('gate-msg').textContent = 'That password is not right. Try again.';
+  });
+  $('logout').addEventListener('click', () => { AfroramaAdmin.logout(); location.reload(); });
+  AfroramaAdmin.isLoggedIn().then(ok => { if (ok) show(); });
+
+  function show() { $('gate').hidden = true; $('admin').hidden = false; resetForm(); load(); }
+
+  /* ── Form, counters, preview ── */
+  const counted = ['sp-name', 'sp-headline', 'sp-body', 'sp-button'];
+  function updateCounts() {
+    counted.forEach(id => {
+      const el = $(id), max = +el.dataset.max, n = el.value.trim().length, c = $(id + '-count');
+      c.textContent = n > max ? `${n} of ${max} characters: ${n - max} too many` : `${n} of ${max} characters`;
+      c.classList.toggle('over', n > max);
+    });
+  }
+  function formValue() {
+    return {
+      id: $('sp-id').value || undefined,
+      name: $('sp-name').value, logo_url: $('sp-logo-url').value || null,
+      headline: $('sp-headline').value, body: $('sp-body').value,
+      button_label: $('sp-button').value, link: $('sp-link').value,
+      starts_on: $('sp-start').value, ends_on: $('sp-end').value,
+      price_usd: $('sp-price').value, notes: $('sp-notes').value,
+      newsletter: $('sp-newsletter').checked, paused: $('sp-paused').checked,
+    };
+  }
+  function preview() {
+    updateCounts();
+    const v = formValue();
+    const s = {
+      name: v.name || 'Sponsor name', logo_url: v.logo_url,
+      headline: v.headline || 'Their headline goes here',
+      body: v.body || 'One short sentence on why it helps people working in social impact.',
+      button_label: v.button_label || 'Find out more', link: v.link || 'https://example.org',
+    };
+    ['preview', 'preview-phone'].forEach(id => { $(id).innerHTML = ''; const c = AfroramaSponsor.card(s); c.querySelectorAll('a').forEach(a => { a.tabIndex = -1; a.addEventListener('click', e => e.preventDefault()); }); $(id).appendChild(c); });
+  }
+  $('sp-form').addEventListener('input', preview);
+
+  const iso = d => d.toISOString().slice(0, 10);
+  function resetForm() {
+    $('sp-form').reset(); $('sp-id').value = ''; $('sp-logo-url').value = ''; $('sp-logo-img').hidden = true;
+    const t = new Date(), m = new Date(t); m.setMonth(m.getMonth() + 1); m.setDate(m.getDate() - 1);
+    $('sp-start').value = iso(t); $('sp-end').value = iso(m);
+    $('form-title').textContent = 'Add a sponsor'; $('sp-save').textContent = 'Save sponsor'; $('sp-msg').textContent = '';
+    preview();
+  }
+  $('sp-reset').addEventListener('click', resetForm);
+
+  /* ── Logo upload ── */
+  $('sp-logo').addEventListener('change', async () => {
+    const f = $('sp-logo').files[0]; if (!f) return;
+    const msg = $('sp-msg');
+    if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) { msg.className = 'msg err'; msg.textContent = 'The logo must be a PNG, JPG or WebP image.'; return; }
+    if (f.size > 500 * 1024) { msg.className = 'msg err'; msg.textContent = 'The logo is too big: keep it under 500 KB.'; return; }
+    msg.className = 'msg'; msg.textContent = 'Uploading the logo…';
+    const data = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(f); });
+    const { ok, data: out } = await call('logo', { name: $('sp-name').value || f.name, type: f.type, data });
+    if (!ok) { msg.className = 'msg err'; msg.textContent = out.error || 'The logo did not upload.'; return; }
+    $('sp-logo-url').value = out.url; $('sp-logo-img').src = out.url; $('sp-logo-img').hidden = false;
+    msg.className = 'msg ok'; msg.textContent = 'Logo uploaded. Remember to save the sponsor.';
+    preview();
+  });
+
+  /* ── Save ── */
+  $('sp-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = $('sp-msg');
+    const names = { 'sp-name': 'Sponsor name', 'sp-headline': 'Headline', 'sp-body': 'Sentence', 'sp-button': 'Button label' };
+    const problems = counted.map(id => { const n = $(id).value.trim().length, max = +$(id).dataset.max;
+      return !n ? `${names[id]} is missing.` : n > max ? `${names[id]} is ${n - max} characters too long.` : ''; }).filter(Boolean);
+    if (!/^https:\/\/\S+\.\S+/.test($('sp-link').value.trim())) problems.push('The button link must start with https://');
+    if ($('sp-end').value < $('sp-start').value) problems.push('The end date is before the start date.');
+    if (problems.length) { msg.className = 'msg err'; msg.textContent = problems.join(' '); return; }
+    msg.className = 'msg'; msg.textContent = 'Saving…';
+    const { ok, data } = await call('save', { sponsor: formValue() });
+    if (!ok) { msg.className = 'msg err'; msg.textContent = (data.errors || [data.error || 'It did not save.']).join(' '); return; }
+    const warn = data.overlaps && data.overlaps.length ? ` Heads up: the dates overlap with ${data.overlaps.join(', ')}. Only one shows at a time.` : '';
+    resetForm();
+    msg.className = 'msg ok'; msg.textContent = 'Saved.' + warn;
+    load();
+  });
+
+  /* ── Bookings table ── */
+  const today = () => iso(new Date());
+  function status(s) {
+    if (s.status === 'awaiting_payment') return ['Not paid yet', 'st-unpaid'];
+    if (s.status === 'pending_review') return ['Waiting for you', 'st-review'];
+    if (s.status === 'rejected') return ['Rejected', 'st-ended'];
+    if (s.paused) return ['Paused', 'st-paused'];
+    if (s.ends_on < today()) return ['Ended', 'st-ended'];
+    if (s.starts_on > today()) return ['Scheduled', 'st-scheduled'];
+    return ['Live', 'st-live'];
+  }
+  const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const rate = (c, v) => v ? (100 * c / v).toFixed(1) + '%' : '–';
+
+  async function load() {
+    const { ok, data } = await call('list');
+    if (!ok) { $('list').innerHTML = `<p class="msg err">Could not load bookings: ${esc(data.error || 'unknown error')}. Has supabase/sponsors.sql been run?</p>`; return; }
+    sponsors = data.sponsors || [];
+    if (!sponsors.length) { $('list').innerHTML = '<p class="empty">No sponsors yet. Add the first one above.</p>'; return; }
+    $('list').innerHTML = `<table>
+      <thead><tr><th scope="col">Sponsor</th><th scope="col">Dates</th><th scope="col">Status</th>
+      <th scope="col" class="num">Views this month</th><th scope="col" class="num">Clicks this month</th><th scope="col" class="num">Views in total</th><th scope="col" class="num">Clicks in total</th><th scope="col" class="num">Click rate</th><th scope="col">Actions</th></tr></thead>
+      <tbody>${sponsors.map(s => { const [lab, cls] = status(s); const st = s.stats; return `<tr${s.status === 'pending_review' ? ' class="needs-you"' : ''}>
+        <td><strong>${esc(s.name)}</strong><br><span style="color:var(--gray-dark)">${esc(s.headline)}</span>${s.newsletter ? '<br><span style="font-size:.75rem">+ job alert line</span>' : ''}${s.contact_email ? `<br><span style="font-size:.75rem">${esc(s.contact_email)}</span>` : ''}</td>
+        <td>${fmtDate(s.starts_on)} to ${fmtDate(s.ends_on)}${s.price_usd != null ? `<br><span style="color:var(--gray-dark)">$${Number(s.price_usd).toLocaleString('en-GB')}</span>` : ''}</td>
+        <td><span class="status ${cls}">${lab}</span></td>
+        <td class="num">${st.this_month.views.toLocaleString('en-GB')}</td><td class="num">${st.this_month.clicks.toLocaleString('en-GB')}</td>
+        <td class="num">${st.all.views.toLocaleString('en-GB')}</td><td class="num">${st.all.clicks.toLocaleString('en-GB')}</td>
+        <td class="num">${rate(st.all.clicks, st.all.views)}</td>
+        <td>${s.status === 'pending_review' ? `<button class="linkbtn approve" data-approve="${s.id}" type="button">Approve</button><button class="linkbtn" data-reject="${s.id}" type="button">Reject</button><br>` : ''}<button class="linkbtn" data-edit="${s.id}" type="button">Edit</button><button class="linkbtn" data-pause="${s.id}" type="button">${s.paused ? 'Resume' : 'Pause'}</button><button class="linkbtn" data-report="${s.id}" type="button">Copy report</button><button class="linkbtn" data-del="${s.id}" type="button">Delete</button></td>
+      </tr>`; }).join('')}</tbody></table>`;
+  }
+
+  $('list').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const s = sponsors.find(x => x.id === (b.dataset.edit || b.dataset.pause || b.dataset.report || b.dataset.del || b.dataset.approve || b.dataset.reject)); if (!s) return;
+    const msg = $('list-msg');
+    if (b.dataset.edit) {
+      $('sp-id').value = s.id; $('sp-name').value = s.name; $('sp-headline').value = s.headline; $('sp-body').value = s.body;
+      $('sp-button').value = s.button_label; $('sp-link').value = s.link; $('sp-start').value = s.starts_on; $('sp-end').value = s.ends_on;
+      $('sp-price').value = s.price_usd ?? ''; $('sp-notes').value = s.notes || ''; $('sp-newsletter').checked = !!s.newsletter; $('sp-paused').checked = !!s.paused;
+      $('sp-logo-url').value = s.logo_url || ''; $('sp-logo-img').hidden = !s.logo_url; if (s.logo_url) $('sp-logo-img').src = s.logo_url;
+      $('form-title').textContent = `Edit ${s.name}`; $('sp-save').textContent = 'Save changes';
+      preview(); $('form-h').scrollIntoView({ behavior: 'smooth' }); $('sp-name').focus({ preventScroll: true });
+    } else if (b.dataset.pause) {
+      const { ok, data } = await call('save', { sponsor: { ...s, paused: !s.paused } });
+      msg.className = ok ? 'msg ok' : 'msg err'; msg.textContent = ok ? `${s.name} is now ${s.paused ? 'back on the site' : 'paused'}.` : (data.errors || [data.error]).join(' ');
+      load();
+    } else if (b.dataset.report) {
+      const st = s.stats, month = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      const last = new Date(); last.setMonth(last.getMonth() - 1);
+      const lastMonth = last.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+      const text = `Hello,\n\nHere are the numbers for your sponsored spot on afrorama (${fmtDate(s.starts_on)} to ${fmtDate(s.ends_on)}).\n\n` +
+        `${lastMonth}: ${st.last_month.views.toLocaleString('en-GB')} views, ${st.last_month.clicks.toLocaleString('en-GB')} clicks\n` +
+        `${month} so far: ${st.this_month.views.toLocaleString('en-GB')} views, ${st.this_month.clicks.toLocaleString('en-GB')} clicks\n` +
+        `Since it started: ${st.all.views.toLocaleString('en-GB')} views, ${st.all.clicks.toLocaleString('en-GB')} clicks (click rate ${rate(st.all.clicks, st.all.views)})\n\n` +
+        `Visits from the card are tagged utm_source=afrorama and utm_medium=sponsored_card in your own analytics.\n\nThank you for supporting afrorama.`;
+      try { await navigator.clipboard.writeText(text); msg.className = 'msg ok'; msg.textContent = `Report for ${s.name} copied. Paste it into an email.`; }
+      catch { prompt('Copy this report:', text); }
+    } else if (b.dataset.approve) {
+      if (!confirm(`Approve ${s.name}? It goes live on ${fmtDate(s.starts_on)} and we email them to say so.`)) return;
+      const { ok, data } = await call('approve', { id: s.id });
+      msg.className = ok ? 'msg ok' : 'msg err'; msg.textContent = ok ? `${s.name} approved. It shows from ${fmtDate(s.starts_on)}.` : (data.errors || [data.error]).join(' ');
+      load();
+    } else if (b.dataset.reject) {
+      const reason = prompt(`Why can't ${s.name} run? This goes in the email to them (you can leave it empty).`, '');
+      if (reason === null) return;
+      const { ok, data } = await call('reject', { id: s.id, reason });
+      msg.className = ok ? 'msg ok' : 'msg err'; msg.textContent = ok ? `${s.name} rejected and emailed. Now refund the payment in Stripe.` : (data.errors || [data.error]).join(' ');
+      load();
+    } else if (b.dataset.del) {
+      if (!confirm(`Delete ${s.name}? Its views and clicks are deleted too. To hide it for now, use Pause instead.`)) return;
+      const { ok, data } = await call('delete', { id: s.id });
+      msg.className = ok ? 'msg ok' : 'msg err'; msg.textContent = ok ? `${s.name} deleted.` : (data.errors || [data.error]).join(' ');
+      load();
+    }
+  });
+})();
+</script>
+<script src="/js/admin-shell.js"></script>
+</body>
+</html>

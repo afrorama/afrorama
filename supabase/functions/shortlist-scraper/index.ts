@@ -26,6 +26,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -107,7 +108,7 @@ async function formatWithClaude(title: string, org: string, bodyText: string): P
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001', max_tokens: 350,
         messages: [{ role: 'user', content:
-          `You are writing a job summary for Afrorama, Africa's social impact job board. British English.
+          `You are writing a job summary for afrorama, Africa's social impact job board. British English.
 
 Write exactly 5 bullet points:
 • Bullet 1: what the role is fundamentally about (from the opening/overview)
@@ -144,7 +145,9 @@ interface ShortlistJob {
   published: boolean;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[shortlist-scraper] Starting…');
 
   const listRes = await fetch(API_BASE, {

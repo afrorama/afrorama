@@ -1,3 +1,4 @@
+import { cronOnly } from '../_shared/cron.ts';
 /**
  * Afrorama — format-listing Edge Function
  *
@@ -24,7 +25,9 @@ function fallbackDesc(description: string, requirements: string): string {
   return lines.map(l => `• ${l}`).join('\n') + DISCLAIMER;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (req.method !== 'POST') return Response.json({ error: 'POST only' }, { status: 405, headers: CORS });
 
@@ -44,7 +47,7 @@ Deno.serve(async (req) => {
       return Response.json({ description: fallbackDesc(description, requirements) }, { headers: CORS });
     }
 
-    const prompt = `You are writing a job summary for Afrorama, Africa's social impact job board. Format the role description and requirements below into British English.
+    const prompt = `You are writing a job summary for afrorama, Africa's social impact job board. Format the role description and requirements below into British English.
 
 Task — Write exactly 5 bullet points:
 - Bullet 1 must be drawn directly from the role description — capture what the role is actually about

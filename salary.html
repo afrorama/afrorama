@@ -12,79 +12,76 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NGO &amp; Social Impact Salary Data in Africa | Afrorama</title>
+  <title>NGO &amp; Social Impact Salary Data in Africa | afrorama</title>
   <meta name="description" content="Real salary data for NGOs, social enterprises and development organisations across Africa. See what professionals earn in Kenya, South Africa, Nigeria and more.">
   <meta name="keywords" content="NGO salary Africa, social impact salary Kenya, development sector pay, INGO salary Africa, nonprofit salary Africa, UN salary Africa">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.afrorama.org/salary">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://www.afrorama.org/salary">
-  <meta property="og:title" content="NGO &amp; Social Impact Salary Data in Africa | Afrorama">
+  <meta property="og:title" content="NGO &amp; Social Impact Salary Data in Africa | afrorama">
   <meta property="og:description" content="Real salary data for Africa's social impact sector. See what professionals earn at NGOs, INGOs and social enterprises across the continent.">
   <meta property="og:image" content="https://www.afrorama.org/assets/hero.jpg">
-  <meta property="og:site_name" content="Afrorama">
+  <meta property="og:site_name" content="afrorama">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.afrorama.org/assets/hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/auth.css">
   <style>
     /* ── Page header ── */
     .salary-hero {
-      background: var(--green-dk);
+      background: var(--cream);
       padding: 60px 0;
-      border-bottom: 3px solid var(--dark);
+      border-bottom: 1px solid var(--line);
     }
     .salary-hero-inner { display: grid; grid-template-columns: 1fr 400px; gap: 48px; align-items: start; }
     .salary-hero h1 {
-      font-family: 'Bebas Neue', Impact, 'Arial Narrow', sans-serif;
-      font-size: clamp(3rem, 7vw, 6rem); font-weight: 400;
-      letter-spacing: .04em; text-transform: uppercase; line-height: 1;
-      color: var(--yellow);
-      text-shadow: 3px 3px 0 rgba(0,0,0,.25);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: clamp(3rem, 7vw, 6rem); font-weight: 700;
+      letter-spacing: -0.01em; text-transform: none; line-height: 1;
+      color: var(--dark);
       margin-bottom: 14px;
     }
-    .salary-hero p { color: rgba(255,255,255,.75); font-size: .95rem; line-height: 1.7; max-width: 480px; }
+    .salary-hero p { color: var(--dark-2); font-size: 1rem; line-height: 1.7; max-width: 480px; }
     .glassdoor-pill {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(255,228,0,.15); border: 1.5px solid rgba(255,228,0,.35);
-      border-radius: 100px; padding: 6px 16px;
-      font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
-      color: var(--yellow); margin-bottom: 18px;
-      font-family: 'Bebas Neue', Impact, sans-serif;
+      background: var(--yellow); border: none;
+      border-radius: 100px; padding: 6px 14px;
+      font-size: .75rem; font-weight: 700; text-transform: none; letter-spacing: 0;
+      color: var(--dark); margin-bottom: 18px;
     }
     .hero-stat-row { display: flex; gap: 28px; margin-top: 20px; flex-wrap: wrap; }
-    .hero-stat { color: rgba(255,255,255,.8); }
-    .hero-stat-num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2.4rem; color: var(--yellow); line-height: 1; letter-spacing: -.02em; }
-    .hero-stat-updated { margin-top: 14px; font-size: .78rem; color: rgba(255,255,255,.55); }
-    .hero-stat-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.55); }
+    .hero-stat { color: var(--dark); }
+    .hero-stat-num { font-family: 'Inter', system-ui, sans-serif; font-size: 2.5rem; color: var(--dark); line-height: 1; letter-spacing: -.02em; font-weight: 700;}
+    .hero-stat-updated { margin-top: 14px; font-size: .8125rem; color: var(--gray-dark); }
+    .hero-stat-label { font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--gray-dark); }
 
     /* ── Contribute card ── */
     .contribute-card {
-      background: var(--white); border: 3px solid var(--dark);
+      background: var(--white); border: 1px solid var(--line);
       border-radius: var(--radius-xl); padding: 28px;
-      box-shadow: 6px 6px 0 var(--dark);
+      box-shadow: var(--shadow-card);
     }
-    .contribute-card h3 {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 1.4rem; letter-spacing: .04em; text-transform: uppercase;
-      color: var(--dark); margin-bottom: 6px;
-    }
-    .contribute-card p { font-size: .84rem; color: var(--gray-dark); margin-bottom: 16px; }
+    .contribute-card :is(h2, h3) {
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 1.5rem; letter-spacing: -0.01em; text-transform: none;
+      color: var(--dark); margin-bottom: 6px; font-weight: 700;}
+    .contribute-card p { font-size: .875rem; color: var(--gray-dark); margin-bottom: 16px; }
     .contribute-form { display: flex; flex-direction: column; gap: 10px; }
     .contribute-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
     /* ── Access layers ── */
     .access-layer {
-      background: var(--white); border: 2.5px solid var(--dark);
+      background: var(--white); border: 1px solid var(--line);
       border-radius: var(--radius-xl); padding: 56px 32px;
-      text-align: center; box-shadow: 6px 6px 0 var(--dark);
+      text-align: center; box-shadow: var(--shadow-card);
       margin: 40px 0;
     }
     .access-layer-icon { font-size: 52px; margin-bottom: 16px; }
-    .access-layer h2 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+    .access-layer h2 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; letter-spacing: -0.01em; text-transform: none; margin-bottom: 10px; font-weight: 700;}
     .access-layer p { color: var(--gray-dark); max-width: 420px; margin: 0 auto 24px; line-height: 1.65; }
     .access-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
@@ -93,51 +90,50 @@
 
     /* ── Search panel ── */
     .search-panel {
-      background: var(--white); border: 2.5px solid var(--dark);
+      background: var(--white); border: 1px solid var(--line);
       border-radius: var(--radius-lg); overflow: hidden;
-      box-shadow: 4px 4px 0 var(--dark); margin-bottom: 20px;
+      box-shadow: var(--shadow-card); margin-bottom: 20px;
     }
-    .search-panel-head { background: var(--dark); padding: 14px 18px; }
-    .search-panel-head h4 { color: var(--yellow); font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1rem; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+    .search-panel-head { background: var(--yellow); padding: 14px 18px; }
+    .search-panel-head h4 { color: var(--dark); font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: -0.01em; text-transform: none; }
     .search-panel-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
     .search-main-wrap {
       display: flex; align-items: center; gap: 8px;
-      border: 2px solid var(--dark); border-radius: 100px;
+      border: 1px solid var(--line); border-radius: 100px;
       padding: 9px 14px; background: var(--white);
-      box-shadow: 2px 2px 0 var(--dark);
+      box-shadow: var(--shadow-card);
     }
-    .search-main-input { border: none; outline: none; font-family: inherit; font-size: .88rem; color: var(--dark); width: 100%; background: transparent; }
+    .search-main-input { border: none; outline: none; font-family: inherit; font-size: .875rem; color: var(--dark); width: 100%; background: transparent; }
 
     /* ── Results ── */
     .results-panel { display: flex; flex-direction: column; gap: 14px; }
     .salary-card {
-      background: var(--white); border: 2.5px solid var(--dark);
+      background: var(--white); border: 1px solid var(--line);
       border-radius: var(--radius-lg); overflow: hidden;
-      box-shadow: 4px 4px 0 var(--dark);
+      box-shadow: var(--shadow-card);
       transition: transform .12s, box-shadow .12s;
     }
-    .salary-card:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--dark); }
+    .salary-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
     .salary-card-head {
       padding: 16px 20px; display: flex; justify-content: space-between;
       align-items: flex-start; gap: 12px; flex-wrap: wrap;
-      border-bottom: 1.5px solid var(--gray-mid);
+      border-bottom: 1px solid var(--gray-mid);
     }
-    .salary-company { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--gray-dark); margin-bottom: 3px; }
+    .salary-company { font-size: .75rem; font-weight: 700; text-transform: none; letter-spacing: 0; color: var(--gray-dark); margin-bottom: 3px; }
     .salary-position { font-size: 1rem; font-weight: 800; color: var(--dark); line-height: 1.2; }
-    .salary-tag { font-family: 'Bebas Neue', Impact, sans-serif; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: 3px 9px; border-radius: 100px; border: 1.5px solid var(--dark); flex-shrink: 0; }
+    .salary-tag { font-family: 'Inter', system-ui, sans-serif; font-size: .6875rem; letter-spacing: -0.01em; text-transform: none; padding: 3px 9px; border-radius: 100px; border: 1px solid var(--line); flex-shrink: 0; font-weight: 700;}
     .salary-card-body { padding: 16px 20px; }
     .salary-main-num {
-      font-family: 'Bebas Neue', Impact, sans-serif;
-      font-size: 2.2rem; letter-spacing: -.02em; color: var(--orange);
-      line-height: 1; margin-bottom: 4px;
-    }
-    .salary-label { font-size: .72rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-dark); margin-bottom: 12px; }
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 2rem; letter-spacing: -.02em; color: var(--dark);
+      line-height: 1; margin-bottom: 4px; font-weight: 700;}
+    .salary-label { font-size: .75rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--gray-dark); margin-bottom: 12px; }
     .salary-bar-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
     .salary-bar-min { font-size: .75rem; color: var(--gray-dark); min-width: 56px; }
     .salary-bar-max { font-size: .75rem; color: var(--gray-dark); min-width: 56px; text-align: right; }
     .salary-range-bar { flex: 1; height: 8px; background: var(--gray-mid); border-radius: 4px; overflow: hidden; position: relative; }
     /* Orange fill = where salaries cluster between min and max */
-    .salary-range-fill { position: absolute; height: 100%; background: var(--orange); border-radius: 4px; }
+    .salary-range-fill { position: absolute; height: 100%; background: var(--yellow); border-radius: 4px; }
     .salary-range-median {
       position: absolute; top: 50%; transform: translate(-50%, -50%);
       width: 12px; height: 12px; background: var(--dark);
@@ -152,7 +148,7 @@
       background: rgba(63,126,68,.08); border: 2px solid rgba(63,126,68,.3);
       border-radius: var(--radius-md); padding: 14px 18px;
       display: none; align-items: center; gap: 10px;
-      font-size: .88rem; color: var(--green-dk); font-weight: 600;
+      font-size: .875rem; color: var(--green-dk); font-weight: 600;
       margin-bottom: 20px;
     }
     .contribute-success.visible { display: flex; }
@@ -166,10 +162,10 @@
     }
     .building-indicator {
       display: flex; align-items: center; gap: 12px;
-      background: var(--yellow); border: 2.5px solid var(--dark);
+      background: var(--yellow); border: 1px solid var(--line);
       border-radius: var(--radius-md); padding: 14px 18px;
-      box-shadow: 3px 3px 0 var(--dark);
-      margin-bottom: 20px; font-weight: 700; font-size: .9rem;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px; font-weight: 700; font-size: .875rem;
     }
     .building-dots span {
       display: inline-block; width: 6px; height: 6px;
@@ -184,39 +180,62 @@
     .no-results-msg { text-align: center; padding: 48px 24px; color: var(--gray-dark); }
     .no-results-msg h4 { color: var(--dark); margin-bottom: 6px; }
 
+    /* ── Look-up bar (open to everyone) ── */
+    .lookup { padding: 48px 0 8px; }
+    .lookup h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 18px; }
+    .lookup-bar { display: flex; gap: 10px; flex-wrap: wrap; }
+    .lookup-field { flex: 1 1 360px; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line-strong); border-radius: 100px; padding: 0 18px; background: var(--white); }
+    .lookup-field:focus-within { border-color: var(--dark); box-shadow: 0 0 0 3px rgba(255,228,0,.5); }
+    .lookup-field input { border: none; outline: none; font: inherit; font-size: 1rem; padding: 14px 0; width: 100%; background: transparent; color: var(--dark); }
+    .lookup-country { flex: 0 1 220px; border: 1px solid var(--line-strong); border-radius: 100px; padding: 0 18px; font: inherit; font-size: .9375rem; background: var(--white); color: var(--dark); min-height: 50px; }
+    .lookup-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; font-size: .8125rem; color: var(--gray-dark); }
+    .lookup-chips button { font: inherit; font-size: .8125rem; font-weight: 600; color: var(--dark); background: var(--cream); border: 1px solid var(--line); border-radius: 100px; padding: 6px 12px; cursor: pointer; }
+    .lookup-chips button:hover, .lookup-chips button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow-dk); }
+    .salary-legend { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--gray-dark); margin: 0 0 12px; }
+    .lg-bar { width: 28px; height: 8px; border-radius: 4px; background: var(--yellow); }
+    .lg-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--dark); margin-left: 10px; }
+    .salary-unlock { margin-top: 18px; padding: 32px 24px; text-align: center; background: var(--cream); border: 1px solid var(--line); border-radius: var(--radius-lg); }
+    .salary-unlock h3 { font-size: 1.4rem; margin-bottom: 8px; }
+    .salary-unlock p { color: var(--gray-dark); max-width: 460px; margin: 0 auto 18px; line-height: 1.6; font-size: .9375rem; }
+    .salary-layout.no-filters { grid-template-columns: 1fr; }
+    .salary-layout.no-filters #salary-filters { display: none; }
+    .salary-layout.no-filters .results-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
     @media (max-width: 960px) {
+      .salary-layout.no-filters .results-panel { grid-template-columns: 1fr; }
       .salary-hero-inner { grid-template-columns: 1fr; }
       .salary-layout { grid-template-columns: 1fr; }
       .contribute-row { grid-template-columns: 1fr; }
     }
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <!-- TrustBox script -->
-  <script type="text/javascript" src="//widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
-  <!-- End TrustBox script -->
 </head>
 <body>
 
-<nav class="nav" id="main-nav" role="navigation">
+<nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/" aria-label="afrorama home">
+      <img src="/assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="cv-analyser.html">No Wahala CV</a></li>
-      <li><a href="salary.html">Salary Intelligence</a></li>
+      <li><a href="/opportunities">Find opportunities</a></li>
+      <li><a href="/career-explorer">Find your path</a></li>
+      <li><a href="/cv-analyser">Prepare your CV</a></li>
+      <li><a href="/salary">Compare salaries</a></li>
     </ul>
     <div class="nav-cta-group">
+      <a href="/post" class="btn btn-primary btn-sm">Post a role</a>
     </div>
     <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
-<div class="nav-mobile-menu" id="nav-mobile-menu">
-  <a href="opportunities.html">Opportunities</a>
-  <a href="cv-analyser.html">No Wahala CV</a>
-  <a href="salary.html">Salary Intelligence</a>
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Mobile menu">
+  <a href="/opportunities">Find opportunities</a>
+  <a href="/career-explorer">Find your path</a>
+  <a href="/cv-analyser">Prepare your CV</a>
+  <a href="/salary">Compare salaries</a>
+  <a href="/post" class="btn btn-primary">Post a role</a>
 </div>
 
 <!-- ═══ HERO ═══ -->
@@ -226,47 +245,44 @@
 
       <!-- Left: headline -->
       <div>
-        <div class="glassdoor-pill">Salary Intelligence</div>
-        <h1>Make our sector<br>transparent</h1>
-        <p>Africa's impact sector has a pay transparency problem. Professionals accept below-market salaries because they have no reference point. This database changes that.</p>
-        <p style="margin-top:10px;"><em style="color:rgba(255,255,255,.6);font-style:italic;">Share your salary. Access everyone else's. Help each other get paid fairly.</em></p>
-        <p style="margin-top:10px;font-size:.82rem;color:rgba(255,255,255,.55);">Data collected from 2024 onward through Afrorama's monitoring of real job postings with disclosed compensation, plus entries shared directly by the community. Figures are converted to annual USD for comparison.</p>
+        <h1>Make our sector <span class="hl">transparent</span></h1>
+        <p>Too many people in Africa's impact sector accept less than they're worth because they have nothing to compare with. See what NGOs, UN agencies and social enterprises really pay, from real job adverts and from people like you.</p>
         <div class="hero-stat-row">
-          <div class="hero-stat"><div class="hero-stat-num" id="stat-entries">—</div><div class="hero-stat-label">Verified salaries</div></div>
-          <div class="hero-stat"><div class="hero-stat-num" id="stat-years">—</div><div class="hero-stat-label">Years of data</div></div>
+          <div class="hero-stat"><div class="hero-stat-num" id="stat-entries">—</div><div class="hero-stat-label">Salaries</div></div>
           <div class="hero-stat"><div class="hero-stat-num" id="stat-orgs">—</div><div class="hero-stat-label">Organisations</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">2024</div><div class="hero-stat-label">Data since</div></div>
         </div>
         <p class="hero-stat-updated" id="stat-updated"></p>
       </div>
 
       <!-- Right: contribute card -->
       <div class="contribute-card" id="contribute-card">
-        <h3>Share your salary</h3>
-        <p>Anonymous and secure. Help Africa's impact sector get paid fairly — your entry is never linked to your name.</p>
+        <h2 class="salary-share-h">Share your salary</h2>
+        <p><strong id="give-count">Hundreds of people</strong> shared their pay so you can see this. Add yours: it takes 30 seconds and is never linked to your name.</p>
 
         <!-- Shown when not signed in -->
         <div id="contribute-signin" style="display:none;">
-          <a href="/auth.html?next=/salary" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;">Sign in to contribute →</a>
-          <p style="font-size:.78rem;color:var(--gray-dark);text-align:center;margin:0;">Free account required — takes 30 seconds</p>
+          <a href="/auth.html?next=/salary" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;">Sign in to share yours</a>
+          <p style="font-size:.75rem;color:var(--gray-dark);text-align:center;margin:0;">A free account stops spam entries. Your name is never shown.</p>
         </div>
 
         <!-- Shown when signed in -->
         <div id="contribute-form-active" style="display:none;">
           <div class="contribute-success" id="contribute-success">
-            <span>✓</span> Thank you! Your entry has been added.
+            Thank you. Your salary has been added.
           </div>
           <form class="contribute-form" id="salary-contribute-form" novalidate>
             <div class="form-group">
-              <label class="form-label" for="c-org">Organisation <span style="color:var(--orange)">*</span></label>
+              <label class="form-label" for="c-org">Organisation <span aria-hidden="true">*</span></label>
               <input class="form-input" id="c-org" type="text" placeholder="e.g. UNDP, Amref, Dalberg" required>
             </div>
             <div class="form-group">
-              <label class="form-label" for="c-title">Job title <span style="color:var(--orange)">*</span></label>
+              <label class="form-label" for="c-title">Job title <span aria-hidden="true">*</span></label>
               <input class="form-input" id="c-title" type="text" placeholder="e.g. Programme Officer" required>
             </div>
             <div class="contribute-row">
               <div class="form-group">
-                <label class="form-label" for="c-salary">Annual salary (USD) <span style="color:var(--orange)">*</span></label>
+                <label class="form-label" for="c-salary">Annual salary (USD) <span aria-hidden="true">*</span></label>
                 <input class="form-input" id="c-salary" type="number" min="0" placeholder="e.g. 55000" required>
               </div>
               <div class="form-group">
@@ -295,8 +311,8 @@
                 </select>
               </div>
             </div>
-            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="c-submit">Submit anonymously →</button>
-            <p style="font-size:.72rem;color:var(--gray-dark);margin:4px 0 0;text-align:center;">Entries are 100% anonymous. No name or email is stored with your data.</p>
+            <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" id="c-submit">Share anonymously</button>
+            <p style="font-size:.75rem;color:var(--gray-dark);margin:4px 0 0;text-align:center;">Entries are 100% anonymous. No name or email is stored with your data.</p>
           </form>
         </div>
       </div>
@@ -304,61 +320,46 @@
   </div>
 </section>
 
-<!-- ═══ MEMBERS BANNER ═══ -->
-<div style="background:var(--yellow);border-top:2.5px solid var(--dark);border-bottom:2.5px solid var(--dark);padding:14px 0;">
-  <div class="container" style="display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center;">
-    <span style="font-family:'Bebas Neue',Impact,sans-serif;font-size:1rem;letter-spacing:.08em;text-transform:uppercase;color:var(--dark);">Free with a free account</span>
-    <span style="font-size:.85rem;color:var(--dark);font-weight:600;">Sign in or create a free Afrorama account to access real salary data.</span>
-  </div>
-</div>
-
 <!-- ═══ MAIN ═══ -->
 <main>
   <div class="container">
 
-    <!-- AUTH GATE (shown if not signed in) -->
-    <div id="salary-gate" style="display:none;">
-      <div class="access-layer">
-        <div class="access-layer-icon">📊</div>
-        <h2>Free Salary Data</h2>
-        <p>Create a free Afrorama account to access real salary benchmarks from across Africa's social impact sector.</p>
-        <div class="access-actions">
-          <a href="/auth.html?next=/salary.html" class="btn btn-primary">Create free account →</a>
-          <a href="/auth.html?next=/salary.html" class="btn btn-outline">Sign in</a>
-        </div>
-      </div>
-    </div>
-
     <!-- SALARY DATABASE → search + results -->
     <div id="salary-database">
+
+      <section class="lookup" aria-labelledby="lookup-title">
+        <h2 id="lookup-title">Look up a <span class="hl">salary</span></h2>
+        <form class="lookup-bar" id="lookup-form" role="search" onsubmit="return false">
+          <div class="lookup-field">
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="salary-search" type="search" placeholder="Job title or organisation, e.g. Programme Officer" aria-label="Job title or organisation">
+          </div>
+          <select class="lookup-country" id="filter-country" aria-label="Country">
+            <option value="">All countries</option>
+          </select>
+        </form>
+        <div class="lookup-chips" aria-label="Popular searches">
+          <span>Popular:</span>
+          <button type="button" data-q="Programme Officer">Programme Officer</button>
+          <button type="button" data-q="Programme Manager">Programme Manager</button>
+          <button type="button" data-q="MEL">MEL</button>
+          <button type="button" data-q="Finance">Finance</button>
+          <button type="button" data-q="Communications">Communications</button>
+          <button type="button" data-q="Consultant">Consultant</button>
+        </div>
+      </section>
 
       <div class="salary-layout">
 
         <!-- LEFT: filters -->
-        <aside>
+        <aside id="salary-filters">
           <div class="search-panel">
-            <div class="search-panel-head"><h4>Search</h4></div>
-            <div class="search-panel-body">
-              <div class="search-main-wrap">
-                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input class="search-main-input" id="salary-search" type="search" placeholder="Company or job title…" aria-label="Search salaries">
-              </div>
-            </div>
-          </div>
-
-          <div class="search-panel">
-            <div class="search-panel-head"><h4>Filter</h4></div>
+            <div class="search-panel-head"><h4>More filters</h4></div>
             <div class="search-panel-body">
               <div class="form-group">
                 <label class="form-label" for="filter-sector">Sector</label>
                 <select class="form-select" id="filter-sector">
                   <option value="">All sectors</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="filter-country">Country</label>
-                <select class="form-select" id="filter-country">
-                  <option value="">All countries</option>
                 </select>
               </div>
               <div class="form-group">
@@ -386,7 +387,7 @@
           <div class="search-panel">
             <div class="search-panel-head"><h4>Add more data</h4></div>
             <div class="search-panel-body">
-              <p style="font-size:.82rem;color:var(--gray-dark);margin-bottom:10px;">Changed jobs? Add another salary entry to help the community stay current.</p>
+              <p style="font-size:.875rem;color:var(--gray-dark);margin-bottom:10px;">Changed jobs? Add another salary entry to help the community stay current.</p>
               <button class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" onclick="document.getElementById('contribute-card').scrollIntoView({behavior:'smooth',block:'center'})">
                 Add another entry ↑
               </button>
@@ -399,14 +400,23 @@
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
             <span class="results-count" id="salary-results-count" aria-live="polite">Loading…</span>
             <select class="sort-select" id="salary-sort" aria-label="Sort results">
+              <option value="datapoints">Most common first</option>
               <option value="salary-desc">Highest salary first</option>
               <option value="salary-asc">Lowest salary first</option>
-              <option value="company">A to Z (company)</option>
-              <option value="datapoints">Most data points</option>
+              <option value="company">A to Z (organisation)</option>
             </select>
           </div>
+          <p class="salary-legend"><span class="lg-bar" aria-hidden="true"></span> Range of salaries <span class="lg-dot" aria-hidden="true"></span> Median</p>
           <div class="results-panel" id="salary-results" aria-live="polite"></div>
-          <p style="margin-top:14px;font-size:.78rem;color:var(--gray-dark);">Methodology: figures come from real job postings with disclosed compensation (collected via Afrorama's job monitoring since 2024) and direct community submissions. Listings without a stated salary are excluded rather than estimated. Each salary is counted once, even if the job stays open for weeks. Use the Year filter to see salaries from a single year. All amounts are converted to annual USD for comparison.</p>
+          <div class="salary-unlock" id="salary-unlock" hidden>
+            <h3 id="unlock-title">See every salary, free</h3>
+            <p>Create a free account to see all results and filter by sector, experience and year. It also lets you add your own salary, anonymously.</p>
+            <div class="access-actions">
+              <a href="/auth?next=/salary" class="btn btn-primary">Create a free account</a>
+              <a href="/auth?next=/salary" class="btn btn-outline">Sign in</a>
+            </div>
+          </div>
+          <p style="margin-top:14px;font-size:.75rem;color:var(--gray-dark);">Methodology: figures come from real job postings with disclosed compensation (collected by afrorama since 2024) and direct community submissions. Listings without a stated salary are excluded rather than estimated. Each salary is counted once, even if the job stays open for weeks. Use the Year filter to see salaries from a single year. All amounts are converted to annual USD for comparison.</p>
         </div>
       </div>
     </div>
@@ -416,48 +426,59 @@
 
 <footer class="footer" aria-label="Site footer">
   <div class="container">
+    <div class="footer-signup">
+      <div class="footer-signup-text">
+        <h2>Social impact jobs in your inbox</h2>
+        <p>A free weekly email with new roles across Africa. Unsubscribe anytime.</p>
+      </div>
+      <form class="footer-signup-form" data-footer-signup novalidate>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="footer-signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <img src="assets/logo-icon.svg" class="footer-logo-icon" alt="" aria-hidden="true">
-          <span style="font-size:1.1rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
+          <img src="/assets/logo-mark-96.png" class="footer-logo-icon" alt="" aria-hidden="true">
+          <span style="font-size:1.125rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
         </div>
         <p>Africa's dedicated platform for social impact careers. Connecting talent with organisations driving meaningful change across all 54 countries.</p>
+        <a href="https://www.linkedin.com/company/afrorama" class="footer-social" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
       </div>
       <div class="footer-col">
-        <h5>Opportunities</h5>
+        <h3>Tools</h3>
         <ul>
-          <li><a href="opportunities.html?type=jobs">Jobs</a></li>
-          <li><a href="opportunities.html?type=internship">Internships</a></li>
-          <li><a href="opportunities.html?type=consultancy">Consultancies</a></li>
-          <li><a href="opportunities.html?type=capacity">Funding &amp; Fellowships</a></li>
+          <li><a href="/cv-analyser">Prepare your CV</a></li>
+          <li><a href="/salary">Compare salaries</a></li>
+          <li><a href="/employers">Find employers</a></li>
+          <li><a href="/post">Post an opportunity</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>For Organisations</h5>
+        <h3>Opportunities</h3>
         <ul>
-          <li><a href="post.html">Post a Role</a></li>
-          <li><a href="#">CV Bank</a></li>
-          <li><a href="#">Pricing</a></li>
-          <li><a href="mailto:hello@afrorama.org">Contact</a></li>
+          <li><a href="/opportunities?type=jobs">Jobs</a></li>
+          <li><a href="/opportunities?type=internship">Internships</a></li>
+          <li><a href="/opportunities?type=capacity">Fellowships</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Company</h5>
+        <h3>Company</h3>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/advertise">Advertise</a></li>
         </ul>
       </div>
     </div>
-    <!-- TrustBox widget - Review Collector -->
-    <div class="trustpilot-widget" data-locale="en-US" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="6a5a0b28ccef572b6dab057e" data-style-height="52px" data-style-width="100%" data-token="3e3805ef-519d-4aa7-a243-def84aac65cd">
-      <a href="https://www.trustpilot.com/review/afrorama.org" target="_blank" rel="noopener">Trustpilot</a>
-    </div>
-    <!-- End TrustBox widget -->
     <div class="footer-bottom">
-      <span>© 2026 Afrorama. All rights reserved.</span>
-      <span>Africa's #1 social impact job board</span>
+      <span>© <span class="footer-year">2027</span> afrorama. All rights reserved.</span>
+      <span>Social impact jobs across Africa, updated every morning</span>
     </div>
   </div>
 </footer>
@@ -474,6 +495,8 @@
 
   let userSalaries = [];
   let allData      = [...SALARY_SEED];
+  let signedIn     = false;
+  const PREVIEW    = 6;   // results visitors see before signing up
 
   // ── Load community salary submissions from Supabase ──────────
   async function loadSubmissions() {
@@ -485,7 +508,10 @@
     } else {
       userSalaries = JSON.parse(localStorage.getItem('afrorama_salary_submissions') || '[]');
     }
-    allData = [...SALARY_SEED, ...userSalaries];
+    // Hide figures that are almost certainly conversion mistakes (a monthly,
+    // daily or local-currency amount saved as yearly USD) until they're fixed
+    const PLAUSIBLE_MAX = 200000;
+    allData = [...SALARY_SEED, ...userSalaries].filter(r => r.unpaid || !r.salary || r.salary <= PLAUSIBLE_MAX);
   }
 
   // All countries of the world (ISO 3166-1 alpha-2, sorted A–Z)
@@ -557,6 +583,23 @@
     {id:'YE',name:'Yemen'},{id:'ZM',name:'Zambia'},{id:'ZW',name:'Zimbabwe'},
   ];
 
+  // Country lists: African countries first, then the rest of the world
+  // (Africa-focused roles based in London, Geneva, Washington…), then Remote
+  function fillCountrySelect(el) {
+    if (!el) return;
+    const africa = (AFRICAN_COUNTRIES || []).slice().sort((a, b) => a.name.localeCompare(b.name));
+    const africaIds = new Set(africa.map(c => c.id));
+    const world = WORLD_COUNTRIES.filter(c => !africaIds.has(c.id));
+    const group = (label, list) => {
+      const g = document.createElement('optgroup'); g.label = label;
+      list.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; g.appendChild(o); });
+      el.appendChild(g);
+    };
+    group('Africa', africa);
+    group('Outside Africa', world);
+    group('Other', [{ id: 'REMOTE', name: 'Remote' }]);
+  }
+
   // ── Populate selects ──────────────────────────────────────────
   function populateSelects() {
     // All 13 sectors from data.js
@@ -576,15 +619,7 @@
       });
     }
 
-    // Filter sidebar → African countries only (data is Africa-focused)
-    const filterCountryEl = document.getElementById('filter-country');
-    if (filterCountryEl) {
-      africaCountries.forEach(c => {
-        const o = document.createElement('option');
-        o.value = c.id; o.textContent = c.name;
-        filterCountryEl.appendChild(o);
-      });
-    }
+    fillCountrySelect(document.getElementById('filter-country'));
   }
 
   // ── Hero stats — fully dynamic from the actual dataset ───────
@@ -598,12 +633,11 @@
   function computeHeroStats() {
     const all = allData;
     const entriesEl = document.getElementById('stat-entries');
-    const yearsEl   = document.getElementById('stat-years');
+    const giveEl    = document.getElementById('give-count');
     const orgsEl    = document.getElementById('stat-orgs');
 
     if (!all.length) {
       if (entriesEl) entriesEl.textContent = '0';
-      if (yearsEl)   yearsEl.textContent   = '0';
       if (orgsEl)    orgsEl.textContent    = '0';
       return;
     }
@@ -611,19 +645,16 @@
     const minYear  = Math.min(...all.map(r => r.year || 2024));
     const maxYear  = Math.max(...all.map(r => r.year || 2024));
     const orgs     = new Set(all.map(r => r.company)).size;
-    const yearsSpan = maxYear - minYear + 1;
-
     if (entriesEl) entriesEl.textContent = all.length.toLocaleString();
-    if (yearsEl)   yearsEl.textContent   = yearsSpan;
+    if (giveEl)    giveEl.textContent    = all.length.toLocaleString() + ' salaries';
     if (orgsEl)    orgsEl.textContent    = orgs + '+';
 
     // "Data from 2024–2026 · updated 19 Oct 2026"
     const updatedEl = document.getElementById('stat-updated');
     const latest = all.map(r => r.created_at).filter(Boolean).sort().pop();
     if (updatedEl) {
-      const range = minYear === maxYear ? `${minYear}` : `${minYear}–${maxYear}`;
       const when = latest ? new Date(latest).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
-      updatedEl.textContent = `Data from ${range}${when ? ` · updated ${when}` : ''}`;
+      updatedEl.textContent = when ? `Updated ${when}` : '';
     }
   }
 
@@ -638,18 +669,20 @@
     computeHeroStats();
     populateYearFilter();
 
+    signedIn = !!user;
+    populateSelects();
+
     if (!user) {
-      // Not signed in: gate the database, show sign-in prompt on contribute card
-      document.getElementById('salary-gate').style.display = 'block';
-      document.getElementById('salary-database').style.display = 'none';
+      // Visitors see a preview (search + country, first few results), then a free-account prompt
+      document.querySelector('.salary-layout').classList.add('no-filters');
       document.getElementById('contribute-signin').style.display = 'block';
+      renderResults();
       return;
     }
 
-    // Signed in: show the contribute form and the database
+    // Signed in: everything, plus the contribute form
     document.getElementById('contribute-form-active').style.display = 'block';
     populateContributeSelects();
-    populateSelects();
     renderResults();
   }
 
@@ -663,14 +696,7 @@
       cSector?.appendChild(o);
     });
 
-    const africaCountries = (window.AfroramaData?.AFRICAN_COUNTRIES || [])
-      .slice().sort((a, b) => a.name.localeCompare(b.name));
-    const cCountry = document.getElementById('c-country');
-    africaCountries.forEach(c => {
-      const o = document.createElement('option');
-      o.value = c.id; o.textContent = c.name;
-      cCountry?.appendChild(o);
-    });
+    fillCountrySelect(document.getElementById('c-country'));
   }
 
   // ── Contribute form submission ────────────────────────────────
@@ -736,7 +762,7 @@
 
   function renderResults() {
     const { query, sector, country, exp, period } = getFilters();
-    const sort = document.getElementById('salary-sort')?.value || 'salary-desc';
+    const sort = document.getElementById('salary-sort')?.value || 'datapoints';
 
     // Filter
     let records = allData.filter(r => {
@@ -769,14 +795,25 @@
     });
 
     const counter = document.getElementById('salary-results-count');
-    if (counter) counter.innerHTML = `<strong>${grouped.length}</strong> result${grouped.length !== 1 ? 's' : ''} found`;
+    if (counter) counter.innerHTML = `<strong>${grouped.length}</strong> result${grouped.length !== 1 ? 's' : ''}`;
+
+    // Visitors: first few results, then the free-account prompt
+    const unlock = document.getElementById('salary-unlock');
+    const total = grouped.length;
+    if (!signedIn && total > PREVIEW) {
+      grouped = grouped.slice(0, PREVIEW);
+      unlock.hidden = false;
+      document.getElementById('unlock-title').textContent = `See all ${total.toLocaleString()} results, free`;
+    } else if (unlock) {
+      unlock.hidden = true;
+    }
 
     const container = document.getElementById('salary-results');
     if (!grouped.length) {
       if (!allData.length) {
-        container.innerHTML = `<div class="no-results-msg"><div style="font-size:36px;margin-bottom:12px;">📊</div><h4>No salary data yet</h4><p>Be one of the first to contribute once submissions open. Check back soon.</p></div>`;
+        container.innerHTML = `<div class="no-results-msg"><h4>No salary data yet</h4><p>Be one of the first to contribute once submissions open. Check back soon.</p></div>`;
       } else {
-        container.innerHTML = `<div class="no-results-msg"><div style="font-size:36px;margin-bottom:12px;">🔍</div><h4>No results</h4><p>Try adjusting your search or filters.</p></div>`;
+        container.innerHTML = `<div class="no-results-msg"><h4>No results</h4><p>Try a shorter job title, or all countries.</p></div>`;
       }
       return;
     }
@@ -784,6 +821,7 @@
     // Build country name lookup from both world + African country lists
     const COUNTRY_NAMES = {};
     WORLD_COUNTRIES.forEach(c => { COUNTRY_NAMES[c.id] = c.name; });
+    COUNTRY_NAMES.REMOTE = 'Remote';
     (AFRICAN_COUNTRIES || []).forEach(c => { COUNTRY_NAMES[c.id] = c.name; });
     const MAX_GLOBAL = Math.max(...grouped.map(g => g.stats.max), 1);
 
@@ -802,12 +840,20 @@
       let salaryHTML = '';
       if (allUnpaid) {
         salaryHTML = `
-          <div class="salary-main-num" style="color:var(--green-dk);font-size:1.8rem;">Unpaid / Voluntary</div>
+          <div class="salary-main-num">Unpaid / voluntary</div>
           <div class="salary-label">No financial compensation</div>`;
       } else {
-        const ps = paidRecords.map(r => r.salary);
-        const pMin = Math.min(...ps), pMax = Math.max(...ps);
-        const pMedian = ps.sort((a,b)=>a-b)[Math.floor(ps.length/2)];
+        const ps = paidRecords.map(r => r.salary).sort((a,b)=>a-b);
+        const pMin = ps[0], pMax = ps[ps.length - 1];
+        const mid = Math.floor(ps.length / 2);
+        // True median: with an even count, the average of the two middle figures
+        const pMedian = Math.round(ps.length % 2 ? ps[mid] : (ps[mid - 1] + ps[mid]) / 2);
+        const kLabel = v => v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${v.toLocaleString()}`;
+        if (ps.length === 1) {
+          salaryHTML = `
+          <div class="salary-main-num">$${pMedian.toLocaleString()}</div>
+          <div class="salary-label">Reported annual salary (USD), one report${someUnpaid ? ' · plus unpaid variants' : ''}</div>`;
+        } else {
         const minPct = ((pMin / MAX_GLOBAL) * 100).toFixed(0);
         const maxPct = ((pMax / MAX_GLOBAL) * 100).toFixed(0);
         const fillWidth = Math.max(1, maxPct - minPct);
@@ -815,19 +861,17 @@
         const medianPct = ((pMedian - pMin) / Math.max(pMax - pMin, 1) * fillWidth + Number(minPct)).toFixed(1);
         salaryHTML = `
           <div class="salary-main-num">$${pMedian.toLocaleString()}</div>
-          <div class="salary-label">Median annual salary (USD)${someUnpaid ? ' · includes unpaid variants' : ''}</div>
+          <div class="salary-label">Median annual salary (USD), ${ps.length} reports${someUnpaid ? ' · plus unpaid variants' : ''}</div>
           <div class="salary-bar-wrap" style="margin-bottom:6px;">
-            <span class="salary-bar-min" title="Lowest reported">$${(pMin/1000).toFixed(0)}k</span>
+            <span class="salary-bar-min" title="Lowest reported">${kLabel(pMin)}</span>
             <div class="salary-range-bar" title="Range: $${pMin.toLocaleString()} – $${pMax.toLocaleString()} · Median: $${pMedian.toLocaleString()}">
               <div class="salary-range-fill" style="left:${minPct}%;width:${fillWidth}%;"></div>
               <div class="salary-range-median" style="left:${medianPct}%;" title="Median: $${pMedian.toLocaleString()}"></div>
             </div>
-            <span class="salary-bar-max" title="Highest reported">$${(pMax/1000).toFixed(0)}k</span>
+            <span class="salary-bar-max" title="Highest reported">${kLabel(pMax)}</span>
           </div>
-          <div style="font-size:.68rem;color:var(--gray-dark);display:flex;gap:12px;flex-wrap:wrap;">
-            <span>◼ orange bar = salary range</span>
-            <span>● black dot = median</span>
-          </div>`;
+`;
+        }
       }
 
       return `
@@ -838,18 +882,18 @@
               <div class="salary-position">${esc(g.position)}</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0;">
-              ${allUnpaid ? '<span class="salary-tag" style="background:rgba(63,126,68,.1);border-color:#3F7E44;color:#275a2a;">Voluntary</span>' : ''}
-              <span class="salary-tag" style="background:rgba(63,126,68,.08);border-color:#3F7E44;color:#275a2a;">${esc(g.sector.split('&')[0].trim())}</span>
+              ${allUnpaid ? '<span class="salary-tag">Voluntary</span>' : ''}
+              ${g.sector ? `<span class="salary-tag">${esc(g.sector.split('&')[0].trim())}</span>` : ''}
               ${g.country ? `<span class="salary-tag">${COUNTRY_NAMES[g.country] || g.country}</span>` : ''}
             </div>
           </div>
           <div class="salary-card-body">
             ${salaryHTML}
             <div class="salary-meta">
-              <span class="salary-meta-item">📊 ${count} data point${count !== 1 ? 's' : ''}</span>
-              ${yearLabel ? `<span class="salary-meta-item">🗓 ${yearLabel}</span>` : ''}
-              ${yrs ? `<span class="salary-meta-item">💼 ${esc(yrs)} exp</span>` : ''}
-              ${!allUnpaid ? `<span class="salary-meta-item">📈 Range: $${Math.min(...paidRecords.map(r=>r.salary)).toLocaleString()} – $${Math.max(...paidRecords.map(r=>r.salary)).toLocaleString()}</span>` : ''}
+              <span class="salary-meta-item">${count} data point${count !== 1 ? 's' : ''}</span>
+              ${yearLabel ? `<span class="salary-meta-item">${yearLabel}</span>` : ''}
+              ${yrs ? `<span class="salary-meta-item">${esc(yrs)} exp</span>` : ''}
+              ${paidRecords.length > 1 ? `<span class="salary-meta-item">Range: $${Math.min(...paidRecords.map(r=>r.salary)).toLocaleString()} – $${Math.max(...paidRecords.map(r=>r.salary)).toLocaleString()}</span>` : ''}
             </div>
           </div>
         </div>`;
@@ -869,6 +913,15 @@
     document.getElementById(id)?.addEventListener('input', () => { clearTimeout(t); t = setTimeout(renderResults, 300); });
     document.getElementById(id)?.addEventListener('change', renderResults);
   });
+  // Popular searches
+  document.querySelectorAll('.lookup-chips button').forEach(b => b.addEventListener('click', () => {
+    const input = document.getElementById('salary-search');
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    document.querySelectorAll('.lookup-chips button').forEach(x => x.setAttribute('aria-pressed', 'false'));
+    b.setAttribute('aria-pressed', String(on));
+    input.value = on ? b.dataset.q : '';
+    renderResults();
+  }));
   document.getElementById('btn-clear-filters')?.addEventListener('click', () => {
     ['filter-sector','filter-country','filter-exp'].forEach(id => { const el = document.getElementById(id); if(el) el.value = ''; });
     const periodEl = document.getElementById('filter-period'); if (periodEl) periodEl.value = '';

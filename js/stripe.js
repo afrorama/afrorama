@@ -1,4 +1,4 @@
-/* ===== AFRORAMA STRIPE PAYMENTS =====
+/* ===== afrorama STRIPE PAYMENTS =====
  *
  * TWO SETUP OPTIONS — choose one:
  *
@@ -22,8 +22,8 @@
  *  5. Paste your project URL in CHECKOUT_ENDPOINT below
  *
  * ── Products to create in Stripe ──
- *  • Afrorama Membership     — coming soon   (not launching yet)
- *  • No Wahala CV Boost      — $3            (one-time)
+ *  • afrorama Membership     — coming soon   (not launching yet)
+ *  • No Wahala CV Boost      — $5            (one-time)
  *  • Office Hours session    — $49           (one-time)
  *  • Job listing             — $29           (one-time)
  */
@@ -54,10 +54,11 @@ function _hasEndpoint()       { return !CHECKOUT_ENDPOINT.includes('YOUR'); }
 function _isDemo()            { return !_isConfigured() && !_hasLink('membership') && !_hasEndpoint(); }
 
 const PRICE_LABELS = {
-  membership:   'Afrorama Membership (coming soon)',
-  cv_boost:     'No Wahala CV Boost ($3)',
+  membership:   'afrorama Membership (coming soon)',
+  cv_boost:     'No Wahala CV Boost ($5)',
   office_hours: 'Office Hours session ($49)',
   job_listing:  'Job listing ($29)',
+  sponsor_month: 'Sponsored card, one month ($75)',
 };
 
 /* ── Option A: redirect to Payment Link ── */
@@ -75,14 +76,17 @@ async function _payLink(type, userId) {
 async function _payCheckout(type, userId, userEmail) {
   const sb      = window.AfroramaSupabase?.getSupabase();
   const session = await sb?.auth.getSession();
-  const token   = session?.data?.session?.access_token || '';
+  const token   = session?.data?.session?.access_token;
+
+  // Job posters are usually logged out. An empty "Bearer " header is rejected
+  // by the Supabase gateway before the function runs, so send the public
+  // apikey always and a user token only when there is one.
+  const headers = { 'Content-Type': 'application/json', 'apikey': typeof SUPABASE_ANON_KEY !== 'undefined' ? SUPABASE_ANON_KEY : '' };
+  if (token) headers['Authorization'] = 'Bearer ' + token;
 
   const res = await fetch(CHECKOUT_ENDPOINT, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer ' + token,
-    },
+    headers,
     body: JSON.stringify({
       type, userId, userEmail,
       origin: window.location.origin,

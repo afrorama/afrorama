@@ -7,7 +7,7 @@ import { trySubmitSalary } from './currency.ts';
 
 export interface ScrapedListing {
   id: string; title: string; organisation: string; type: string; sector: string;
-  location: string; country: string; deadline: string | null; posted: string;
+  location: string; country: string | null; deadline: string | null; posted: string;
   salary: string; description: string; apply_url: string; org_domain: string; source: string;
 }
 
@@ -25,7 +25,7 @@ export async function saveListing(supabase: any, l: ScrapedListing, opts: { subm
   });
   if (error) { console.error(`[saveListing] insert ${l.id}: ${error.message}`); return 'error'; }
   // Salary Intelligence: once per listing, and only for Africa-based pay
-  if (opts.submitSalary) {
+  if (opts.submitSalary && l.country) {
     await trySubmitSalary(supabase, {
       company: l.organisation, position: l.title, salaryText: l.salary,
       experienceText: null, sector: l.sector, country: l.country,

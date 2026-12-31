@@ -17,6 +17,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -88,7 +89,7 @@ async function extractAndFormat(
 
   if (!apiKey || excerpt.length < 100) return null;
 
-  const prompt = `You are extracting structured data from a job listing for Afrorama, Africa's social impact job board.
+  const prompt = `You are extracting structured data from a job listing for afrorama, Africa's social impact job board.
 
 From the text below extract:
 - Job title (exact wording)
@@ -197,7 +198,9 @@ BULLETS:
   }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[jobberman-scraper] Starting…');
 
   let totalImported = 0, totalSkipped = 0;

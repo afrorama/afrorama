@@ -1,5 +1,5 @@
 /**
- * Afrorama — job sitemap
+ * afrorama — job sitemap
  *
  * GET /sitemap-jobs.xml (rewritten here by vercel.json)
  *
