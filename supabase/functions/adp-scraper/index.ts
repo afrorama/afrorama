@@ -18,6 +18,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { africanIsoIn } from '../_shared/africa.ts';
 import { stripHtml, summariseJob, mapSector, mapType } from '../_shared/summarise.ts';
 import { saveListing } from '../_shared/listings.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -39,7 +40,9 @@ const API = 'https://workforcenow.adp.com/mascsr/default/careercenter/public/eve
 const HEADERS = { 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; Afrorama/1.0)' };
 const money = (n: number) => Math.round(n).toLocaleString('en-US');
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   let inserted = 0, updated = 0, errors = 0, skipped = 0;
 
   for (const org of ORGS) {

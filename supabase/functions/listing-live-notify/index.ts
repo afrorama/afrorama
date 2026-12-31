@@ -25,6 +25,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -72,7 +73,7 @@ async function sendEmail(to: string, subject: string, html: string): Promise<boo
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from:    FROM_EMAIL,
+      from:    `afrorama <${FROM_EMAIL}>`,
       to,
       bcc:     [FROM_EMAIL, TRUSTPILOT_BCC],
       subject,
@@ -191,7 +192,9 @@ function emailHTML(opts: {
 </html>`;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[listing-live-notify] Starting...');
 
   const since = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();

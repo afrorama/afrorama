@@ -1,10 +1,10 @@
-/* ===== AFRORAMA DATA LAYER ===== */
+/* ===== afrorama DATA LAYER ===== */
 
 const TYPES = {
-  jobs:        { label: 'Jobs',                          color: '#FFE400', text: '#1C1D1C', icon: '💼' },
-  internship:  { label: 'Internship & Volunteering',     color: '#4FC3F7', text: '#1C1D1C', icon: '🌱' },
-  consultancy: { label: 'Consultancy & Research',        color: '#FF6B35', text: '#FFFFFF', icon: '🔬' },
-  capacity:    { label: 'Capacity Building & Funding',   color: '#9B5DE5', text: '#FFFFFF', icon: '🚀' },
+  jobs:        { label: 'Jobs',                          color: '#FFE400', text: '#1C1D1C', icon: '' },
+  internship:  { label: 'Internship & Volunteering',     color: '#4FC3F7', text: '#1C1D1C', icon: '' },
+  consultancy: { label: 'Consultancy & Research',        color: '#FF6B35', text: '#FFFFFF', icon: '' },
+  capacity:    { label: 'Capacity Building & Funding',   color: '#9B5DE5', text: '#FFFFFF', icon: '' },
 };
 
 const SECTORS = [
@@ -16,6 +16,7 @@ const SECTORS = [
   'Governance & Public Policy',
   'Health',
   'Human Rights',
+  'Humanitarian Response',
   'Infrastructure & Urban Development',
   'Innovation & Technology',
   'Peacebuilding',
@@ -298,8 +299,8 @@ const SEED_JOBS = [
 function getAllJobs() {
   try {
     // 1. Seed jobs (hardcoded in data.js)
-    // 2. Admin-imported jobs (from admin-opportunities.html — same localStorage)
-    // 3. User-submitted paid listings (from post.html)
+    // 2. Admin-imported jobs (from /admin-opportunities — same localStorage)
+    // 3. User-submitted paid listings (from /post)
     const adminRaw  = localStorage.getItem('afrorama_admin_opps');
     const userRaw   = localStorage.getItem('afrorama_jobs');
     const adminOpps = adminRaw ? JSON.parse(adminRaw) : [];

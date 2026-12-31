@@ -25,6 +25,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -118,7 +119,7 @@ async function formatWithClaude(title: string, bodyText: string): Promise<{ desc
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001', max_tokens: 400,
-        messages: [{ role: 'user', content: `You are writing a job summary for Afrorama, Africa's social impact job board. The description below may include German section headings — read it in whichever language it's written, but write your summary in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 drawn from the opening overview\n- Bullets 2–5 begin with a strong imperative verb\n- Concise and action-oriented, British English spelling\n\nTask 2 — Extract salary or compensation (be thorough): look for ANY clue — explicit figures, ranges, allowances. Only write none if there is absolutely zero mention of pay, salary, or compensation\n\nJob: ${title} at ${ORG}\n\nDescription:\n${bodyText.slice(0, 8000)}\n\nReturn:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
+        messages: [{ role: 'user', content: `You are writing a job summary for afrorama, Africa's social impact job board. The description below may include German section headings — read it in whichever language it's written, but write your summary in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 drawn from the opening overview\n- Bullets 2–5 begin with a strong imperative verb\n- Concise and action-oriented, British English spelling\n\nTask 2 — Extract salary or compensation (be thorough): look for ANY clue — explicit figures, ranges, allowances. Only write none if there is absolutely zero mention of pay, salary, or compensation\n\nJob: ${title} at ${ORG}\n\nDescription:\n${bodyText.slice(0, 8000)}\n\nReturn:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
       }),
     });
     if (!res.ok) return { description: fallbackDesc(bodyText, ORG), salary: DISCLAIMER_SALARY_FALLBACK };
@@ -130,7 +131,9 @@ async function formatWithClaude(title: string, bodyText: string): Promise<{ desc
   } catch { return { description: fallbackDesc(bodyText, ORG), salary: DISCLAIMER_SALARY_FALLBACK }; }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[agora-verkehrswende-scraper] Starting...');
 
   let totalImported = 0, totalSkipped = 0;

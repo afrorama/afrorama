@@ -21,6 +21,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -177,7 +178,7 @@ async function formatWithClaude(title: string, bodyText: string): Promise<{ desc
         // section with the actual salary often sits 8-10k characters in,
         // well past other sources' typical length) — send the whole thing
         // rather than a short prefix, Haiku's context window handles it easily.
-        messages: [{ role: 'user', content: `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 drawn from the opening overview\n- Bullets 2–5 begin with a strong imperative verb\n- Concise and action-oriented, British English spelling\n\nTask 2 — Extract salary or compensation (be thorough): look for ANY clue anywhere in the text — explicit figures, ranges, allowances or stipends, often found in a section like "Offer and Location" or "Compensation". Only write none if there is absolutely zero mention of pay, salary, or compensation\n\nJob: ${title} at ${ORG}\n\nDescription:\n${bodyText.slice(0, 15000)}\n\nReturn:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
+        messages: [{ role: 'user', content: `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 drawn from the opening overview\n- Bullets 2–5 begin with a strong imperative verb\n- Concise and action-oriented, British English spelling\n\nTask 2 — Extract salary or compensation (be thorough): look for ANY clue anywhere in the text — explicit figures, ranges, allowances or stipends, often found in a section like "Offer and Location" or "Compensation". Only write none if there is absolutely zero mention of pay, salary, or compensation\n\nJob: ${title} at ${ORG}\n\nDescription:\n${bodyText.slice(0, 15000)}\n\nReturn:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
       }),
     });
     if (!res.ok) return { description: fallbackDesc(bodyText, ORG), salary: 'See listing' };
@@ -189,7 +190,9 @@ async function formatWithClaude(title: string, bodyText: string): Promise<{ desc
   } catch { return { description: fallbackDesc(bodyText, ORG), salary: 'See listing' }; }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[bridgeforbillions-scraper] Starting...');
 
   let totalImported = 0, totalSkipped = 0;

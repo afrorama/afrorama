@@ -4,41 +4,45 @@
 <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analytics — Afrorama Admin</title>
+<title>Analytics | afrorama Admin</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <style>
   body { background: var(--gray-light, #F6F5F2); }
   .wrap { max-width: 1000px; margin: 0 auto; padding: 40px 20px 80px; }
-  h1 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2rem; letter-spacing: .04em; margin-bottom: 6px; }
-  .subhead { color: var(--gray-dark); font-size: .85rem; margin-bottom: 32px; }
+  h1 { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; letter-spacing: -0.01em; margin-bottom: 6px; font-weight: 700;}
+  .subhead { color: var(--gray-dark); font-size: .875rem; margin-bottom: 32px; }
   .stat-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-bottom: 32px; }
-  .stat-card { background: #fff; border: 2px solid var(--dark); border-radius: 14px; padding: 20px 18px; box-shadow: 3px 3px 0 var(--dark); }
-  .stat-num { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2.4rem; line-height: 1; color: var(--dark); }
-  .stat-label { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--gray-dark); margin-top: 4px; }
-  .section-card { background: #fff; border: 2px solid var(--dark); border-radius: 14px; box-shadow: 3px 3px 0 var(--dark); margin-bottom: 24px; overflow: hidden; }
-  .section-head { background: var(--dark); color: var(--yellow); font-family: 'Bebas Neue', Impact, sans-serif; letter-spacing: .06em; padding: 12px 18px; font-size: .95rem; }
+  .stat-card { background: #fff; border: 1px solid var(--line, #E4E2DC); border-radius: 14px; padding: 20px 18px; box-shadow: none; }
+  .stat-num { font-family: 'Inter', system-ui, sans-serif; font-size: 2.5rem; line-height: 1; color: var(--dark); font-weight: 700;}
+  .stat-label { font-size: .75rem; text-transform: none; letter-spacing: 0; color: var(--gray-dark); margin-top: 4px; }
+  .section-card { background: #fff; border: 1px solid var(--line, #E4E2DC); border-radius: 14px; box-shadow: none; margin-bottom: 24px; overflow: hidden; }
+  .section-head { background: var(--dark); color: var(--yellow); font-family: 'Inter', system-ui, sans-serif; letter-spacing: -0.01em; padding: 12px 18px; font-size: 1rem; font-weight: 700;}
   .section-body { padding: 0; }
-  table { width: 100%; border-collapse: collapse; font-size: .85rem; }
-  th { text-align: left; padding: 10px 16px; font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--gray-dark); border-bottom: 1px solid var(--gray-mid); }
+  table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+  th { text-align: left; padding: 10px 16px; font-size: .75rem; text-transform: none; letter-spacing: 0; color: var(--gray-dark); border-bottom: 1px solid var(--gray-mid); }
   td { padding: 10px 16px; border-bottom: 1px solid var(--gray-mid, #eee); vertical-align: middle; }
   tr:last-child td { border-bottom: none; }
   tr:hover td { background: var(--gray-light); }
   .bar-wrap { width: 120px; height: 6px; background: var(--gray-mid); border-radius: 3px; display: inline-block; vertical-align: middle; margin-left: 8px; }
-  .bar-fill { height: 100%; background: var(--yellow); border-radius: 3px; border: 1px solid var(--dark); }
-  .badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .7rem; font-weight: 700; border: 1.5px solid var(--dark); }
+  .bar-fill { height: 100%; background: var(--yellow); border-radius: 3px; border: 1px solid var(--line, #E4E2DC); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 100px; font-size: .6875rem; font-weight: 700; border: 1px solid var(--line, #E4E2DC); }
   .badge-paid { background: var(--yellow); color: var(--dark); }
   .badge-free { background: transparent; color: var(--gray-dark); }
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
   @media (max-width: 640px) { .two-col { grid-template-columns: 1fr; } }
   #login-screen { max-width: 360px; margin: 80px auto; }
-  .admin-card { background: #fff; border: 2.5px solid var(--dark); border-radius: 16px; padding: 28px; }
-  .form-input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-mid, #ddd); border-radius: 8px; font-size: .9rem; font-family: inherit; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 100px; border: 2px solid var(--dark); font-weight: 700; cursor: pointer; font-size: .88rem; }
+  .admin-card { background: #fff; border: 1px solid var(--line, #E4E2DC); border-radius: 16px; padding: 28px; }
+  .form-input { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-mid, #ddd); border-radius: 8px; font-size: .875rem; font-family: inherit; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 100px; border: 1px solid var(--line, #E4E2DC); font-weight: 700; cursor: pointer; font-size: .875rem; }
   .btn-primary { background: var(--yellow, #FFE400); color: var(--dark); }
-  .loading { text-align: center; padding: 40px; color: var(--gray-dark); font-size: .9rem; }
+  .loading { text-align: center; padding: 40px; color: var(--gray-dark); font-size: .875rem; }
   .note { font-size: .75rem; color: var(--gray-dark); padding: 10px 16px; font-style: italic; border-top: 1px solid var(--gray-mid); }
 </style>
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 
@@ -46,7 +50,7 @@
 
   <!-- Login -->
   <div id="login-screen" class="admin-card">
-    <h3 style="font-family:'Bebas Neue',Impact,sans-serif;font-size:1.2rem;margin-bottom:14px;">Admin login</h3>
+    <h3 style="font-family: 'Inter', system-ui, sans-serif;font-size:1.25rem;margin-bottom:14px; font-weight: 700;">Admin login</h3>
     <div class="form-group" style="margin-bottom:14px;">
       <input class="form-input" id="admin-pass" type="password" placeholder="Enter admin password" autocomplete="current-password">
     </div>
@@ -183,8 +187,8 @@
       rows.filter(r => (r.apply_clicks || 0) > 0).slice(0, 20).map(r => `
         <tr>
           <td>
-            <div style="font-weight:600;font-size:.82rem;">${esc(r.title)}</div>
-            <div style="font-size:.72rem;color:var(--gray-dark);">${esc(r.organisation)}</div>
+            <div style="font-weight:600;font-size:.875rem;">${esc(r.title)}</div>
+            <div style="font-size:.75rem;color:var(--gray-dark);">${esc(r.organisation)}</div>
           </td>
           <td style="white-space:nowrap;">
             <strong>${r.apply_clicks}</strong>
@@ -229,14 +233,15 @@
     document.querySelector('#table-paid tbody').innerHTML = paid.length
       ? paid.map(r => `
           <tr>
-            <td style="font-weight:600;font-size:.82rem;">${esc(r.title)}</td>
-            <td style="font-size:.82rem;">${esc(r.organisation)}</td>
-            <td style="font-size:.78rem;color:var(--gray-dark);">${r.deadline || '—'}</td>
+            <td style="font-weight:600;font-size:.875rem;">${esc(r.title)}</td>
+            <td style="font-size:.875rem;">${esc(r.organisation)}</td>
+            <td style="font-size:.75rem;color:var(--gray-dark);">${r.deadline || '—'}</td>
             <td><strong>${r.apply_clicks || 0}</strong></td>
           </tr>`).join('')
       : '<tr><td colspan="4" style="text-align:center;color:var(--gray-dark);padding:20px;">No paid listings yet</td></tr>';
   }
 })();
 </script>
+<script src="/js/admin-shell.js"></script>
 </body>
 </html>

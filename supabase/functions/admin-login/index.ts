@@ -18,8 +18,8 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, x-admin-password',
 };
 
-Deno.serve((req) => {
+Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
-  const ok = isAdmin(req);
+  const ok = await isAdmin(req);
   return Response.json({ ok }, { status: ok ? 200 : 401, headers: CORS });
 });

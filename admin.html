@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Admin | afrorama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <style>
+    [hidden] { display: none !important; }
+    .hub-signin { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .hub-signin form { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 32px; width: 100%; max-width: 380px; }
+    .hub-signin .logo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.125rem; margin-bottom: 18px; }
+    .hub-signin h1 { font-size: 1.75rem !important; margin: 0 0 4px; }
+    .hub-signin p { color: var(--gray-dark); font-size: .9375rem; margin: 0 0 20px; }
+    .hub-signin label { display: block; font-weight: 700; font-size: .9375rem; margin-bottom: 6px; }
+    .hub-signin input { width: 100%; box-sizing: border-box; font: inherit; padding: 11px 14px; border: 1px solid #CFCDC6; border-radius: 12px; margin-bottom: 14px; }
+    .hub-signin .btn { width: 100%; justify-content: center; }
+    .hub-msg { color: #B3261E; font-weight: 600; font-size: .9375rem; min-height: 1.3em; margin: 12px 0 0 !important; }
+    .hub { max-width: 1100px; margin: 0 auto; padding: 36px 24px 80px; }
+    .hub h1 { font-size: 2.25rem !important; margin: 0 0 6px; }
+    .hub > p { color: #3D3C39; margin: 0 0 28px; }
+    .hub-group { margin-bottom: 28px; }
+    .hub-group h2 { font-size: .8125rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-dark); margin: 0 0 10px; }
+    .hub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .hub-grid a { display: block; height: 100%; box-sizing: border-box; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; color: var(--dark); text-decoration: none; transition: border-color .15s; }
+    .hub-grid a:hover { border-color: var(--dark); }
+    .hub-grid a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+    .hub-grid strong { display: block; font-size: 1.0625rem; margin-bottom: 4px; }
+    .hub-grid span { font-size: .875rem; color: #5F5E5A; line-height: 1.45; }
+  </style>
+</head>
+<body>
+
+<main class="hub-signin" id="signin" hidden>
+  <form id="signin-form">
+    <div class="logo"><img src="/assets/logo-mark-96.png" alt="" width="28" height="28"> afrorama</div>
+    <h1>Admin</h1>
+    <p>Sign in once to use every admin tool. You stay signed in until you close this tab.</p>
+    <label for="admin-pass">Admin password</label>
+    <input id="admin-pass" type="password" autocomplete="current-password" required>
+    <button class="btn btn-yellow" type="submit">Sign in</button>
+    <p class="hub-msg" id="signin-msg" role="alert"></p>
+  </form>
+</main>
+
+<main class="hub" id="hub" hidden>
+  <h1>Admin</h1>
+  <p>Everything you need to run afrorama. None of these pages are linked from the public site or shown in Google.</p>
+
+  <section class="hub-group" aria-labelledby="g-review">
+    <h2 id="g-review">Waiting for you</h2>
+    <ul class="hub-grid" role="list">
+      <li><a href="/admin-free-posts"><strong>Free posts</strong><span>Approve or reject free job posts from small NGOs.</span></a></li>
+      <li><a href="/admin-sponsors"><strong>Sponsors</strong><span>Approve paid sponsored cards, add your own, and copy monthly reports.</span></a></li>
+      <li><a href="/admin-cv-bank"><strong>CV Bank</strong><span>People who want to be put forward: filter by sector and experience, open CVs.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="hub-group" aria-labelledby="g-jobs">
+    <h2 id="g-jobs">Jobs and data</h2>
+    <ul class="hub-grid" role="list">
+      <li><a href="/admin-opportunities"><strong>Opportunities</strong><span>Every listing: edit, delete, add by hand, import and check what's live.</span></a></li>
+      <li><a href="/admin-scrape"><strong>Scrape and publish</strong><span>Pull a job from a web address or PDF and publish it.</span></a></li>
+      <li><a href="/admin-salary"><strong>Salaries</strong><span>Check and fix salary submissions.</span></a></li>
+      <li><a href="/admin-analytics"><strong>Analytics</strong><span>Apply clicks by listing and by source.</span></a></li>
+    </ul>
+  </section>
+
+  <section class="hub-group" aria-labelledby="g-share">
+    <h2 id="g-share">Sharing</h2>
+    <ul class="hub-grid" role="list">
+      <li><a href="/newsletter"><strong>Newsletter</strong><span>Pick this week's roles and format them for LinkedIn and WhatsApp.</span></a></li>
+    </ul>
+  </section>
+</main>
+
+<script src="/js/admin-auth.js"></script>
+<script src="/js/admin-shell.js"></script>
+<script>
+(function () {
+  const next = new URLSearchParams(location.search).get('next');
+  // Only ever return to a page on this site
+  const safeNext = next && /^\/[a-z0-9-]+(\.html)?(\?[^\s]*)?$/i.test(next) ? next : null;
+
+  AfroramaAdmin.isLoggedIn().then(ok => {
+    if (ok && safeNext) return location.replace(safeNext);
+    document.getElementById(ok ? 'hub' : 'signin').hidden = false;
+    if (!ok) document.getElementById('admin-pass').focus();
+  });
+
+  document.getElementById('signin-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const msg = document.getElementById('signin-msg'), btn = e.submitter;
+    btn.disabled = true; msg.textContent = '';
+    if (await AfroramaAdmin.login(document.getElementById('admin-pass').value)) {
+      location.replace(safeNext || '/admin');
+    } else {
+      btn.disabled = false;
+      msg.textContent = 'That password is not right. Try again.';
+    }
+  });
+})();
+</script>
+</body>
+</html>

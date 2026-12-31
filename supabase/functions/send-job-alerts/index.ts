@@ -2,7 +2,7 @@
  * Afrorama — send-job-alerts Edge Function
  *
  * Runs daily via pg_cron. For each active subscriber, checks whether it's time
- * to send (daily = every day, weekly = every 7 days), fetches matching new
+ * to send (daily = every day, weekly = Mondays), fetches matching new
  * listings, and sends a digest email via Resend.
  *
  * Deploy: supabase functions deploy send-job-alerts
@@ -21,6 +21,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -28,7 +29,7 @@ const supabase = createClient(
 );
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') || '';
-const FROM_EMAIL     = 'hello@afrorama.org';
+const FROM_EMAIL     = ['hello', 'afrorama.org'].join('@');
 const SITE_URL       = 'https://www.afrorama.org';
 
 const REGION_COUNTRY_IDS: Record<string, string[]> = {
@@ -45,6 +46,21 @@ const TYPE_LABELS: Record<string, string> = {
   consultancy: 'Consultancy',
   capacity:    'Capacity Building',
 };
+
+// Same rule as is_africa_role() in the database and isAfricaRole() in api/_shared.js
+const AFRICA_ISO = new Set('DZ AO BJ BW BF BI CV CM CF TD KM CG CD CI DJ EG GQ ER SZ ET GA GM GH GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG TN UG ZM ZW EH ZZ'.split(' '));
+const AFRICA_WORDS = /remote|africa|afrique|algeria|angola|benin|botswana|burkina|burundi|cabo verde|cape verde|cameroon|chad|comoros|congo|kinshasa|ivoire|ivory coast|djibouti|egypt|guinea|eritrea|eswatini|swaziland|ethiopia|gabon|gambia|ghana|kenya|lesotho|liberia|libya|madagascar|malawi|mali|mauritania|mauritius|morocco|mozambique|namibia|niger|nigeria|rwanda|sao tome|senegal|seychelles|sierra leone|somalia|sudan|tanzania|togo|tunisia|uganda|zambia|zimbabwe|sahel|horn of africa/i;
+const AFRICA_TITLE = /\bafric|\bafriq|\bsahel\b/i;
+function isAfricaRole(l: { country: string | null; location: string | null; title?: string | null }): boolean {
+  const c = String(l.country || '').toUpperCase();
+  return !c || AFRICA_ISO.has(c) || AFRICA_WORDS.test(l.location || '') || AFRICA_TITLE.test(l.title || '');
+}
+
+const slug = (s: string) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80);
+const jobUrl = (l: Listing) =>
+  `${SITE_URL}/jobs/${encodeURIComponent(l.id)}/${slug(l.title + ' ' + l.organisation)}?utm_source=afrorama&utm_medium=email&utm_campaign=job-alerts`;
+const prettyDate = (d: string) => new Date(d.slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
 
 interface Subscriber {
   id: string;
@@ -74,11 +90,11 @@ interface Listing {
 }
 
 function shouldSendToday(sub: Subscriber): boolean {
-  if (!sub.last_sent_at) return true;
+  if (!sub.last_sent_at) return sub.frequency === 'daily' || new Date().getUTCDay() === 1;
   const elapsed = Date.now() - new Date(sub.last_sent_at).getTime();
-  return sub.frequency === 'daily'
-    ? elapsed >= 20 * 3600 * 1000
-    : elapsed >= 6 * 24 * 3600 * 1000;
+  if (sub.frequency === 'daily') return elapsed >= 20 * 3600 * 1000;
+  // Weekly alerts go out on Mondays, as the sign-up page says
+  return new Date().getUTCDay() === 1 && elapsed >= 6 * 24 * 3600 * 1000;
 }
 
 function getListingCutoff(sub: Subscriber): Date {
@@ -107,123 +123,66 @@ function esc(s: unknown): string {
     .replace(/"/g, '&quot;');
 }
 
-function buildEmail(sub: Subscriber, listings: Listing[]): { subject: string; html: string } {
-  const firstName  = sub.name ? sub.name.trim().split(/\s+/)[0] : null;
-  const greeting   = firstName ? `Hi ${esc(firstName)},` : 'Hi,';
-  const freq       = sub.frequency === 'daily' ? 'daily' : 'weekly';
-  const unsubUrl   = `${SITE_URL}/job-alerts?unsubscribe=${sub.unsubscribe_token}`;
-  const total      = listings.length;
-  const preview    = listings.slice(0, 20); // Show max 20 — featured listings are pinned first so they always make the cut
-  const hasMore    = total > 20;
-  // "matching your alerts" rather than "new" — featured listings repeat in every
-  // send until they expire, so not everything shown is necessarily new.
-  const subject    = `${total} opportunit${total === 1 ? 'y' : 'ies'} matching your alerts`;
+function buildEmail(sub: Subscriber, listings: Listing[]): { subject: string; html: string; unsubUrl: string } {
+  const firstName = sub.name ? sub.name.trim().split(/\s+/)[0] : null;
+  const greeting  = firstName ? `Hi ${esc(firstName)},` : 'Hi,';
+  const freq      = sub.frequency === 'daily' ? 'daily' : 'weekly';
+  const unsubUrl  = `${SITE_URL}/job-alerts?unsubscribe=${sub.unsubscribe_token}`;
+  const total     = listings.length;
+  const preview   = listings.slice(0, 20); // featured listings are pinned first, so they always make the cut
+  const hasMore   = total > 20;
+  const subject   = `${total} opportunit${total === 1 ? 'y' : 'ies'} matching your alerts`;
 
   const listRows = preview.map(l => {
     const typeLabel = TYPE_LABELS[l.type] || l.type;
-    const deadline  = l.deadline ? `<span style="color:#e05a00;font-weight:600;">Closes ${esc(l.deadline.slice(0, 10))}</span> &nbsp;·&nbsp; ` : '';
-    const featuredBadge = l.paid_listing
-      ? `<span style="display:inline-block;background:#FFE400;color:#1a1a1a;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:100px;border:1.5px solid #1a1a1a;margin-right:6px;vertical-align:middle;">★ Featured</span>`
+    const where     = l.location ? ` &middot; ${esc(l.location)}` : '';
+    const deadline  = l.deadline ? ` &middot; Closes ${esc(prettyDate(l.deadline))}` : '';
+    const featured  = l.paid_listing
+      ? `<span style="display:inline-block;background:#FFE400;color:#1C1D1C;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:6px;vertical-align:middle;">Featured</span>`
       : '';
     return `
-    <tr>
-      <td style="padding:14px 0;border-bottom:1px solid #f0f0f0;">
-        <a href="${SITE_URL}/opportunities" style="font-size:.95rem;font-weight:700;color:#1a1a1a;text-decoration:none;display:block;margin-bottom:5px;line-height:1.3;">${featuredBadge}${esc(l.title)}</a>
-        <div style="font-size:.78rem;color:#888;">${deadline}${esc(l.organisation)} &nbsp;·&nbsp; ${esc(typeLabel)}</div>
-      </td>
-    </tr>`;
+    <tr><td style="padding:14px 0;border-bottom:1px solid #EEECE6;">
+      <a href="${esc(jobUrl(l))}" style="font-size:15px;font-weight:700;color:#1C1D1C;text-decoration:none;display:block;margin-bottom:4px;line-height:1.35;">${featured}${esc(l.title)}</a>
+      <div style="font-size:13px;color:#55534E;line-height:1.5;">${esc(l.organisation)}${where} &middot; ${esc(typeLabel)}${deadline}</div>
+    </td></tr>`;
   }).join('');
 
   const moreRow = hasMore ? `
-    <tr>
-      <td style="padding:16px 0 4px;">
-        <a href="${SITE_URL}/opportunities" style="font-size:.85rem;font-weight:700;color:#1a1a1a;text-decoration:underline;">
-          + ${total - 20} more roles matching your preferences →
-        </a>
-      </td>
-    </tr>` : '';
+    <tr><td style="padding:16px 0 4px;">
+      <a href="${SITE_URL}/opportunities" style="font-size:14px;font-weight:700;color:#1C1D1C;">See ${total - 20} more matching roles on afrorama</a>
+    </td></tr>` : '';
 
-  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-</head>
-<body style="font-family:Inter,-apple-system,Arial,sans-serif;background:#F2F1EE;padding:32px 16px;margin:0;">
-<div style="max-width:560px;margin:0 auto;">
-
-  <!-- Header -->
-  <div style="background:#1a1a1a;padding:20px 28px;border-radius:14px 14px 0 0;border:2.5px solid #1a1a1a;border-bottom:none;">
-    <table style="width:100%;border-collapse:collapse;">
-      <tr>
-        <td>
-          <!-- Logo mark: yellow circle with 'a' -->
-          <span style="display:inline-flex;align-items:center;gap:10px;text-decoration:none;">
-            <span style="display:inline-block;width:32px;height:32px;background:#FFE400;border-radius:50%;text-align:center;line-height:32px;font-weight:900;font-size:1.1rem;color:#1a1a1a;font-family:Inter,Arial,sans-serif;">a</span>
-            <span style="font-weight:800;font-size:1.15rem;letter-spacing:-.03em;color:#fff;font-family:Inter,Arial,sans-serif;">afrorama</span>
-          </span>
-        </td>
-        <td style="text-align:right;">
-          <span style="font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);">${freq} alerts</span>
-        </td>
-      </tr>
-    </table>
-  </div>
-
-  <!-- Body -->
-  <div style="background:#fff;padding:28px 28px 20px;border:2.5px solid #1a1a1a;border-top:none;border-bottom:none;">
-
-    <p style="margin:0 0 6px;font-size:1rem;font-weight:800;color:#1a1a1a;">${greeting}</p>
-    <p style="margin:0 0 22px;font-size:.9rem;color:#555;line-height:1.6;">
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#FAFAF7;font-family:Inter,-apple-system,Arial,sans-serif;color:#1C1D1C;">
+<div style="max-width:560px;margin:0 auto;padding:32px 16px;">
+  <p style="font-weight:800;font-size:20px;margin:0 0 20px;">afrorama <span style="font-size:12px;font-weight:600;color:#55534E;">${freq} job alerts</span></p>
+  <div style="background:#fff;border:1px solid #E6E4DD;border-radius:16px;padding:26px 26px 20px;">
+    <p style="margin:0 0 6px;font-size:16px;font-weight:700;">${greeting}</p>
+    <p style="margin:0 0 18px;font-size:15px;color:#55534E;line-height:1.6;">
       ${hasMore
-        ? `You have <strong style="color:#1a1a1a;">${total} roles</strong> matching your alerts. Here are the top 20 — see the rest on afrorama.`
-        : `You have <strong style="color:#1a1a1a;">${total} role${total === 1 ? '' : 's'}</strong> matching your alerts.`
-      }
+        ? `<strong style="color:#1C1D1C;">${total} roles</strong> match your alerts. Here are the first 20.`
+        : `<strong style="color:#1C1D1C;">${total} role${total === 1 ? '' : 's'}</strong> match${total === 1 ? 'es' : ''} your alerts.`}
     </p>
-
-    <table style="width:100%;border-collapse:collapse;">
-      ${listRows}
-      ${moreRow}
-    </table>
-
-    <!-- Primary CTA -->
-    <div style="margin:24px 0 16px;text-align:center;">
-      <a href="${SITE_URL}/opportunities" style="display:inline-block;background:#FFE400;color:#1a1a1a;font-weight:800;font-size:.88rem;padding:14px 32px;border-radius:100px;border:2px solid #1a1a1a;text-decoration:none;box-shadow:3px 3px 0 #1a1a1a;">
-        Browse all opportunities →
-      </a>
+    <table role="presentation" style="width:100%;border-collapse:collapse;">${listRows}${moreRow}</table>
+    <div style="margin:24px 0 8px;text-align:center;">
+      <a href="${SITE_URL}/opportunities" style="display:inline-block;background:#FFE400;color:#1C1D1C;font-weight:700;font-size:15px;padding:13px 28px;border-radius:999px;text-decoration:none;">Browse all opportunities</a>
     </div>
   </div>
-
-  <!-- CV Analyser nudge -->
-  <div style="background:#f0faf0;padding:18px 28px;border:2.5px solid #1a1a1a;border-top:none;border-bottom:none;">
-    <table style="width:100%;border-collapse:collapse;">
-      <tr>
-        <td style="padding-right:16px;">
-          <div style="font-size:.82rem;font-weight:800;color:#1a1a1a;margin-bottom:3px;">Don't waste an application.</div>
-          <div style="font-size:.78rem;color:#555;line-height:1.5;">Check whether your CV is tailored for a role in under 2 minutes — free with No Wahala CV.</div>
-        </td>
-        <td style="white-space:nowrap;vertical-align:middle;">
-          <a href="${SITE_URL}/cv-analyser" style="display:inline-block;background:#1a1a1a;color:#FFE400;font-weight:800;font-size:.75rem;padding:10px 16px;border-radius:100px;text-decoration:none;white-space:nowrap;">
-            Score my CV →
-          </a>
-        </td>
-      </tr>
-    </table>
+  <div style="background:#FFF8C2;border-radius:16px;padding:18px 22px;margin-top:14px;">
+    <p style="font-size:14px;font-weight:700;margin:0 0 4px;">Applying for one of these?</p>
+    <p style="font-size:13px;color:#3A3935;line-height:1.55;margin:0;">Get free feedback on your CV for a specific role with <a href="${SITE_URL}/cv-analyser" style="color:#1C1D1C;font-weight:700;">No Wahala CV</a>.</p>
   </div>
+  <p style="font-size:12px;color:#55534E;line-height:1.7;text-align:center;margin:20px 0 0;">
+    You asked for ${freq} job alerts from <a href="${SITE_URL}" style="color:#55534E;">afrorama</a>.
+    <a href="${SITE_URL}/job-alerts" style="color:#55534E;">Change your alerts</a> &middot;
+    <a href="${unsubUrl}" style="color:#55534E;">Unsubscribe</a>
+  </p>
+</div></body></html>`;
 
-  <!-- Footer -->
-  <div style="background:#F2F1EE;padding:14px 28px;border:2.5px solid #1a1a1a;border-top:1px solid #e0e0e0;border-radius:0 0 14px 14px;text-align:center;">
-    <p style="font-size:.68rem;color:#aaa;margin:0;line-height:1.8;">
-      You're receiving ${freq} job alerts from <a href="${SITE_URL}" style="color:#888;text-decoration:none;font-weight:600;">afrorama</a>.
-      &nbsp;·&nbsp;
-      <a href="${unsubUrl}" style="color:#aaa;text-decoration:underline;">Unsubscribe</a>
-    </p>
-  </div>
-
-</div>
-</body></html>`;
-
-  return { subject, html };
+  return { subject, html, unsubUrl };
 }
 
-async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+async function sendEmail(to: string, subject: string, html: string, unsubUrl: string): Promise<boolean> {
   if (!RESEND_API_KEY) {
     console.log(`[send-job-alerts] RESEND_API_KEY not set — would send to: ${to}`);
     return true;
@@ -231,7 +190,7 @@ async function sendEmail(to: string, subject: string, html: string): Promise<boo
   const res = await fetch('https://api.resend.com/emails', {
     method:  'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body:    JSON.stringify({ from: FROM_EMAIL, to, subject, html }),
+    body:    JSON.stringify({ from: `afrorama <${FROM_EMAIL}>`, to, subject, html, headers: { 'List-Unsubscribe': `<${unsubUrl}>` } }),
   });
   if (!res.ok) {
     console.error('[send-job-alerts] Resend error:', await res.text());
@@ -240,7 +199,9 @@ async function sendEmail(to: string, subject: string, html: string): Promise<boo
   return true;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[send-job-alerts] Starting...');
 
   // Fetch listings from the last 8 days (covers both daily and weekly subscribers)
@@ -249,6 +210,8 @@ Deno.serve(async () => {
     .from('listings')
     .select('id, title, organisation, type, country, sector, location, deadline, created_at, apply_url, paid_listing')
     .gte('created_at', globalCutoff.toISOString())
+    .or(`deadline.gte.${new Date().toISOString().slice(0, 10)},deadline.is.null`)
+    .or('paid_listing.eq.false,payment_confirmed.eq.true')
     .order('created_at', { ascending: false });
 
   if (listErr) {
@@ -275,7 +238,8 @@ Deno.serve(async () => {
   const { data: subscribers, error: subErr } = await supabase
     .from('job_alert_subscriptions')
     .select('*')
-    .eq('active', true);
+    .eq('active', true)
+    .eq('confirmed', true);   // only people who confirmed their email
 
   if (subErr) {
     console.error('[send-job-alerts] Subscribers error:', subErr.message);
@@ -290,9 +254,10 @@ Deno.serve(async () => {
     const cutoff  = getListingCutoff(sub);
     const freshMatches = ((allListings as Listing[]) ?? []).filter(l => {
       if (new Date(l.created_at) <= cutoff) return false;
+      if (!isAfricaRole(l)) return false;
       return matchesSubscriber(l, sub);
     });
-    const featuredMatches = ((featuredListings as Listing[]) ?? []).filter(l => matchesSubscriber(l, sub));
+    const featuredMatches = ((featuredListings as Listing[]) ?? []).filter(l => isAfricaRole(l) && matchesSubscriber(l, sub));
 
     // Featured listings are pinned first (and re-included every send even if
     // not "new"); de-dup in case one is both featured and freshly posted.
@@ -303,8 +268,8 @@ Deno.serve(async () => {
 
     if (matching.length === 0) { skipped++; continue; }
 
-    const { subject, html } = buildEmail(sub, matching);
-    const ok = await sendEmail(sub.email, subject, html);
+    const { subject, html, unsubUrl } = buildEmail(sub, matching);
+    const ok = await sendEmail(sub.email, subject, html, unsubUrl);
 
     if (ok) {
       await supabase

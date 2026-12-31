@@ -10,12 +10,13 @@
     gtag("config", "G-2VQCQTDVQG");
   </script>
   <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Salary Admin | Afrorama</title>
+  <title>Salary Admin | afrorama</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <style>
     body { background: #F6F5F2; }
@@ -25,16 +26,15 @@
       min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px;
     }
     .gate-card {
-      background: var(--white); border: 2.5px solid var(--dark); border-radius: var(--radius-xl);
-      max-width: 380px; width: 100%; box-shadow: 6px 6px 0 var(--dark); overflow: hidden;
+      background: var(--white); border: 1px solid var(--line, #E4E2DC); border-radius: var(--radius-xl);
+      max-width: 380px; width: 100%; box-shadow: none; overflow: hidden;
     }
     .gate-head {
       background: var(--dark); padding: 24px 28px; text-align: center;
     }
     .gate-head h2 {
-      font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.8rem;
-      letter-spacing: .06em; text-transform: uppercase; color: var(--yellow);
-    }
+      font-family: 'Inter', system-ui, sans-serif; font-size: 2rem;
+      letter-spacing: -0.01em; text-transform: none; color: var(--yellow); font-weight: 700;}
     .gate-body { padding: 24px 28px; }
 
     /* ── Admin layout ── */
@@ -44,15 +44,14 @@
       flex-wrap: wrap; gap: 16px; margin-bottom: 28px;
     }
     .admin-header h1 {
-      font-family: 'Bebas Neue', Impact, sans-serif; font-size: 2.4rem;
-      letter-spacing: .04em; text-transform: uppercase; color: var(--dark);
-    }
+      font-family: 'Inter', system-ui, sans-serif; font-size: 2.5rem;
+      letter-spacing: -0.01em; text-transform: none; color: var(--dark); font-weight: 700;}
     .admin-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
     /* ── Add entry panel ── */
     .add-panel {
-      background: var(--white); border: 2.5px solid var(--dark);
-      border-radius: var(--radius-lg); box-shadow: 4px 4px 0 var(--dark);
+      background: var(--white); border: 1px solid var(--line, #E4E2DC);
+      border-radius: var(--radius-lg); box-shadow: none;
       margin-bottom: 28px; overflow: hidden;
     }
     .add-panel-head {
@@ -60,9 +59,8 @@
       display: flex; justify-content: space-between; align-items: center;
     }
     .add-panel-head h3 {
-      font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.1rem;
-      letter-spacing: .06em; text-transform: uppercase; color: var(--yellow);
-    }
+      font-family: 'Inter', system-ui, sans-serif; font-size: 1.125rem;
+      letter-spacing: -0.01em; text-transform: none; color: var(--yellow); font-weight: 700;}
     .add-panel-body { padding: 22px; display: none; }
     .add-panel-body.open { display: block; }
     .add-form-grid {
@@ -73,27 +71,25 @@
 
     /* ── Table ── */
     .table-wrap {
-      background: var(--white); border: 2.5px solid var(--dark);
-      border-radius: var(--radius-lg); box-shadow: 4px 4px 0 var(--dark);
+      background: var(--white); border: 1px solid var(--line, #E4E2DC);
+      border-radius: var(--radius-lg); box-shadow: none;
       overflow: hidden;
     }
     .table-head {
       display: flex; justify-content: space-between; align-items: center;
       padding: 14px 20px; background: var(--gray-light);
-      border-bottom: 2px solid var(--dark); flex-wrap: wrap; gap: 10px;
+      border-bottom: 1px solid var(--line, #E4E2DC); flex-wrap: wrap; gap: 10px;
     }
     .table-head h3 {
-      font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.1rem;
-      letter-spacing: .06em; text-transform: uppercase;
-    }
-    table { width: 100%; border-collapse: collapse; font-size: .82rem; }
+      font-family: 'Inter', system-ui, sans-serif; font-size: 1.125rem;
+      letter-spacing: -0.01em; text-transform: none; font-weight: 700;}
+    table { width: 100%; border-collapse: collapse; font-size: .875rem; }
     th {
       text-align: left; padding: 10px 14px;
-      font-family: 'Bebas Neue', Impact, sans-serif; font-size: .75rem;
-      letter-spacing: .08em; text-transform: uppercase; color: var(--gray-dark);
-      border-bottom: 1.5px solid var(--gray-mid); white-space: nowrap;
-      background: var(--white);
-    }
+      font-family: 'Inter', system-ui, sans-serif; font-size: .75rem;
+      letter-spacing: -0.01em; text-transform: none; color: var(--gray-dark);
+      border-bottom: 1px solid var(--gray-mid); white-space: nowrap;
+      background: var(--white); font-weight: 700;}
     td {
       padding: 10px 14px; border-bottom: 1px solid var(--gray-mid);
       vertical-align: middle; color: var(--dark);
@@ -102,33 +98,33 @@
     tr:hover td { background: var(--gray-light); }
     .td-company { font-weight: 700; }
     .td-salary  { font-weight: 800; color: var(--orange); }
-    .td-unpaid  { font-weight: 700; color: var(--green-dk); font-size: .72rem; }
+    .td-unpaid  { font-weight: 700; color: var(--green-dk); font-size: .75rem; }
     .row-actions { display: flex; gap: 6px; }
-    .btn-edit   { background: none; border: 1.5px solid var(--dark); border-radius: 100px; padding: 3px 10px; cursor: pointer; font-size: .72rem; font-weight: 700; font-family: inherit; color: var(--dark); transition: all .12s; }
+    .btn-edit   { background: none; border: 1px solid var(--line, #E4E2DC); border-radius: 100px; padding: 3px 10px; cursor: pointer; font-size: .75rem; font-weight: 700; font-family: inherit; color: var(--dark); transition: all .12s; }
     .btn-edit:hover { background: var(--dark); color: var(--yellow); }
-    .btn-delete { background: none; border: 1.5px solid var(--red); border-radius: 100px; padding: 3px 10px; cursor: pointer; font-size: .72rem; font-weight: 700; font-family: inherit; color: var(--red); transition: all .12s; }
+    .btn-delete { background: none; border: 1.5px solid var(--red); border-radius: 100px; padding: 3px 10px; cursor: pointer; font-size: .75rem; font-weight: 700; font-family: inherit; color: var(--red); transition: all .12s; }
     .btn-delete:hover { background: var(--red); color: white; }
 
     /* ── Stats bar ── */
     .stats-bar {
       display: flex; gap: 20px; flex-wrap: wrap;
-      background: var(--yellow); border: 2.5px solid var(--dark);
+      background: var(--yellow); border: 1px solid var(--line, #E4E2DC);
       border-radius: var(--radius-md); padding: 14px 20px;
-      box-shadow: 3px 3px 0 var(--dark); margin-bottom: 20px;
+      box-shadow: none; margin-bottom: 20px;
     }
     .stat-item { display: flex; flex-direction: column; }
-    .stat-num  { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.8rem; color: var(--dark); line-height: 1; letter-spacing: -.02em; }
-    .stat-lbl  { font-size: .65rem; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: rgba(28,29,28,.55); }
+    .stat-num  { font-family: 'Inter', system-ui, sans-serif; font-size: 2rem; color: var(--dark); line-height: 1; letter-spacing: -.02em; font-weight: 700;}
+    .stat-lbl  { font-size: .6875rem; font-weight: 800; text-transform: none; letter-spacing: 0; color: rgba(28,29,28,.55); }
 
     /* ── Export panel ── */
     .export-panel {
       background: var(--dark); border-radius: var(--radius-md);
       padding: 16px 20px; margin-top: 20px;
     }
-    .export-panel h4 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
-    .export-panel p  { font-size: .8rem; color: rgba(255,255,255,.65); margin-bottom: 12px; line-height: 1.55; }
+    .export-panel h4 { font-family: 'Inter', system-ui, sans-serif; font-size: 1rem; letter-spacing: -0.01em; text-transform: none; color: var(--yellow); margin-bottom: 8px; font-weight: 700;}
+    .export-panel p  { font-size: .75rem; color: rgba(255,255,255,.65); margin-bottom: 12px; line-height: 1.55; }
     #export-output {
-      width: 100%; font-family: 'Monaco', monospace; font-size: .72rem;
+      width: 100%; font-family: 'Monaco', monospace; font-size: .75rem;
       background: #0d0d0d; color: #7ec8a0; border: 1.5px solid #333;
       border-radius: 6px; padding: 12px; resize: vertical; min-height: 120px;
     }
@@ -136,14 +132,15 @@
     /* Search bar */
     .admin-search-wrap {
       display: flex; align-items: center; gap: 8px;
-      border: 1.5px solid var(--gray-mid); border-radius: 100px;
+      border: 1px solid var(--gray-mid); border-radius: 100px;
       padding: 7px 14px; background: var(--white); min-width: 200px;
     }
-    .admin-search-wrap input { border: none; outline: none; font-family: inherit; font-size: .85rem; color: var(--dark); width: 100%; background: transparent; }
+    .admin-search-wrap input { border: none; outline: none; font-family: inherit; font-size: .875rem; color: var(--dark); width: 100%; background: transparent; }
 
     @media (max-width: 768px) { .add-form-grid { grid-template-columns: 1fr 1fr; } .add-form-grid .span2 { grid-column: span 1; } }
     @media (max-width: 500px) { .add-form-grid { grid-template-columns: 1fr; } table { font-size: .75rem; } th,td { padding: 8px 10px; } }
   </style>
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 
@@ -151,9 +148,9 @@
 <div class="gate-wrap" id="gate">
   <div class="gate-card">
     <div class="gate-head">
-      <div style="font-size:32px;margin-bottom:6px;">🔐</div>
+      <div style="font-size:32px;margin-bottom:6px;"></div>
       <h2>Salary Admin</h2>
-      <p style="color:rgba(255,255,255,.6);font-size:.82rem;margin-top:4px;">Afrorama internal tool</p>
+      <p style="color:rgba(255,255,255,.6);font-size:.875rem;margin-top:4px;">Afrorama internal tool</p>
     </div>
     <div class="gate-body">
       <div class="form-group">
@@ -171,15 +168,15 @@
 <!-- ── Admin UI (hidden until logged in) ── -->
 <div id="admin-ui" style="display:none;">
 
-  <nav class="nav" style="position:relative;">
+  <nav class="nav admin-old-nav" style="position:relative;">
     <div class="nav-inner">
-      <a class="nav-logo" href="index.html">
-        <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+      <a class="nav-logo" href="/">
+        <img src="assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
         <span class="nav-logo-text">afrorama</span>
       </a>
-      <span style="font-family:'Bebas Neue',sans-serif;font-size:.85rem;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-left:8px;">· Salary Admin</span>
+      <span style="font-family: 'Inter', system-ui, sans-serif;font-size:.875rem;letter-spacing: -0.01em;text-transform: none;color:var(--orange);margin-left:8px; font-weight: 700;">· Salary Admin</span>
       <div style="margin-left:auto;display:flex;gap:10px;">
-        <a href="salary.html" class="btn btn-secondary btn-sm" target="_blank">View public page</a>
+        <a href="/salary" class="btn btn-secondary btn-sm" target="_blank">View public page</a>
         <button class="btn btn-outline btn-sm" id="btn-logout">Log out</button>
       </div>
     </div>
@@ -248,10 +245,10 @@
           <div class="form-group">
             <label class="form-label">Paid?</label>
             <div style="display:flex;align-items:center;gap:10px;padding-top:6px;">
-              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.88rem;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.875rem;">
                 <input type="radio" name="f-paid" value="paid" checked> Paid
               </label>
-              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.88rem;">
+              <label style="display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.875rem;">
                 <input type="radio" name="f-paid" value="unpaid"> Unpaid / Voluntary
               </label>
             </div>
@@ -270,7 +267,7 @@
       <div class="table-head">
         <h3>All entries (<span id="entry-count">0</span>)</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <select class="sort-select" id="admin-sort" style="border-radius:100px;font-size:.78rem;">
+          <select class="sort-select" id="admin-sort" style="border-radius:100px;font-size:.75rem;">
             <option value="company">Sort: Company A–Z</option>
             <option value="salary-desc">Sort: Highest salary</option>
             <option value="salary-asc">Sort: Lowest salary</option>
@@ -305,13 +302,13 @@
     <div class="export-panel" style="margin-top:20px;background:#1a2e1a;">
       <h4>Google Sheets: live data source</h4>
       <p>Maintain your salary database in a Google Sheet and sync it here automatically. <strong>No coding needed.</strong></p>
-      <ol style="font-size:.8rem;color:rgba(255,255,255,.65);line-height:1.8;padding-left:18px;margin-bottom:16px;">
+      <ol style="font-size:.75rem;color:rgba(255,255,255,.65);line-height:1.8;padding-left:18px;margin-bottom:16px;">
         <li>Create a Google Sheet with columns: <code>id, company, position, sector, country, years_exp, salary, unpaid, year</code></li>
         <li>Go to <strong>Extensions → Apps Script</strong> and paste the doGet() script below</li>
         <li>Deploy as <em>Web App</em> → access: <em>Anyone</em> → copy the URL</li>
         <li>Paste the URL into the field below and click <strong>Sync from Sheet</strong></li>
       </ol>
-      <div style="background:#0d1a0d;border-radius:6px;padding:12px;font-family:monospace;font-size:.72rem;color:#7ec8a0;margin-bottom:14px;overflow-x:auto;white-space:pre;">function doGet() {
+      <div style="background:#0d1a0d;border-radius:6px;padding:12px;font-family:monospace;font-size:.75rem;color:#7ec8a0;margin-bottom:14px;overflow-x:auto;white-space:pre;">function doGet() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
   const rows  = sheet.getDataRange().getValues();
   const keys  = rows[0];
@@ -328,13 +325,13 @@
 }</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;align-items:flex-end;">
         <div style="flex:1;min-width:240px;">
-          <label style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.55);display:block;margin-bottom:5px;">Google Apps Script URL</label>
+          <label style="font-size:.75rem;font-weight:700;text-transform: none;letter-spacing: 0;color:rgba(255,255,255,.55);display:block;margin-bottom:5px;">Google Apps Script URL</label>
           <input id="sheets-url" type="url" placeholder="https://script.google.com/macros/s/…/exec"
-            style="width:100%;padding:10px 14px;border-radius:8px;border:1.5px solid #333;background:#111;color:#f0eeea;font-family:inherit;font-size:.85rem;outline:none;">
+            style="width:100%;padding:10px 14px;border-radius:8px;border:1.5px solid #333;background:#111;color:#f0eeea;font-family:inherit;font-size:.875rem;outline:none;">
         </div>
         <button class="btn btn-yellow btn-sm" id="btn-sync-sheets">Sync from Sheet</button>
       </div>
-      <div id="sheets-status" style="font-size:.8rem;color:rgba(255,255,255,.6);min-height:18px;"></div>
+      <div id="sheets-status" style="font-size:.75rem;color:rgba(255,255,255,.6);min-height:18px;"></div>
     </div>
 
     <!-- Export to JS -->
@@ -545,7 +542,7 @@
         <td>${countryName(e.country)}</td>
         <td>${e.year||'—'}</td>
         <td>
-          <span style="font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:100px;background:${isUserEntry(e.id)?'rgba(38,189,226,.12)':'rgba(63,126,68,.1)'};color:${isUserEntry(e.id)?'#005270':'#275a2a'};">
+          <span style="font-size:.6875rem;font-weight:700;text-transform: none;letter-spacing: 0;padding:2px 7px;border-radius:100px;background:${isUserEntry(e.id)?'rgba(38,189,226,.12)':'rgba(63,126,68,.1)'};color:${isUserEntry(e.id)?'#005270':'#275a2a'};">
             ${isUserEntry(e.id) ? 'User' : 'Seed'}
           </span>
         </td>
@@ -707,7 +704,7 @@
   document.getElementById('btn-sync-sheets')?.addEventListener('click', async () => {
     const url    = document.getElementById('sheets-url').value.trim();
     const status = document.getElementById('sheets-status');
-    if (!url) { status.textContent = '⚠ Paste your Apps Script URL first.'; return; }
+    if (!url) { status.textContent = ' Paste your Apps Script URL first.'; return; }
     status.textContent = '⏳ Fetching from Google Sheets…';
     try {
       const res  = await fetch(url);
@@ -734,9 +731,9 @@
       allEntries = mergeEntries();
       renderTable();
       renderStats();
-      status.textContent = `✅ Synced ${rows.length} entries from Google Sheets.`;
+      status.textContent = ` Synced ${rows.length} entries from Google Sheets.`;
     } catch (err) {
-      status.textContent = `❌ Sync failed: ${err.message}. Check the URL and that the script is deployed as a public web app.`;
+      status.textContent = ` Sync failed: ${err.message}. Check the URL and that the script is deployed as a public web app.`;
     }
   });
 
@@ -746,5 +743,6 @@
   document.getElementById('f-year').value = new Date().getFullYear();
 })();
 </script>
+<script src="/js/admin-shell.js"></script>
 </body>
 </html>

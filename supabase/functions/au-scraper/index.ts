@@ -24,6 +24,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -115,7 +116,7 @@ async function formatWithClaude(title: string, org: string, bodyText: string): P
 
   const hasDesc = bodyText && bodyText.length > 80;
   const prompt = hasDesc
-    ? `You are writing a job summary for Afrorama, Africa's social impact job board. Format in British English.
+    ? `You are writing a job summary for afrorama, Africa's social impact job board. Format in British English.
 
 Task 1 — Write exactly 5 bullet points:
 • Bullet 1: what the role is fundamentally about (from the opening/overview)
@@ -200,7 +201,9 @@ async function fetchJobDescription(jobId: string): Promise<string> {
   return '';
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[au-scraper] Starting…');
 
   // Fetch all pages

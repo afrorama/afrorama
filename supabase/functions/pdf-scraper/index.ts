@@ -19,6 +19,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { isAdmin } from '../_shared/admin.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -121,7 +122,7 @@ async function extractJobsFromPdf(
   const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
   if (!apiKey) throw new Error('ANTHROPIC_API_KEY not set');
 
-  const prompt = `You are extracting job listings from this PDF document for Afrorama, Africa's social impact job board.
+  const prompt = `You are extracting job listings from this PDF document for afrorama, Africa's social impact job board.
 
 Extract EVERY distinct job opening you find. For each job, extract:
 - TITLE: exact job title
@@ -226,7 +227,8 @@ PDF source: ${sourceLabel}`;
   return jobs;
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  if (req.method !== 'OPTIONS' && !(await isAdmin(req))) return Response.json({ error: 'Not signed in' }, { status: 401, headers: { 'Access-Control-Allow-Origin': '*' } });
   if (req.method === 'OPTIONS') {
     return new Response(null, { status: 204, headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS' } });
   }

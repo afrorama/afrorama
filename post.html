@@ -12,69 +12,88 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Post a Social Impact Role | Afrorama</title>
+  <title>Post a Social Impact Role | afrorama</title>
   <meta name="description" content="Post a social impact job, NGO internship, consultancy or funding opportunity to reach thousands of Africa-focused professionals.">
   <link rel="canonical" href="https://www.afrorama.org/post">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/post.css">
+  <meta property="og:image" content="https://www.afrorama.org/assets/hero.jpg">
 </head>
 <body>
 
 <!-- ===== NAV ===== -->
 <nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
   <div class="nav-inner">
-    <a class="nav-logo" href="index.html" aria-label="Afrorama home">
-      <img src="assets/logo-icon.svg" class="nav-logo-icon" alt="" aria-hidden="true">
+    <a class="nav-logo" href="/" aria-label="afrorama home">
+      <img src="/assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
       <span class="nav-logo-text">afrorama</span>
     </a>
     <ul class="nav-links" role="list">
-      <li><a href="opportunities.html">Opportunities</a></li>
-      <li><a href="cv-analyser.html">No Wahala CV</a></li>
-      <li><a href="salary.html">Salary Intelligence</a></li>
+      <li><a href="/opportunities">Find opportunities</a></li>
+      <li><a href="/career-explorer">Find your path</a></li>
+      <li><a href="/cv-analyser">Prepare your CV</a></li>
+      <li><a href="/salary">Compare salaries</a></li>
     </ul>
     <div class="nav-cta-group">
-      <a href="post.html" class="btn btn-primary btn-sm">Post a role</a>
+      <a href="/post" class="btn btn-primary btn-sm">Post a role</a>
     </div>
-    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu"><span></span><span></span><span></span></button>
   </div>
 </nav>
 <div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Mobile menu">
-  <a href="opportunities.html">Opportunities</a>
-  <a href="cv-analyser.html">No Wahala CV Booster</a>
-  <a href="salary.html">Salary Intelligence</a>
-  <a href="post.html" class="btn btn-primary">Post a role</a>
+  <a href="/opportunities">Find opportunities</a>
+  <a href="/career-explorer">Find your path</a>
+  <a href="/cv-analyser">Prepare your CV</a>
+  <a href="/salary">Compare salaries</a>
+  <a href="/post" class="btn btn-primary">Post a role</a>
 </div>
 
 <!-- ===== SUCCESS SCREEN ===== -->
 <div id="success-screen" class="success-screen" aria-live="polite">
   <div class="success-banner">
-    <span class="success-eyebrow">Congratulations</span>
-    <h2 class="success-heading">Your listing is live!</h2>
+    <span class="success-eyebrow" id="success-eyebrow">Congratulations</span>
+    <h2 class="success-heading" id="success-heading">Your listing is live!</h2>
   </div>
   <div class="success-body">
-    <p>Your opportunity is now visible to thousands of Africa-focused professionals. It will stay live until your deadline or for 30 days, whichever comes first.</p>
+    <p id="success-text">Your opportunity is now visible to thousands of Africa-focused professionals. It will stay live until your deadline or for 30 days, whichever comes first.</p>
     <div class="success-actions">
-      <a href="opportunities.html" class="btn btn-primary btn-lg">View all opportunities</a>
-      <a href="post.html" class="btn btn-secondary btn-lg">Post another role</a>
+      <a href="/opportunities" class="btn btn-primary btn-lg">View all opportunities</a>
+      <a href="/post" class="btn btn-secondary btn-lg">Post another role</a>
     </div>
   </div>
 </div>
 
 <!-- ===== PAGE HEADER ===== -->
-<header class="post-page-header">
-  <div class="container">
-    <h1>Post an opportunity</h1>
-    <p>Reach thousands of Africa-focused changemakers in minutes.</p>
+<header class="post-page-header post-intro">
+  <div class="container post-intro-grid">
+    <div>
+      <h1 id="post-h">Find the right <span class="hl">person</span> for your social impact role</h1>
+      <p class="post-lead">Post a job, internship, consultancy or fellowship and reach people looking for NGO, UN and social enterprise work across Africa.</p>
+      <dl class="post-facts">
+        <div><dt>Visitors a month</dt><dd>3,000+</dd></div>
+        <div><dt title="Share of job page visitors who click Apply, last 30 days">Click-through to apply</dt><dd><span id="post-ctr">8%</span></dd></div>
+        <div><dt>Live roles</dt><dd><span id="post-roles">900+</span></dd></div>
+      </dl>
+    </div>
+    <div class="post-price">
+      <h2>One listing</h2>
+      <p class="amount">$29 <small>one-time fee</small></p>
+      <ul>
+        <li>Live until your deadline, or for 30 days</li>
+        <li>On the job list, the Africa map and country pages</li>
+        <li>In our weekly job alert emails</li>
+        <li>Taken down for you when it closes</li>
+      </ul>
+      <p class="post-free"><strong>Small local NGO?</strong> Post for free. Choose it at the last step and we check it within one working day.</p>
+    </div>
   </div>
 </header>
 
 <!-- ===== PROGRESS STEPS ===== -->
-<div class="post-progress" id="step-bar" aria-label="Form progress">
+<div class="post-progress" id="step-bar" role="group" aria-label="Form progress">
   <div class="container">
     <div class="steps" role="list">
       <div class="step" data-step="1" role="listitem">
@@ -114,7 +133,6 @@
               <div class="type-option">
                 <input type="radio" name="field-type" id="type-jobs" value="jobs" checked>
                 <label class="type-option-label" for="type-jobs">
-                  <span class="type-option-icon">💼</span>
                   <span class="type-option-name">Job</span>
                   <span class="type-option-desc">Full or part-time employment</span>
                 </label>
@@ -122,7 +140,6 @@
               <div class="type-option">
                 <input type="radio" name="field-type" id="type-internship" value="internship">
                 <label class="type-option-label" for="type-internship">
-                  <span class="type-option-icon">🌱</span>
                   <span class="type-option-name">Internship / Volunteer</span>
                   <span class="type-option-desc">Short-term programme or placement</span>
                 </label>
@@ -130,7 +147,6 @@
               <div class="type-option">
                 <input type="radio" name="field-type" id="type-consultancy" value="consultancy">
                 <label class="type-option-label" for="type-consultancy">
-                  <span class="type-option-icon">🔬</span>
                   <span class="type-option-name">Consultancy / Research</span>
                   <span class="type-option-desc">Contract or research assignment</span>
                 </label>
@@ -138,7 +154,6 @@
               <div class="type-option">
                 <input type="radio" name="field-type" id="type-capacity" value="capacity">
                 <label class="type-option-label" for="type-capacity">
-                  <span class="type-option-icon">🚀</span>
                   <span class="type-option-name">Fellowship / Funding</span>
                   <span class="type-option-desc">Grant, fellowship or training</span>
                 </label>
@@ -208,7 +223,7 @@
             </div>
 
             <div class="form-actions">
-              <span style="font-size:.76rem;color:var(--gray-dark);">* Required fields</span>
+              <span style="font-size:.75rem;color:var(--gray-dark);">* Required fields</span>
               <button type="button" class="btn btn-primary" id="btn-next-1">
                 Continue to Organisation
                 <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -293,15 +308,58 @@
         <!-- STEP 3: Payment -->
         <div class="form-step" data-step="3" id="step-3">
           <div class="form-panel-head">
-            <h2>Payment</h2>
-            <p>Your listing goes live immediately after payment is confirmed.</p>
+            <h2>Choose how to post</h2>
+            <p>A standard post goes live as soon as payment is confirmed. Small local NGOs can post for free after a quick check.</p>
           </div>
           <div class="form-panel-body">
 
-            <div class="payment-summary">
+            <fieldset class="plan-choice">
+              <legend class="sr-only">How would you like to post?</legend>
+              <label class="plan-option">
+                <input type="radio" name="plan" value="standard" checked>
+                <span class="plan-option-box"><span class="plan-option-name">Standard post</span><span class="plan-option-price">$29</span><span class="plan-option-desc">Live straight away, with a "Featured" badge, for 30 days or until your deadline.</span></span>
+              </label>
+              <label class="plan-option">
+                <input type="radio" name="plan" value="free">
+                <span class="plan-option-box"><span class="plan-option-name">Free for small local NGOs</span><span class="plan-option-price">$0</span><span class="plan-option-desc">For non-profits based in Africa with about 25 staff or fewer. We check it first, usually within one working day.</span></span>
+              </label>
+            </fieldset>
+
+            <div class="free-questions" id="free-questions" hidden>
+              <p class="free-intro">Three quick questions so we can keep free posts for the organisations that need them. We don't show your answers on the site.</p>
+              <div class="form-group">
+                <label class="form-label" for="free-country">Which country is your organisation based in?</label>
+                <input class="form-input" id="free-country" type="text" autocomplete="country-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="free-size">How many people work there, paid staff and volunteers?</label>
+                <select class="form-input" id="free-size">
+                  <option value="">Choose one</option>
+                  <option>1 to 5</option><option>6 to 10</option><option>11 to 25</option><option>26 to 50</option><option>More than 50</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="free-budget">Roughly what is your yearly budget, in US dollars?</label>
+                <select class="form-input" id="free-budget">
+                  <option value="">Choose one</option>
+                  <option>Under $50,000</option><option>$50,000 to $250,000</option><option>$250,000 to $1 million</option><option>More than $1 million</option><option>I don't know</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="free-website">Website or social media page (optional)</label>
+                <input class="form-input" id="free-website" type="url" placeholder="https://" autocomplete="url">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="free-why">Anything we should know? (optional)</label>
+                <textarea class="form-input" id="free-why" rows="2" placeholder="For example: we're a youth group in Kisumu hiring our first programme officer."></textarea>
+              </div>
+              <label class="free-confirm"><input type="checkbox" id="free-confirm"> <span>We are a non-profit based in Africa, and we don't charge applicants anything.</span></label>
+            </div>
+
+            <div class="payment-summary" id="pay-only-summary">
               <h4>Order summary</h4>
               <div class="payment-line">
-                <span id="summary-title-text" style="color:var(--gray-dark);font-size:.85rem;">Job listing</span>
+                <span id="summary-title-text" style="color:var(--gray-dark);font-size:.875rem;">Job listing</span>
                 <span></span>
               </div>
               <div class="payment-line">
@@ -318,12 +376,12 @@
               </div>
             </div>
 
-            <div class="stripe-note">
+            <div class="stripe-note" id="pay-only-note">
               <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
               You'll be redirected to Stripe's secure checkout to complete your payment.
             </div>
 
-            <div id="post-error" role="alert" aria-live="polite" style="display:none;color:#c0392b;font-size:.85rem;margin-top:10px;"></div>
+            <div id="post-error" role="alert" aria-live="polite" style="display:none;color:#c0392b;font-size:.875rem;margin-top:10px;"></div>
 
             <div class="form-actions">
               <button type="button" class="btn btn-secondary" id="btn-back-3">
@@ -332,7 +390,7 @@
               </button>
               <button type="button" class="btn btn-primary btn-lg" id="btn-pay">
                 <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-                Pay $29 and publish listing
+                <span id="btn-pay-label">Pay $29 and publish listing</span>
               </button>
             </div>
           </div>
@@ -343,47 +401,24 @@
       <!-- SIDEBAR -->
       <aside class="post-sidebar">
 
-        <div class="pricing-card">
-          <h4>Listing price</h4>
-          <div class="pricing-amount"><sup>$</sup>29</div>
-          <div class="pricing-note">One-time fee, no subscription</div>
-          <ul class="pricing-features">
-            <li>30-day listing or until deadline</li>
-            <li>Auto-removed on expiry</li>
-            <li>Visible on interactive Africa map</li>
-            <li>Searchable by sector and region</li>
-            <li>Mobile-optimised listing</li>
-          </ul>
-        </div>
-
         <div class="info-card">
-          <div class="info-card-head"><h4>Why Afrorama?</h4></div>
+          <div class="info-card-head"><h2>Why post on afrorama?</h2></div>
           <div class="info-card-body">
             <ul class="info-list">
-              <li>Reach professionals passionate about African development</li>
-              <li>Your listing appears on our interactive Africa map</li>
-              <li>Filtered by sector, region and type</li>
-              <li>Listings auto-expire with no housekeeping needed</li>
-              <li>Trusted by NGOs, UN agencies and foundations</li>
+              <li>Seen by people looking for social impact work, not every kind of job</li>
+              <li>Sorted by sector, region and type, so the right people find it</li>
+              <li>Next to roles from NGOs, UN agencies and foundations</li>
             </ul>
           </div>
         </div>
 
         <div class="info-card">
-          <div class="info-card-head"><h4>FAQs</h4></div>
-          <div class="info-card-body" style="display:flex;flex-direction:column;gap:14px;">
-            <div>
-              <div style="font-size:.82rem;font-weight:700;margin-bottom:3px;">When does my listing go live?</div>
-              <div style="font-size:.8rem;color:var(--gray-dark);">Immediately after payment is confirmed.</div>
-            </div>
-            <div>
-              <div style="font-size:.82rem;font-weight:700;margin-bottom:3px;">Can I edit after posting?</div>
-              <div style="font-size:.8rem;color:var(--gray-dark);">Email hello@afrorama.org and we will update it for you.</div>
-            </div>
-            <div>
-              <div style="font-size:.82rem;font-weight:700;margin-bottom:3px;">What payment methods are accepted?</div>
-              <div style="font-size:.8rem;color:var(--gray-dark);">All major credit and debit cards via Stripe.</div>
-            </div>
+          <div class="info-card-head"><h2>Questions</h2></div>
+          <div class="info-card-body post-faq">
+            <details><summary>When does my listing go live?</summary><p>As soon as your payment goes through. Free NGO posts go live once we've checked them, usually within one working day.</p></details>
+            <details><summary>Can I edit it after posting?</summary><p>Yes. Email <a href="mailto:hello@afrorama.org">hello@afrorama.org</a> and we'll update it for you.</p></details>
+            <details><summary>How can I pay?</summary><p>By credit or debit card, through Stripe.</p></details>
+            <details><summary>Is it free for small NGOs?</summary><p>Yes, for non-profits based in Africa with about 25 staff or fewer. Choose "Free for small local NGOs" at the last step.</p></details>
           </div>
         </div>
 
@@ -393,45 +428,61 @@
 </main>
 
 <!-- ===== FOOTER ===== -->
-<footer class="footer">
+<footer class="footer" aria-label="Site footer">
   <div class="container">
+    <div class="footer-signup">
+      <div class="footer-signup-text">
+        <h2>Social impact jobs in your inbox</h2>
+        <p>A free weekly email with new roles across Africa. Unsubscribe anytime.</p>
+      </div>
+      <form class="footer-signup-form" data-footer-signup novalidate>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="footer-signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="footer-logo">
-          <img src="assets/logo-icon.svg" class="footer-logo-icon" alt="" aria-hidden="true">
-          <span style="font-size:1.1rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
+          <img src="/assets/logo-mark-96.png" class="footer-logo-icon" alt="" aria-hidden="true">
+          <span style="font-size:1.125rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
         </div>
         <p>Africa's dedicated platform for social impact careers. Connecting talent with organisations driving meaningful change across all 54 countries.</p>
+        <a href="https://www.linkedin.com/company/afrorama" class="footer-social" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
       </div>
       <div class="footer-col">
-        <h5>Opportunities</h5>
+        <h3>Tools</h3>
         <ul>
-          <li><a href="opportunities.html?type=jobs">Jobs</a></li>
-          <li><a href="opportunities.html?type=internship">Internships</a></li>
-          <li><a href="opportunities.html?type=consultancy">Consultancies</a></li>
-          <li><a href="opportunities.html?type=capacity">Funding &amp; Fellowships</a></li>
+          <li><a href="/cv-analyser">Prepare your CV</a></li>
+          <li><a href="/salary">Compare salaries</a></li>
+          <li><a href="/employers">Find employers</a></li>
+          <li><a href="/post">Post an opportunity</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>For Organisations</h5>
+        <h3>Opportunities</h3>
         <ul>
-          <li><a href="post.html">Post a Role</a></li>
-          <li><a href="#">CV Bank</a></li>
-          <li><a href="#">Pricing</a></li>
-          <li><a href="mailto:hello@afrorama.org">Contact</a></li>
+          <li><a href="/opportunities?type=jobs">Jobs</a></li>
+          <li><a href="/opportunities?type=internship">Internships</a></li>
+          <li><a href="/opportunities?type=capacity">Fellowships</a></li>
         </ul>
       </div>
       <div class="footer-col">
-        <h5>Company</h5>
+        <h3>Company</h3>
         <ul>
-          <li><a href="privacy.html">Privacy Policy</a></li>
-          <li><a href="terms.html">Terms of Use</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/advertise">Advertise</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 Afrorama. All rights reserved.</span>
-      <span>Africa's #1 social impact job board</span>
+      <span>© <span class="footer-year">2027</span> afrorama. All rights reserved.</span>
+      <span>Social impact jobs across Africa, updated every morning</span>
     </div>
   </div>
 </footer>

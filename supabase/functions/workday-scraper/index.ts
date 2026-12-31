@@ -17,6 +17,7 @@ import { africanIsoIn } from '../_shared/africa.ts';
 import { AFRICA_TEXT_ISO } from '../_shared/reliefweb.ts';
 import { stripHtml, summariseJob, mapSector, mapType } from '../_shared/summarise.ts';
 import { saveListing } from '../_shared/listings.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -32,7 +33,9 @@ const ORGS: { host: string; tenant: string; site: string; name: string; sector?:
 const AFRICA_ISO = new Set(Object.values(AFRICA_TEXT_ISO));
 const HEADERS = { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Mozilla/5.0 (compatible; Afrorama/1.0)' };
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   const today = new Date().toISOString().slice(0, 10);
   let inserted = 0, updated = 0, errors = 0, skipped = 0;
 

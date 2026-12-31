@@ -4,27 +4,31 @@
 <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Scrape & Publish — Afrorama Admin</title>
+<title>Scrape & Publish | afrorama Admin</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/main.css">
 <style>
   body { background: var(--gray-light, #F6F5F2); }
   .admin-wrap { max-width: 720px; margin: 0 auto; padding: 40px 20px 80px; }
-  .admin-card { background: #fff; border: 2.5px solid var(--dark); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
-  .admin-card h3 { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 1.2rem; letter-spacing: .04em; margin-bottom: 14px; }
+  .admin-card { background: #fff; border: 1px solid var(--line, #E4E2DC); border-radius: 16px; padding: 28px; margin-bottom: 24px; }
+  .admin-card h3 { font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; letter-spacing: -0.01em; margin-bottom: 14px; font-weight: 700;}
   .fg { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .fg .s2 { grid-column: 1 / -1; }
-  .form-group label { font-size: .8rem; font-weight: 700; display: block; margin-bottom: 4px; }
-  .form-input, .form-select, .form-textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-mid, #ddd); border-radius: 8px; font-size: .9rem; font-family: inherit; }
+  .form-group label { font-size: .75rem; font-weight: 700; display: block; margin-bottom: 4px; }
+  .form-input, .form-select, .form-textarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-mid, #ddd); border-radius: 8px; font-size: .875rem; font-family: inherit; }
   .form-textarea { resize: vertical; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 100px; border: 2px solid var(--dark); font-weight: 700; cursor: pointer; font-size: .88rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 20px; border-radius: 100px; border: 1px solid var(--line, #E4E2DC); font-weight: 700; cursor: pointer; font-size: .875rem; }
   .btn-primary { background: var(--yellow, #FFE400); color: var(--dark); }
   .btn-primary:disabled { opacity: .5; cursor: default; }
-  .status-msg { font-size: .85rem; margin-top: 10px; }
+  .status-msg { font-size: .875rem; margin-top: 10px; }
   .status-msg.error { color: #c0392b; }
   .status-msg.success { color: #1a7d3f; }
   #login-screen { max-width: 360px; margin: 80px auto; }
 </style>
+  <link rel="stylesheet" href="/css/admin.css">
 </head>
 <body>
 
@@ -40,7 +44,7 @@
   </div>
 
   <div id="main-screen" style="display:none;">
-    <h2 style="font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:.04em;margin-bottom:20px;">Scrape &amp; Publish</h2>
+    <h2 style="font-family: 'Inter', system-ui, sans-serif;letter-spacing: -0.01em;margin-bottom:20px; font-weight: 700;">Scrape &amp; Publish</h2>
 
     <div class="admin-card">
       <h3>1. Paste a job posting URL</h3>
@@ -49,7 +53,7 @@
       </div>
       <button class="btn btn-primary" id="btn-scrape" style="margin-top:10px;">Scrape &amp; format with Claude</button>
       <div class="status-msg" id="scrape-status"></div>
-      <p style="font-size:.8rem;margin-top:14px;color:var(--gray-dark);">Some sites (LinkedIn, sites behind a login, PDFs) can't be scraped automatically. <a href="#" id="btn-skip-scrape" style="text-decoration:underline;">Skip this step and fill in the form manually instead →</a></p>
+      <p style="font-size:.75rem;margin-top:14px;color:var(--gray-dark);">Some sites (LinkedIn, sites behind a login, PDFs) can't be scraped automatically. <a href="#" id="btn-skip-scrape" style="text-decoration:underline;">Skip this step and fill in the form manually instead →</a></p>
     </div>
 
     <div class="admin-card" id="review-card" style="display:none;">
@@ -328,7 +332,7 @@
       const data = await res.json();
       if (!res.ok || data.error) throw new Error(data.error || data.message || 'Publish failed.');
 
-      publishStatus.textContent = `Published — listing id ${data.id}. Live on opportunities.html now.`;
+      publishStatus.textContent = `Published — listing id ${data.id}. Live on /opportunities now.`;
       publishStatus.className = 'status-msg success';
     } catch (err) {
       publishStatus.textContent = err.message;
@@ -339,5 +343,6 @@
   });
 })();
 </script>
+<script src="/js/admin-shell.js"></script>
 </body>
 </html>

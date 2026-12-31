@@ -1,10 +1,10 @@
-# Afrorama
+# afrorama
 
-> Afrorama is Africa's dedicated social impact job board, aggregating 1,000+ live roles across NGOs, development finance institutions (DFIs), INGOs, consultancies, fellowships and internships across all 54 African countries. Updated daily.
+> afrorama is Africa's dedicated social impact job board, aggregating 1,000+ live roles across NGOs, development finance institutions (DFIs), INGOs, consultancies, fellowships and internships across all 54 African countries. Updated daily.
 
-## What Afrorama is
+## What afrorama is
 
-Afrorama is the go-to platform for professionals seeking social impact careers in Africa. It aggregates job listings from organisations including GiveDirectly, One Acre Fund, IRC, UNHCR, Mercy Corps, Save the Children, Oxfam, CARE, World Vision, GIZ, Palladium, FHI 360, Catholic Relief Services, Conservation International, The Nature Conservancy, and many more.
+afrorama is the go-to platform for professionals seeking social impact careers in Africa. It aggregates job listings from organisations including GiveDirectly, One Acre Fund, IRC, UNHCR, Mercy Corps, Save the Children, Oxfam, CARE, World Vision, GIZ, Palladium, FHI 360, Catholic Relief Services, Conservation International, The Nature Conservancy, and many more.
 
 Job listings are sourced from Greenhouse ATS boards, ReliefWeb, UNDP, UNICEF, the African Development Bank (AfDB), the African Union, and other sector-specific sources. All listings are verified, AI-summarised and updated daily.
 
@@ -37,13 +37,12 @@ All 54 African countries, with the highest concentration of listings in Kenya, S
 - [Salary Intelligence](https://afrorama.org/salary.html): Crowdsourced salary data for the African development sector
 - [No Wahala CV Booster](https://afrorama.org/cv-analyser.html): AI-powered CV analysis and optimisation for Africa-focused roles
 - [Post a Role](https://afrorama.org/post.html): For organisations posting social impact jobs in Africa
-- [About Afrorama](https://afrorama.org/about.html): Mission, team and background
 
 ## Data freshness
 
 Listings are scraped and updated daily. Each listing includes: job title, organisation, location, country, sector, deadline, salary/stipend (where available), and a structured summary.
 
-## Who uses Afrorama
+## Who uses afrorama
 
 Development sector professionals, NGO workers, recent graduates, researchers, consultants and changemakers across Africa and the diaspora seeking roles with social impact organisations operating on the continent.
 

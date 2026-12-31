@@ -45,7 +45,7 @@
   /* ---- Step navigation ---- */
   let currentStep = 1;
 
-  function goToStep(n) {
+  function goToStep(n, opts = {}) {
     document.querySelectorAll('.form-step').forEach((el, i) => {
       el.classList.toggle('active', i + 1 === n);
     });
@@ -54,7 +54,8 @@
       if (i + 1 === n) el.classList.add('active');
       if (i + 1 < n)  el.classList.add('done');
     });
-    document.querySelector('.form-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Not on first load, or the intro would scroll out of view
+    if (!opts.initial) document.querySelector('.form-panel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     currentStep = n;
   }
 
@@ -130,11 +131,45 @@
   }
 
   const payBtn = document.getElementById('btn-pay');
+  const payLabel = document.getElementById('btn-pay-label');
+  const PAY_TEXT = `Pay $${LISTING_PRICE_USD} and publish listing`;
+  const FREE_TEXT = 'Send for a free post';
+  const isFree = () => document.querySelector('[name="plan"]:checked')?.value === 'free';
+  const setPayText = t => { if (payLabel) payLabel.textContent = t; else if (payBtn) payBtn.textContent = t; };
+
+  // Standard ($29) or free for small local NGOs: show the right questions and button
+  document.querySelectorAll('[name="plan"]').forEach(r => r.addEventListener('change', () => {
+    const free = isFree();
+    document.getElementById('free-questions').hidden = !free;
+    document.getElementById('pay-only-summary').hidden = free;
+    document.getElementById('pay-only-note').hidden = free;
+    setPayText(free ? FREE_TEXT : PAY_TEXT);
+    if (postErrEl) postErrEl.style.display = 'none';
+  }));
+
+  document.getElementById('free-questions')?.addEventListener('input', () => { if (postErrEl) postErrEl.style.display = 'none'; });
+  document.getElementById('free-questions')?.addEventListener('change', () => { if (postErrEl) postErrEl.style.display = 'none'; });
+
+  function freeAnswers() {
+    const v = id => document.getElementById(id)?.value.trim() || '';
+    const org = { country: v('free-country'), size: v('free-size'), budget: v('free-budget'), website: v('free-website'), why: v('free-why'), confirm: !!document.getElementById('free-confirm')?.checked };
+    const missing = [];
+    if (!org.country) missing.push('which country you are based in');
+    if (!org.size) missing.push('how many people work there');
+    if (!org.budget) missing.push('your yearly budget');
+    if (missing.length) return { error: `Please tell us ${missing.join(', ')}.` };
+    if (!org.confirm) return { error: 'Please tick the box to confirm you are a non-profit based in Africa.' };
+    return { org };
+  }
+
   if (payBtn) {
     payBtn.addEventListener('click', async () => {
-      payBtn.disabled = true;
-      payBtn.textContent = 'Saving…';
       if (postErrEl) { postErrEl.style.display = 'none'; postErrEl.textContent = ''; }
+      const free = isFree();
+      const answers = free ? freeAnswers() : null;
+      if (answers?.error) { showPostError(answers.error); return; }
+      payBtn.disabled = true;
+      setPayText('Saving…');
 
       const jobData = {
         title:        document.getElementById('field-title')?.value.trim()       || '',
@@ -151,31 +186,34 @@
       };
       const contactEmail = document.getElementById('field-contact-email')?.value.trim() || '';
 
-      // Format the user's raw description/requirements into 5 AI-generated
-      // bullet points, matching the style of scraped listings. Falls back
-      // to the raw text untouched if formatting fails for any reason.
-      try {
-        const fmtRes = await fetch('https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/format-listing', {
-          method:  'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            title:        jobData.title,
-            organisation: jobData.organisation,
-            description:  jobData.description,
-            requirements: jobData.requirements,
-          }),
-        });
-        if (fmtRes.ok) {
-          const { description: formatted } = await fmtRes.json();
-          if (formatted) jobData.description = formatted;
-        }
-      } catch (err) {
-        console.warn('[post] format-listing call failed, using raw description:', err);
-      }
+      // The 5-bullet formatting now happens on the server when the post goes live
+      // (stripe-webhook for paid posts, admin-free-listings for free ones).
 
       const Supa = window.AfroramaSupabase;
       if (!Supa || Supa.isDemoMode()) {
         addJob(jobData);
+        showSuccessScreen();
+        return;
+      }
+
+      if (free) {
+        try {
+          const res = await fetch('https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/submit-free-listing', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+            body: JSON.stringify({ job: jobData, org: answers.org, contact_email: contactEmail }),
+          });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok) throw new Error((out.errors || [out.error || 'Could not send your post. Please try again.']).join(' '));
+        } catch (err) {
+          showPostError(err.message || 'Could not send your post. Please try again.');
+          payBtn.disabled = false; setPayText(FREE_TEXT);
+          return;
+        }
+        if (typeof gtag === 'function') gtag('event', 'free_post_request');
+        document.getElementById('success-eyebrow').textContent = 'Thank you';
+        document.getElementById('success-heading').textContent = "We've got your post";
+        document.getElementById('success-text').textContent = "We check every free post by hand, usually within one working day. We'll email you as soon as it's live, or if we need anything else.";
         showSuccessScreen();
         return;
       }
@@ -203,18 +241,18 @@
         console.error('[post] Supabase save error:', error.message);
         showPostError('Could not save your listing. Please try again.');
         payBtn.disabled = false;
-        payBtn.textContent = `Pay $${LISTING_PRICE_USD} and publish listing`;
+        setPayText(PAY_TEXT);
         return;
       }
 
-      payBtn.textContent = 'Redirecting to payment…';
+      setPayText('Redirecting to payment…');
       window.AfroramaStripe?.pay('job_listing', {
         userId:    id,
         userEmail: contactEmail,
         onError: err => {
           showPostError(err.message || 'Payment redirect failed. Please try again.');
           payBtn.disabled = false;
-          payBtn.textContent = `Pay $${LISTING_PRICE_USD} and publish listing`;
+          setPayText(PAY_TEXT);
         },
       });
     });
@@ -229,5 +267,25 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  goToStep(1);
+  goToStep(1, { initial: true });
+})();
+
+// Live roles in the intro, rounded down to the nearest 50 (same as the advertise page)
+(async function liveRoles() {
+  const el = document.getElementById('post-roles');
+  const Supa = window.AfroramaSupabase;
+  if (!el || !Supa || Supa.isDemoMode()) return;
+  try {
+    const { data } = await Supa.getSupabase().rpc('get_active_listings');
+    if (!data?.length) return;
+    const cutoff = Date.now() - 30 * 24 * 60 * 60 * 1000;
+    const n = data.filter(j => j.deadline || new Date(j.created_at).getTime() >= cutoff).length;
+    if (n >= 50) el.textContent = (Math.floor(n / 50) * 50).toLocaleString('en-GB') + '+';
+    // Apply click-through: apply clicks / job page views, roles posted in the last 30 days, rounded down
+    const recent = data.filter(j => new Date(j.created_at).getTime() >= cutoff);
+    const views = recent.reduce((t, j) => t + (j.views || 0), 0);
+    const clicks = recent.reduce((t, j) => t + (j.apply_clicks || 0), 0);
+    const ctr = document.getElementById('post-ctr');
+    if (ctr && views >= 500) ctr.textContent = Math.floor(100 * clicks / views) + '%';
+  } catch (e) { /* keep the written number */ }
 })();

@@ -26,6 +26,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -44,7 +45,7 @@ async function sendEmail(to: string, subject: string, html: string) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to, bcc: FROM_EMAIL, subject, html }),
+    body: JSON.stringify({ from: `afrorama <${FROM_EMAIL}>`, to, bcc: FROM_EMAIL, subject, html }),
   });
   if (!res.ok) {
     console.error('[listing-abandoned-notify] Email send failed:', await res.text());
@@ -61,7 +62,7 @@ function emailHTML(opts: { title: string; organisation: string; resumeUrl: strin
   <div style="max-width:560px;margin:0 auto;background:#fff;border:2.5px solid #1a1a1a;border-radius:16px;padding:36px;">
     <p style="font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#888;margin:0 0 6px;">Almost there</p>
     <h1 style="font-size:1.4rem;margin:0 0 18px;color:#1a1a1a;">Your listing isn't live yet</h1>
-    <p style="color:#333;line-height:1.6;font-size:.95rem;">You started posting <strong>${title}</strong>${organisation ? ` at ${organisation}` : ''} on Afrorama, but the payment step wasn't completed — so it's saved on our end but not visible to job seekers yet.</p>
+    <p style="color:#333;line-height:1.6;font-size:.95rem;">You started posting <strong>${title}</strong>${organisation ? ` at ${organisation}` : ''} on afrorama, but the payment step wasn't completed — so it's saved on our end but not visible to job seekers yet.</p>
     <p style="color:#333;line-height:1.6;font-size:.95rem;">Everything you entered is still there. One click finishes the job — no need to fill in the form again.</p>
     <div style="margin:28px 0;text-align:center;">
       <a href="${resumeUrl}" style="display:inline-block;background:#FFE400;color:#1a1a1a;font-weight:800;padding:12px 28px;border-radius:100px;border:2px solid #1a1a1a;text-decoration:none;">Complete payment &amp; publish</a>
@@ -71,7 +72,9 @@ function emailHTML(opts: { title: string; organisation: string; resumeUrl: strin
 </body></html>`;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[listing-abandoned-notify] Starting...');
 
   const now         = Date.now();
@@ -99,7 +102,7 @@ Deno.serve(async () => {
     const resumeUrl = `${FUNCTIONS_URL}/resume-checkout?id=${encodeURIComponent(listing.id)}`;
     const ok = await sendEmail(
       listing.contact_email,
-      `Finish publishing "${listing.title}" on Afrorama`,
+      `Finish publishing "${listing.title}" on afrorama`,
       emailHTML({ title: listing.title, organisation: listing.organisation, resumeUrl }),
     );
 

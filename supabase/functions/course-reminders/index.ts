@@ -22,6 +22,7 @@
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -51,7 +52,7 @@ async function sendEmail(to: string, subject: string, html: string) {
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from: FROM_EMAIL, to, subject, html }),
+    body: JSON.stringify({ from: `afrorama <${FROM_EMAIL}>`, to, subject, html }),
   });
   if (!res.ok) console.error('[course-reminders] Email send failed:', await res.text());
 }
@@ -79,14 +80,16 @@ function reminderEmailHTML(firstName: string, courseName: string, courseId: stri
     <a href="${SITE_URL}/courses.html" class="cta">Continue learning →</a>
   </div>
   <div class="footer">
-    You are receiving this because you enabled daily reminders on Afrorama.<br>
+    You are receiving this because you enabled daily reminders on afrorama.<br>
     <a href="${SITE_URL}/profile.html" style="color:#FD6925;">Manage your reminder settings</a>
   </div>
 </div>
 </body></html>`;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   // Get all users with course reminders enabled
   const { data: users, error } = await supabase
     .from('profiles')

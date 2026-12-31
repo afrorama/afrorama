@@ -48,7 +48,7 @@ async function formatDescription(title: string, org: string, description: string
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001',
         max_tokens: 400,
-        messages: [{ role: 'user', content: `Format this job posting for Afrorama, Africa's social impact job board, in British English. Write exactly 5 bullet points: bullet 1 from the role overview, bullets 2-5 starting with a strong imperative verb, concise and action-oriented.\n\nJob: ${title} at ${org}\n\nDescription: ${description}\n\nRequirements: ${requirements}\n\nReturn only the 5 bullets, one per line, each starting with "• ".` }],
+        messages: [{ role: 'user', content: `Format this job posting for afrorama, Africa's social impact job board, in British English. Write exactly 5 bullet points: bullet 1 from the role overview, bullets 2-5 starting with a strong imperative verb, concise and action-oriented.\n\nJob: ${title} at ${org}\n\nDescription: ${description}\n\nRequirements: ${requirements}\n\nReturn only the 5 bullets, one per line, each starting with "• ".` }],
       }),
     });
     if (!res.ok) return combined + applyLine;
@@ -63,7 +63,7 @@ async function formatDescription(title: string, org: string, description: string
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
   if (req.method !== 'POST') return Response.json({ error: 'POST only' }, { status: 405, headers: CORS });
-  if (!isAdmin(req)) return Response.json({ error: 'Unauthorized' }, { status: 401, headers: CORS });
+  if (!(await isAdmin(req))) return Response.json({ error: 'Unauthorized' }, { status: 401, headers: CORS });
 
   try {
     const body = await req.json();

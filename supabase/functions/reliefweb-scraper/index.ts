@@ -46,6 +46,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
 import { extractApplyUrl } from '../_shared/reliefweb.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -98,6 +99,14 @@ const COUNTRY_ISO: Record<string, string> = {
   'Seychelles':'SC',
   'Chad':'TD','Sudan':'SD','South Sudan':'SS','Somalia':'SO',
   'DR Congo':'CD','Democratic Republic of the Congo':'CD',
+  'United Republic of Tanzania':'TZ','Central African Republic':'CF',
+  'Madagascar':'MG','Egypt':'EG','Libya':'LY','Burundi':'BI','Benin':'BJ',
+  'Sierra Leone':'SL','Morocco':'MA','Liberia':'LR','Tunisia':'TN','Togo':'TG',
+  'Mauritania':'MR','Angola':'AO','Congo':'CG','Algeria':'DZ',
+  'Guinea-Bissau':'GW','Djibouti':'DJ','Guinea':'GN','Cabo Verde':'CV',
+  'Mauritius':'MU','Gambia':'GM','Comoros':'KM','Gabon':'GA','Lesotho':'LS',
+  'Eritrea':'ER','Eswatini':'SZ','Equatorial Guinea':'GQ',
+  'Sao Tome and Principe':'ST',
 };
 
 /* ================================================================
@@ -126,7 +135,7 @@ async function formatDescription(bodyText: string, title: string, org: string): 
     return { description: fallbackDesc(bodyText, org), salary: 'See listing' };
   }
 
-  const prompt = `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.
+  const prompt = `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.
 
 Task 1 — Write exactly 5 bullet points:
 - Bullet 1 must be drawn directly from the opening or overview — capture what the role is actually about
@@ -189,7 +198,9 @@ SALARY: [salary or none]`;
   }
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[reliefweb-scraper] Starting...');
 
   // GET request — ReliefWeb expects literal PHP-style brackets in the URL.
@@ -233,13 +244,19 @@ Deno.serve(async () => {
 
     // Filter to African countries only
     const jobCountries    = ((f.country || []) as any[]).map((c: any) => c.name as string);
-    const africanCountry  = jobCountries.find(n => AFRICA_SET.has(n));
+    const africanCountries = jobCountries.filter(n => AFRICA_SET.has(n));
+    const africanCountry   = africanCountries[0];
     if (!africanCountry) continue;
 
     const org        = ((f.source || []) as any[]).map((s: any) => s.name).join(', ') || 'Unknown';
     const cats       = ((f.career_categories || []) as any[]).map((c: any) => c.name as string);
     const sector     = SECTOR_MAP[cats[0]] || 'Governance & Public Policy';
-    const iso        = COUNTRY_ISO[africanCountry] || 'KE';
+    // Never guess: a role we can't place is skipped rather than filed under Kenya
+    const iso        = COUNTRY_ISO[africanCountry];
+    if (!iso) {
+      console.log(`[reliefweb-scraper] job ${item.id}: unknown country "${africanCountry}", skipped`);
+      continue;
+    }
     const experience = ((f.experience || []) as any[]).map((e: any) => e.name as string).join(', ') || null;
 
     const deadlineRaw = (f.date as any)?.deadline;
@@ -280,7 +297,8 @@ Deno.serve(async () => {
       organisation: org,
       type:         'jobs',
       sector,
-      location:     africanCountry,
+      // Every African country the role covers, e.g. "Kenya, Uganda"
+      location:     africanCountries.join(', '),
       country:      iso,
       deadline,
       posted:       (f.date as any)?.created?.slice(0, 10) || new Date().toISOString().split('T')[0],

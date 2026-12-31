@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>Free NGO posts admin | afrorama</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <style>
+    body { background: #F6F5F2; color: var(--dark); }
+    [hidden] { display: none !important; }
+    .gate-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-card { background: #fff; border: 1px solid var(--line); border-radius: 20px; max-width: 380px; width: 100%; padding: 28px; }
+    .gate-card h1 { font-size: 1.75rem; font-weight: 800; margin: 0 0 4px; }
+    .gate-card p { color: var(--gray-dark); margin: 0 0 20px; font-size: .875rem; }
+    .gate-card input { width: 100%; box-sizing: border-box; font: inherit; padding: 10px 14px; border: 1px solid #CFCDC6; border-radius: 12px; margin: 4px 0 14px; }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 32px 24px 80px; }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+    .top h1 { font-size: 2.25rem; font-weight: 800; letter-spacing: -0.03em; margin: 0; }
+    .top a { color: var(--dark); }
+    .panel { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 28px; margin-bottom: 18px; }
+    .panel.waiting { border: 1px solid var(--line, #E4E2DC); }
+    .lead { color: #3D3C39; line-height: 1.6; margin: 0 0 22px; }
+    .lead ul { margin: 6px 0 0; padding-left: 20px; }
+    .req-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; }
+    .req-head h2 { font-size: 1.25rem; margin: 0; }
+    .req-head p { margin: 2px 0 0; color: var(--gray-dark); font-size: .9375rem; }
+    .status { display: inline-block; padding: 3px 10px; border-radius: 100px; font-size: .75rem; font-weight: 800; }
+    .st-pending { background: #1A1A1A; color: #FFE400; }
+    .st-approved { background: var(--yellow); }
+    .st-rejected { background: #F0EFEB; color: #5F5E5A; }
+    dl.org { display: grid; grid-template-columns: 170px 1fr; gap: 6px 16px; margin: 16px 0; font-size: .9375rem; }
+    dl.org dt { font-weight: 700; }
+    dl.org dd { margin: 0; overflow-wrap: anywhere; }
+    details { margin: 10px 0 16px; }
+    details summary { cursor: pointer; font-weight: 700; }
+    details pre { white-space: pre-wrap; font: inherit; font-size: .875rem; line-height: 1.55; color: #3D3C39; background: #F6F5F2; border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .msg { font-size: .9375rem; margin: 10px 0 0; min-height: 1.3em; }
+    .msg.err { color: #B3261E; font-weight: 600; }
+    .msg.ok { color: #1E6B3A; font-weight: 600; }
+    .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--dark); text-decoration: underline; cursor: pointer; }
+    @media (max-width: 600px) { dl.org { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<div class="gate-wrap" id="gate">
+  <form class="gate-card" id="gate-form">
+    <h1>Free NGO posts</h1>
+    <p>afrorama admin. Use the same password as the other admin pages.</p>
+    <label for="admin-pass" style="font-weight:700">Admin password</label>
+    <input id="admin-pass" type="password" autocomplete="current-password">
+    <button class="btn btn-yellow" type="submit" style="width:100%;justify-content:center">Sign in</button>
+    <p class="msg err" id="gate-msg" role="alert"></p>
+  </form>
+</div>
+
+<main class="wrap" id="admin" hidden>
+  <div class="top">
+    <h1>Free posts for small NGOs</h1>
+    <div class="admin-old-nav"><a href="/admin-sponsors">Sponsors</a> &nbsp;·&nbsp; <button class="linkbtn" id="logout" type="button">Sign out</button></div>
+  </div>
+  <div class="lead">
+    Small local organisations can post a job for free on the post page. Each one waits here, hidden, until you decide. Approving publishes it straight away (without the "Featured" badge) and emails them; rejecting emails them and suggests the $29 post instead.
+    <ul>
+      <li>Say yes to: non-profits based in Africa, about 25 staff or fewer, a yearly budget under about $250,000, a real website or social page.</li>
+      <li>Say no to: international NGOs and UN agencies, companies, recruiters, and anything that asks applicants for money.</li>
+    </ul>
+  </div>
+  <p style="margin:0 0 16px"><button class="btn btn-outline" type="button" id="tidy">Tidy live posts into bullet points</button> <span id="tidy-msg" role="status" aria-live="polite"></span></p>
+  <div id="list"><p>Loading…</p></div>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<script src="js/admin-auth.js"></script>
+<script>
+(function () {
+  const FN  = 'https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/admin-free-listings';
+  const KEY = 'sb_publishable_HeGZfQZEDI_IR46a2Ezp-Q_tIUdhF6_';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  let rows = [];
+
+  async function call(action, payload) {
+    const res = await fetch(FN, {
+      method: 'POST',
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'x-admin-password': AfroramaAdmin.password() },
+      body: JSON.stringify({ action, ...payload }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) { AfroramaAdmin.logout(); location.reload(); }
+    return { ok: res.ok, data };
+  }
+
+  $('gate-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    if (await AfroramaAdmin.login($('admin-pass').value)) show();
+    else $('gate-msg').textContent = 'That password is not right. Try again.';
+  });
+  $('logout').addEventListener('click', () => { AfroramaAdmin.logout(); location.reload(); });
+  AfroramaAdmin.isLoggedIn().then(ok => { if (ok) show(); });
+  function show() { $('gate').hidden = true; $('admin').hidden = false; load(); }
+
+  // Roles posted before the formatting fix went live as raw text: this puts them in the usual 5 bullets
+  $('tidy').addEventListener('click', async () => {
+    $('tidy').disabled = true; $('tidy-msg').textContent = 'Working, this can take a minute…';
+    const { ok, data } = await call('format_existing');
+    $('tidy-msg').textContent = ok ? (data.formatted ? `Done: ${data.formatted} post${data.formatted === 1 ? '' : 's'} tidied.` : 'Nothing to tidy: every live post is already in bullet points.') : 'That did not work: ' + (data.error || data.errors?.[0] || 'unknown error');
+    $('tidy').disabled = false;
+  });
+
+  const LABEL = { pending: 'Waiting for you', approved: 'Approved', rejected: 'Rejected' };
+  const link = u => /^https?:\/\//.test(u || '') ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>` : esc(u || 'none given');
+
+  async function load() {
+    const { ok, data } = await call('list');
+    if (!ok) { $('list').innerHTML = `<p class="msg err">Could not load the posts: ${esc(data.error || 'unknown error')}. Has supabase/ads-and-free-posts.sql been run?</p>`; return; }
+    rows = data.requests || [];
+    if (!rows.length) { $('list').innerHTML = '<div class="panel"><p style="margin:0">No free posts yet.</p></div>'; return; }
+    $('list').innerHTML = rows.map(r => { const j = r.job || {}; return `
+      <article class="panel ${r.status === 'pending' ? 'waiting' : ''}" aria-labelledby="h-${esc(r.listing_id)}">
+        <div class="req-head">
+          <div><h2 id="h-${esc(r.listing_id)}">${esc(j.title || '(post deleted)')}</h2><p>${esc(j.organisation || '')} · ${esc(j.location || j.country || '')} · sent ${fmt(r.created_at)}</p></div>
+          <span class="status st-${r.status}">${LABEL[r.status] || r.status}</span>
+        </div>
+        <dl class="org">
+          <dt>Based in</dt><dd>${esc(r.org_country)}</dd>
+          <dt>Staff</dt><dd>${esc(r.org_size)}</dd>
+          <dt>Yearly budget</dt><dd>${esc(r.org_budget)}</dd>
+          <dt>Website</dt><dd>${link(r.org_website)}</dd>
+          <dt>Their note</dt><dd>${esc(r.why || 'none')}</dd>
+          <dt>Contact</dt><dd>${esc(j.contact_email || '')}</dd>
+          <dt>How to apply</dt><dd>${link(j.apply_url)}</dd>
+          <dt>Deadline</dt><dd>${esc(j.deadline || '')}</dd>
+        </dl>
+        <details><summary>Read the full job</summary><pre>${esc(j.description || '')}${j.requirements ? '\n\n' + esc(j.requirements) : ''}</pre></details>
+        ${r.status === 'pending' && r.job ? `<div class="actions"><button class="btn btn-yellow" data-approve="${esc(r.listing_id)}" type="button">Approve and publish</button><button class="btn btn-outline" data-reject="${esc(r.listing_id)}" type="button">Reject</button></div>` : ''}
+      </article>`; }).join('');
+  }
+
+  $('list').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const id = b.dataset.approve || b.dataset.reject; const r = rows.find(x => x.listing_id === id); if (!r) return;
+    const title = r.job?.title || 'this post';
+    let payload = { id };
+    if (b.dataset.approve) {
+      if (!confirm(`Publish "${title}" for free now? We'll email them to say it's live.`)) return;
+    } else {
+      const reason = prompt(`Why can't "${title}" go up for free? This goes in the email (you can leave it empty).`, '');
+      if (reason === null) return;
+      payload.reason = reason;
+    }
+    b.disabled = true;
+    const { ok, data } = await call(b.dataset.approve ? 'approve' : 'reject', payload);
+    $('msg').className = ok ? 'msg ok' : 'msg err';
+    $('msg').textContent = ok ? (b.dataset.approve ? `"${title}" is live and they've been emailed.` : `"${title}" rejected and they've been emailed.`) : (data.errors || [data.error]).join(' ');
+    load();
+  });
+})();
+</script>
+<script src="/js/admin-shell.js"></script>
+</body>
+</html>

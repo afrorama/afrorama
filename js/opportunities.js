@@ -4,62 +4,6 @@
   const { getAllJobs, TYPES, AFRICAN_COUNTRIES, formatDate, daysUntil } = window.AfroramaData;
   const Auth = window.AfroramaAuth;
 
-  // Coordinates for non-African countries — covers HQ-based postings added
-  // via the admin scrape tool (e.g. AFD/Expertise France roles in Paris)
-  // that still need a pin on the opportunities map.
-  const WORLD_COUNTRY_COORDS = {
-    AL:{name:'Albania',lat:41,lon:20},AD:{name:'Andorra',lat:42.5,lon:1.6},AT:{name:'Austria',lat:47.3,lon:13.3},
-    BY:{name:'Belarus',lat:53.7,lon:28},BE:{name:'Belgium',lat:50.8,lon:4.5},BA:{name:'Bosnia & Herzegovina',lat:43.9,lon:17.7},
-    BG:{name:'Bulgaria',lat:42.7,lon:25.5},HR:{name:'Croatia',lat:45.1,lon:15.2},CY:{name:'Cyprus',lat:35.1,lon:33.4},
-    CZ:{name:'Czechia',lat:49.8,lon:15.5},DK:{name:'Denmark',lat:56.3,lon:9.5},EE:{name:'Estonia',lat:58.6,lon:25},
-    FI:{name:'Finland',lat:61.9,lon:25.7},FR:{name:'France',lat:46.6,lon:2.2},DE:{name:'Germany',lat:51.2,lon:10.4},
-    GR:{name:'Greece',lat:39.1,lon:21.8},HU:{name:'Hungary',lat:47.2,lon:19.5},IS:{name:'Iceland',lat:64.9,lon:-19},
-    IE:{name:'Ireland',lat:53.4,lon:-8},IT:{name:'Italy',lat:41.9,lon:12.6},XK:{name:'Kosovo',lat:42.6,lon:20.9},
-    LV:{name:'Latvia',lat:56.9,lon:24.6},LI:{name:'Liechtenstein',lat:47.2,lon:9.5},LT:{name:'Lithuania',lat:55.2,lon:23.9},
-    LU:{name:'Luxembourg',lat:49.8,lon:6.1},MT:{name:'Malta',lat:35.9,lon:14.4},MD:{name:'Moldova',lat:47.4,lon:28.4},
-    MC:{name:'Monaco',lat:43.7,lon:7.4},ME:{name:'Montenegro',lat:42.7,lon:19.4},NL:{name:'Netherlands',lat:52.1,lon:5.3},
-    MK:{name:'North Macedonia',lat:41.6,lon:21.7},NO:{name:'Norway',lat:60.5,lon:8.5},PL:{name:'Poland',lat:51.9,lon:19.1},
-    PT:{name:'Portugal',lat:39.4,lon:-8},RO:{name:'Romania',lat:45.9,lon:25},RU:{name:'Russia',lat:61.5,lon:105.3},
-    SM:{name:'San Marino',lat:43.9,lon:12.5},RS:{name:'Serbia',lat:44,lon:21},SK:{name:'Slovakia',lat:48.7,lon:19.7},
-    SI:{name:'Slovenia',lat:46.1,lon:14.8},ES:{name:'Spain',lat:40.5,lon:-3.7},SE:{name:'Sweden',lat:60.1,lon:18.6},
-    CH:{name:'Switzerland',lat:46.8,lon:8.2},UA:{name:'Ukraine',lat:48.4,lon:31.2},GB:{name:'United Kingdom',lat:55.4,lon:-3.4},
-    VA:{name:'Vatican City',lat:41.9,lon:12.5},
-    AF:{name:'Afghanistan',lat:33.9,lon:67.7},AM:{name:'Armenia',lat:40.1,lon:45},AZ:{name:'Azerbaijan',lat:40.1,lon:47.6},
-    BH:{name:'Bahrain',lat:26,lon:50.5},BD:{name:'Bangladesh',lat:23.7,lon:90.4},BT:{name:'Bhutan',lat:27.5,lon:90.4},
-    BN:{name:'Brunei',lat:4.5,lon:114.7},KH:{name:'Cambodia',lat:12.6,lon:104.9},CN:{name:'China',lat:35.9,lon:104.2},
-    GE:{name:'Georgia',lat:42.3,lon:43.4},IN:{name:'India',lat:20.6,lon:79},ID:{name:'Indonesia',lat:-0.8,lon:113.9},
-    IR:{name:'Iran',lat:32.4,lon:53.7},IQ:{name:'Iraq',lat:33.2,lon:43.7},IL:{name:'Israel',lat:31,lon:34.8},
-    JP:{name:'Japan',lat:36.2,lon:138.3},JO:{name:'Jordan',lat:30.6,lon:36.2},KZ:{name:'Kazakhstan',lat:48,lon:66.9},
-    KW:{name:'Kuwait',lat:29.3,lon:47.5},KG:{name:'Kyrgyzstan',lat:41.2,lon:74.8},LA:{name:'Laos',lat:19.9,lon:102.5},
-    LB:{name:'Lebanon',lat:33.9,lon:35.9},MY:{name:'Malaysia',lat:4.2,lon:108.9},MV:{name:'Maldives',lat:3.2,lon:73.2},
-    MN:{name:'Mongolia',lat:46.9,lon:103.8},MM:{name:'Myanmar',lat:21.9,lon:96},NP:{name:'Nepal',lat:28.4,lon:84.1},
-    KP:{name:'North Korea',lat:40.3,lon:127.5},OM:{name:'Oman',lat:21.5,lon:55.9},PK:{name:'Pakistan',lat:30.4,lon:69.3},
-    PS:{name:'Palestine',lat:31.9,lon:35.2},PH:{name:'Philippines',lat:12.9,lon:121.8},QA:{name:'Qatar',lat:25.4,lon:51.2},
-    SA:{name:'Saudi Arabia',lat:24,lon:45},SG:{name:'Singapore',lat:1.3,lon:103.8},KR:{name:'South Korea',lat:36.5,lon:127.9},
-    LK:{name:'Sri Lanka',lat:7.9,lon:80.8},SY:{name:'Syria',lat:34.8,lon:39},TW:{name:'Taiwan',lat:23.7,lon:121},
-    TJ:{name:'Tajikistan',lat:38.9,lon:71.3},TH:{name:'Thailand',lat:15.9,lon:101},TL:{name:'Timor-Leste',lat:-8.9,lon:125.7},
-    TR:{name:'Türkiye',lat:38.9,lon:35.2},TM:{name:'Turkmenistan',lat:38.9,lon:59.6},AE:{name:'United Arab Emirates',lat:23.4,lon:53.8},
-    UZ:{name:'Uzbekistan',lat:41.4,lon:64.6},VN:{name:'Vietnam',lat:14.1,lon:108.3},YE:{name:'Yemen',lat:15.6,lon:48.5},
-    AG:{name:'Antigua & Barbuda',lat:17.1,lon:-61.8},BS:{name:'Bahamas',lat:24.3,lon:-76.6},BB:{name:'Barbados',lat:13.2,lon:-59.5},
-    BZ:{name:'Belize',lat:17.2,lon:-88.5},CA:{name:'Canada',lat:56.1,lon:-106.3},CR:{name:'Costa Rica',lat:9.7,lon:-83.8},
-    CU:{name:'Cuba',lat:21.5,lon:-77.8},DM:{name:'Dominica',lat:15.4,lon:-61.4},DO:{name:'Dominican Republic',lat:18.7,lon:-70.2},
-    SV:{name:'El Salvador',lat:13.8,lon:-88.9},GD:{name:'Grenada',lat:12.1,lon:-61.7},GT:{name:'Guatemala',lat:15.8,lon:-90.2},
-    HT:{name:'Haiti',lat:18.9,lon:-72.3},HN:{name:'Honduras',lat:15.2,lon:-86.2},JM:{name:'Jamaica',lat:18.1,lon:-77.3},
-    MX:{name:'Mexico',lat:23.6,lon:-102.5},NI:{name:'Nicaragua',lat:12.9,lon:-85.2},PA:{name:'Panama',lat:8.5,lon:-80.8},
-    KN:{name:'Saint Kitts & Nevis',lat:17.4,lon:-62.8},LC:{name:'Saint Lucia',lat:13.9,lon:-60.9},
-    VC:{name:'Saint Vincent & the Grenadines',lat:13.3,lon:-61.2},TT:{name:'Trinidad & Tobago',lat:10.7,lon:-61.2},
-    US:{name:'United States',lat:37.1,lon:-95.7},
-    AR:{name:'Argentina',lat:-38.4,lon:-63.6},BO:{name:'Bolivia',lat:-16.3,lon:-63.6},BR:{name:'Brazil',lat:-14.2,lon:-51.9},
-    CL:{name:'Chile',lat:-35.7,lon:-71.5},CO:{name:'Colombia',lat:4.6,lon:-74.3},EC:{name:'Ecuador',lat:-1.8,lon:-78.2},
-    GY:{name:'Guyana',lat:4.9,lon:-58.9},PY:{name:'Paraguay',lat:-23.4,lon:-58.4},PE:{name:'Peru',lat:-9.2,lon:-75},
-    SR:{name:'Suriname',lat:3.9,lon:-56},UY:{name:'Uruguay',lat:-32.5,lon:-55.8},VE:{name:'Venezuela',lat:6.4,lon:-66.6},
-    AU:{name:'Australia',lat:-25.3,lon:133.8},FJ:{name:'Fiji',lat:-17.7,lon:178},KI:{name:'Kiribati',lat:1.9,lon:-157.4},
-    MH:{name:'Marshall Islands',lat:7.1,lon:171.2},FM:{name:'Micronesia',lat:7.4,lon:150.6},NR:{name:'Nauru',lat:-0.5,lon:166.9},
-    NZ:{name:'New Zealand',lat:-40.9,lon:174.9},PW:{name:'Palau',lat:7.5,lon:134.6},PG:{name:'Papua New Guinea',lat:-6.3,lon:143.9},
-    WS:{name:'Samoa',lat:-13.8,lon:-172.1},SB:{name:'Solomon Islands',lat:-9.6,lon:160.2},TO:{name:'Tonga',lat:-21.2,lon:-175.2},
-    TV:{name:'Tuvalu',lat:-7.1,lon:177.6},VU:{name:'Vanuatu',lat:-15.4,lon:166.9},
-  };
-
   let activeCountry   = null;
   let allJobs         = [];
   let oppMap          = null;
@@ -105,7 +49,7 @@
   }
 
   /* ---- Org logo helpers ---- */
-  const ORG_COLOURS = ['#DDA63A','#26BDE2','#FD6925','#3F7E44','#DD1367','#00689D','#A21942','#4C9F38','#E5243B','#19486A'];
+  const ORG_COLOURS = ['#8A5F0F','#00698A','#B3400B','#3F7E44','#B0105A','#00689D','#A21942','#2F6B22','#B71C2E','#19486A']; // all 4.5:1+ with white initials
   function orgColour(name) {
     let h = 0;
     for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h);
@@ -259,9 +203,58 @@
     'Management Systems International':         'msiworldwide.com',
     'International Development Law Organization': 'idlo.int',
     'Aga Khan Development Network':             'akdn.org',
+    // Large employers the automatic lookup misses or gets wrong
+    'International Rescue Committee':           'rescue.org',
+    'SNV':                                      'snv.org',
+    'ALIMA':                                    'alima.ngo',
+    'Action contre la Faim France':             'actioncontrelafaim.org',
+    'International Organization for Migration': 'iom.int',
+    'Plan International':                       'plan-international.org',
+    'Triggerise':                               'triggerise.org',
+    'CTG (Committed To Good)':                  'ctg.org',
+    'Expertise France':                         'expertisefrance.fr',
+    'Handicap International':                   'hi.org',
+    'Handicap International Belgium':           'hi.org',
+    'Humanity & Inclusion':                     'hi.org',
+    'International Union for Conservation of Nature': 'iucn.org',
+    'IMPACT Initiatives':                       'impact-initiatives.org',
+    'Médecins Sans Frontières SA':              'msf.org.za',
+    'DAI Global':                               'dai.com',
+    'Agency for Technical Cooperation and Development': 'acted.org',
+    'Educate!':                                 'experienceeducate.org',
+    'Christian Blind Mission':                  'cbm.org',
+    'United Nations Development Programme (UNDP)': 'undp.org',
+    'UNDP':                                     'undp.org',
+    'COOPI - Cooperazione Internazionale':      'coopi.org',
+    'ZOA':                                      'zoa-international.com',
+    'Global Initiative Against Transnational Organized Crime': 'globalinitiative.net',
+    'Blue Ventures':                            'blueventures.org',
+    'Johanniter-Unfall-Hilfe':                  'johanniter.de',
+    'World University Service of Canada':       'wusc.ca',
+    'UN Office for the Coordination of Humanitarian Affairs': 'unocha.org',
+    'Tearfund':                                 'tearfund.org',
+    "UN Children's Fund":                       'unicef.org',
+    'Helen Keller International':               'hki.org',
+    "SOS Children's Villages International":    'sos-childrensvillages.org',
+    'Oxfam America':                            'oxfamamerica.org',
+    'Habitat for Humanity':                     'habitat.org',
+    'Norwegian Church Aid':                     'kirkensnodhjelp.no',
+    'AVSI Foundation – ETS':                    'avsi.org',
+    'EMERGENCY':                                'emergency.it',
+    'GOAL':                                     'goalglobal.org',
+    'Concern Worldwide':                        'concern.net',
+    'France Volontaires La Réunion':            'france-volontaires.org',
   };
 
   const logoCache = new Map();
+
+  // "Sightsavers" = "SightSavers Ltd", but not "Sight Savers America"
+  function sameOrgName(a, b) {
+    const norm = s => (s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .replace(/&/g, ' and ').replace(/\([^)]*\)/g, ' ').replace(/[^a-z0-9]+/g, ' ')
+      .replace(/\b(the|inc|ltd|limited|llc|plc|gmbh|org)\b/g, ' ').trim().replace(/\s+/g, ' ');
+    return norm(a) !== '' && norm(a) === norm(b);
+  }
 
   async function fetchOrgLogo(orgName) {
     if (logoCache.has(orgName)) return logoCache.get(orgName);
@@ -272,11 +265,18 @@
       logoCache.set(orgName, url);
       return url;
     }
-    // Unknown orgs — try Clearbit autocomplete
+    // Checked websites with a sharp logo (js/org-domains.js); "" = none found
+    const listed = window.AFRORAMA_ORG_DOMAINS?.[orgName];
+    if (listed !== undefined) {
+      const url = listed ? `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${listed}&size=128` : null;
+      logoCache.set(orgName, url);
+      return url;
+    }
+    // New orgs — Clearbit, only when its name matches exactly
     try {
       const res    = await fetch(`https://autocomplete.clearbit.com/v1/companies/suggest?query=${encodeURIComponent(orgName)}`);
       const data   = await res.json();
-      const domain = data?.[0]?.domain;
+      const domain = data?.find?.(c => sameOrgName(c.name, orgName))?.domain;
       if (!domain) { logoCache.set(orgName, null); return null; }
       const url = `https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://${domain}&size=256`;
       logoCache.set(orgName, url);
@@ -303,26 +303,52 @@
   /* ================================================================
      LEAFLET MAP — markers update as filters are applied
   ================================================================= */
+  let OPP_AFRICA;
   function buildLeafletMap() {
     if (typeof L === 'undefined') return;
+    OPP_AFRICA = L.latLngBounds([[-37, -26], [38.5, 58]]);
     const container = document.getElementById('opp-leaflet-map');
     if (!container) return;
 
+    sizeOppMap(container);
+
     oppMap = L.map('opp-leaflet-map', {
-      center: [0, 20], zoom: 3, minZoom: 2, maxZoom: 10,
+      minZoom: 1.5, maxZoom: 10, zoomSnap: 0.25,
+      maxBounds: OPP_AFRICA.pad(0.15), maxBoundsViscosity: 1,
       zoomControl: true, scrollWheelZoom: false,
     });
+    oppMap.fitBounds(OPP_AFRICA);
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-      subdomains: 'abc', maxZoom: 19,
+    // Same plain grey basemap as the homepage map
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Tiles © Esri · Esri, HERE, Garmin, © OpenStreetMap contributors',
+      maxZoom: 16,
     }).addTo(oppMap);
 
     mapMarkerLayer = L.layerGroup().addTo(oppMap);
-    oppMap.setView([0, 20], 3);
+
+    // Re-measure once fonts have loaded and when the window changes size
+    let t;
+    const refit = () => { if (sizeOppMap(container)) { oppMap.invalidateSize(); if (lastMapFit) lastMapFit(); } };
+    document.fonts?.ready.then(refit);
+    window.addEventListener('load', refit);
+    window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(refit, 150); });
   }
 
-  /** "🌍 Remote · N" button on the map — toggles the Remote only filter */
+  // Laptops: keep the whole map on the first screen. Short windows get a
+  // shorter map (Africa still fits whole); tall ones keep the full 340px.
+  // Returns true if the height changed.
+  function sizeOppMap(container) {
+    if (window.innerWidth <= 760) return false;
+    const top = container.getBoundingClientRect().top + window.scrollY;
+    const h = Math.max(230, Math.min(340, Math.floor(window.innerHeight - top - 16))) + 'px';
+    if (container.style.height === h) return false;
+    container.style.height = h;
+    return true;
+  }
+  let lastMapFit = null;
+
+  /** "Remote · N" button on the map — toggles the Remote only filter */
   let remoteControlEl = null;
   function updateRemoteControl(count) {
     if (!oppMap) return;
@@ -347,7 +373,7 @@
     }
     remoteControlEl.style.display = count ? '' : 'none';
     remoteControlEl.classList.toggle('active', state.remoteOnly);
-    remoteControlEl.innerHTML = `🌍 Remote · ${count}`;
+    remoteControlEl.innerHTML = `Remote · ${count}`;
     remoteControlEl.title = state.remoteOnly ? 'Show all locations' : 'Show remote roles only';
   }
 
@@ -363,28 +389,24 @@
     updateRemoteControl(remoteCount);
 
     const countByCountry = {};
-    filteredJobs.filter(j => !isRemoteJob(j)).forEach(j => { countByCountry[j.country] = (countByCountry[j.country] || 0) + 1; });
+    filteredJobs.filter(j => !isRemoteJob(j)).forEach(j => { jobCountryIds(j).forEach(id => { countByCountry[id] = (countByCountry[id] || 0) + 1; }); });
 
     const markerLatLngs = [];
 
-    // Look up coordinates from African countries first, falling back to
-    // the world list — covers HQ-based postings (e.g. AFD/Expertise
-    // France roles in Paris) added via the admin scrape tool.
+    // African countries only, like the homepage map. Roles based outside
+    // Africa (e.g. HQ posts in Paris) stay in the list but get no pin.
     const africanById = Object.fromEntries(AFRICAN_COUNTRIES.map(c => [c.id, c]));
 
     Object.keys(countByCountry).forEach(countryId => {
       const count = countByCountry[countryId] || 0;
       if (count === 0) return;
 
-      const c = africanById[countryId]
-        ? { id: countryId, ...africanById[countryId] }
-        : WORLD_COUNTRY_COORDS[countryId]
-        ? { id: countryId, ...WORLD_COUNTRY_COORDS[countryId] }
-        : null;
-      if (!c) return;
+      if (!africanById[countryId]) return;
+      const c = { id: countryId, ...africanById[countryId] };
 
-      const size = Math.max(30, Math.min(52, 30 + count * 3));
-      const fs   = size > 42 ? 13 : 11;
+      // Grow with the square root so big markets don't cover their neighbours
+      const size = Math.round(Math.max(26, Math.min(46, 22 + Math.sqrt(count) * 2.2)));
+      const fs   = size > 38 ? 13 : 11;
       const icon = L.divIcon({
         html: `<div class="lmap-marker" style="width:${size}px;height:${size}px;font-size:${fs}px">${count}</div>`,
         className: '', iconSize: [size, size], iconAnchor: [size / 2, size / 2],
@@ -392,7 +414,7 @@
 
       markerLatLngs.push([c.lat, c.lon]);
 
-      L.marker([c.lat, c.lon], { icon })
+      L.marker([c.lat, c.lon], { icon, keyboard: true, title: `${c.name}, ${count} opportunit${count === 1 ? 'y' : 'ies'}`, alt: `${c.name}, ${count} opportunit${count === 1 ? 'y' : 'ies'}` })
         .addTo(mapMarkerLayer)
         .bindTooltip(`<strong>${c.name}</strong><br>${count} opportunit${count === 1 ? 'y' : 'ies'}`, { direction: 'top' })
         .on('click', () => {
@@ -410,12 +432,13 @@
 
     // Auto-zoom to show all filtered markers (with slight padding)
     if (markerLatLngs.length === 1) {
-      oppMap.setView(markerLatLngs[0], 5, { animate: true });
+      lastMapFit = () => oppMap.setView(markerLatLngs[0], 5, { animate: true });
     } else if (markerLatLngs.length > 1) {
-      oppMap.fitBounds(L.latLngBounds(markerLatLngs), { padding: [40, 40], maxZoom: 6, animate: true });
+      lastMapFit = () => oppMap.fitBounds(L.latLngBounds(markerLatLngs), { padding: [40, 40], maxZoom: 6, animate: true });
     } else {
-      oppMap.setView([0, 20], 3, { animate: true });
+      lastMapFit = () => oppMap.fitBounds(OPP_AFRICA, { animate: true });
     }
+    lastMapFit();
   }
 
   /* ================================================================
@@ -438,7 +461,7 @@
       sb.rpc('increment_views', { listing_id: jobId }).then(null, () => {
         sb.from('listings').select('views').eq('id', jobId).single()
           .then(({ data }) => {
-            if (data) sb.from('listings').update({ views: (data.views || 0) + 1 }).eq('id', jobId);
+            if (data) sb.from('listings').update({ views: (data.views || 0) + 1 }).eq('id', jobId).then(null, () => {});
           });
       });
 
@@ -452,7 +475,7 @@
           medium:     params.get('utm_medium') || null,
           device:     /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
           timezone:   Intl.DateTimeFormat().resolvedOptions().timeZone || null,
-        }).catch(() => {});
+        }).then(null, () => {});   // the query only runs once .then is called
       }
 
       if (typeof gtag === 'function') {
@@ -485,7 +508,7 @@
       sb.rpc('increment_apply_clicks', { listing_id: jobId }).then(null, () => {
         sb.from('listings').select('apply_clicks').eq('id', jobId).single()
           .then(({ data }) => {
-            if (data) sb.from('listings').update({ apply_clicks: (data.apply_clicks || 0) + 1 }).eq('id', jobId);
+            if (data) sb.from('listings').update({ apply_clicks: (data.apply_clicks || 0) + 1 }).eq('id', jobId).then(null, () => {});
           });
       });
 
@@ -499,7 +522,7 @@
         medium:     params.get('utm_medium') || null,
         device:     /Mobi|Android/i.test(navigator.userAgent) ? 'mobile' : 'desktop',
         timezone:   Intl.DateTimeFormat().resolvedOptions().timeZone || null,
-      });
+      }).then(null, () => {});   // the query only runs once .then is called
     }
   }
 
@@ -508,14 +531,34 @@
   ================================================================= */
   const state = { types: new Set(), regions: new Set(), query: '', sort: 'newest', remoteOnly: false };
 
+
+  // Every African country a listing covers: its main country plus any others
+  // named in its location, e.g. "Kenya, Uganda, Rwanda and Malawi".
+  const NAMES_LONGEST_FIRST = [...AFRICAN_COUNTRIES].sort((a, b) => b.name.length - a.name.length);
+  function jobCountryIds(j) {
+    if (j._countries) return j._countries;
+    let loc = ' ' + (j.location || '').toLowerCase() + ' ';
+    const ids = new Set(j.country ? [j.country] : []);
+    for (const c of NAMES_LONGEST_FIRST) {
+      const n = c.name.toLowerCase();
+      const re = new RegExp('(^|[^\\p{L}])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[^\\p{L}]|$)', 'u');
+      if (re.test(loc)) { ids.add(c.id); loc = loc.replace(re, '$1 '); }  // so "Sudan" doesn't match inside "South Sudan"
+    }
+    j._countries = [...ids];
+    return j._countries;
+  }
+
   function applyFilters() {
+    // Keep the Country dropdown in step with the map
+    const countrySel = document.getElementById('filter-country');
+    if (countrySel && countrySel.value !== (activeCountry || '')) countrySel.value = activeCountry || '';
     let jobs = [...allJobs];
 
-    if (activeCountry) jobs = jobs.filter(j => j.country === activeCountry);
+    if (activeCountry) jobs = jobs.filter(j => jobCountryIds(j).includes(activeCountry));
     if (state.types.size) jobs = jobs.filter(j => state.types.has(j.type));
     if (state.regions.size) {
       const ids = new Set(AFRICAN_COUNTRIES.filter(c => state.regions.has(c.region)).map(c => c.id));
-      jobs = jobs.filter(j => ids.has(j.country));
+      jobs = jobs.filter(j => jobCountryIds(j).some(id => ids.has(id)));
     }
     if (state.remoteOnly) jobs = jobs.filter(j => (j.location || '').toLowerCase().includes('remote'));
     if (state.query) {
@@ -536,11 +579,36 @@
       return 0;
     });
 
+    shownCount = PAGE_SIZE;
     renderJobs(jobs);
     renderActiveFilters();
     updateTypeCounts();
     updateMapMarkers(jobs);   // ← map reflects filtered results
   }
+
+
+  // "Nairobi, Kenya" but never "Kenya, Kenya"
+  function placeText(j, full) {
+    const ids = jobCountryIds(j);
+    if (ids.length > 1) {
+      const names = ids.map(id => (AFRICAN_COUNTRIES.find(c => c.id === id) || {}).name).filter(Boolean);
+      return full ? names.join(', ') : `Multiple locations (${names.length})`;
+    }
+    const country = AFRICAN_COUNTRIES.find(c => c.id === j.country);
+    const loc = (j.location || '').trim();
+    if (!country) return loc;
+    if (!loc) return country.name;
+    const parts = loc.split(',').map(x => x.trim()).filter(Boolean);
+    const uniq = parts.filter((x, i) => parts.findIndex(y => y.toLowerCase() === x.toLowerCase()) === i);
+    if (!uniq.some(x => x.toLowerCase() === country.name.toLowerCase())) uniq.push(country.name);
+    return uniq.join(', ');
+  }
+  // Only show salary when the listing actually gives a figure
+  function hasSalary(sal) { return /\d/.test(sal || ''); }
+
+  const PAGE_SIZE = 24;
+  let shownCount = PAGE_SIZE;
+  let lastRendered = [];
 
   /* ================================================================
      RENDER JOB CARDS  — with bookmark button when signed in
@@ -562,49 +630,51 @@
       return;
     }
 
-    list.innerHTML = jobs.map(j => {
+    lastRendered = jobs;
+    const visible = jobs.slice(0, shownCount);
+    list.innerHTML = visible.map(j => {
       const days    = daysUntil(j.deadline);
       const urgent  = days <= 7;
-      const t       = TYPES[j.type] || { label: j.type, color: '#888', text: '#fff', icon: '📋' };
+      const t       = TYPES[j.type] || { label: j.type, color: '#888', text: '#fff', icon: '' };
       const country = AFRICAN_COUNTRIES.find(c => c.id === j.country);
       const bgCol   = orgColour(j.organisation);
       const inits   = orgInitials(j.organisation);
       const saved   = Auth?.isSaved(j.id);
       return `
-        <article class="job-card type-${j.type}" role="button" tabindex="0" data-id="${j.id}" aria-label="${esc(j.title)} at ${esc(j.organisation)}">
+        <article class="job-card type-${j.type}" data-id="${j.id}">
           <div class="job-card-left">
+            <div class="job-card-tags">
+              ${j.paid_listing ? '<span class="badge badge-featured">Featured</span>' : ''}
+              <span class="badge badge-${j.type}">${t.label}</span>
+            </div>
             <div class="job-card-logo-row">
               <div class="job-card-logo ${j.logo_url ? '' : 'logo-fallback'}" style="background:${bgCol}" aria-hidden="true">
                 <img class="org-logo-img" data-org="${esc(j.organisation)}" alt="${esc(j.organisation)}" ${j.logo_url ? `src="${esc(j.logo_url)}"` : 'style="display:none"'} onerror="this.style.display='none';this.closest('.job-card-logo').classList.add('logo-fallback')">
                 <span class="initials">${inits}</span>
               </div>
-              <div class="job-card-org">${esc(j.organisation)}</div>
+              <div class="job-card-org" title="${esc(j.organisation)}">${esc(j.organisation)}</div>
             </div>
-            <h3>${esc(j.title)}</h3>
+            <h3><button type="button" class="job-card-open">${esc(j.title)}</button></h3>
             <div class="job-card-meta">
               <span class="job-card-meta-item">
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                ${esc(j.location)}${country ? ', ' + esc(country.name) : ''}
+                <span title="${esc(placeText(j, true))}">${esc(placeText(j))}</span>
               </span>
-              <span class="job-card-meta-item">
+              ${hasSalary(j.salary) ? `<span class="job-card-meta-item">
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg>
                 ${esc(j.salary)}
-              </span>
-              <span class="job-card-meta-item">
+              </span>` : ''}
+              ${j.sector ? `<span class="job-card-meta-item">
                 <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
                 ${esc(j.sector)}
-              </span>
-            </div>
-            <div class="job-card-tags">
-              ${j.paid_listing ? '<span class="badge badge-featured"><span class="badge-star">★</span> Featured</span>' : ''}
-              <span class="badge badge-${j.type}">${t.icon} ${t.label}</span>
+              </span>` : ''}
             </div>
           </div>
           <div class="job-card-right">
             ${days !== Infinity ? `<span class="deadline-pill ${urgent ? 'urgent' : 'normal'}">
-              ${urgent ? '⚠ ' : ''}<svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <svg width="11" height="11" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
               ${days}d left
-            </span>` : ''}
+            </span>` : '<span class="deadline-pill normal">Rolling</span>'}
             <span class="posted-date">Posted ${formatDate(j.posted)}</span>
             ${currentUser ? `
             <button class="bookmark-btn ${saved ? 'saved' : ''}" data-job-id="${j.id}" aria-label="${saved ? 'Unsave' : 'Save'} ${esc(j.title)}" title="${saved ? 'Saved to profile' : 'Save to profile'}">
@@ -613,21 +683,30 @@
             </button>` : ''}
           </div>
         </article>`;
-    }).join('');
+    }).join('') + (jobs.length > visible.length ? `
+        <div class="load-more-wrap">
+          <button type="button" class="btn btn-outline" id="load-more-btn">Show more roles</button>
+          <p class="load-more-note">Showing ${visible.length} of ${jobs.length}</p>
+        </div>` : '');
+
+    const moreBtn = document.getElementById('load-more-btn');
+    if (moreBtn) moreBtn.addEventListener('click', () => {
+      const firstNew = shownCount;
+      shownCount += PAGE_SIZE;
+      renderJobs(lastRendered);
+      const next = list.querySelectorAll('.job-card-open')[firstNew];
+      if (next) next.focus({ preventScroll: true });
+    });
 
     // Async-load org logos by name
-    loadOrgLogos(jobs);
+    loadOrgLogos(visible);
 
-    // Card click → modal (ignore bookmark clicks)
+    // Click anywhere on a card opens it (ignore bookmark clicks). Keyboard and
+    // screen reader users reach the card through its title button.
     list.querySelectorAll('.job-card').forEach(card => {
       card.addEventListener('click', e => {
         if (e.target.closest('.bookmark-btn')) return;
         openModal(card.dataset.id);
-      });
-      card.addEventListener('keydown', e => {
-        if ((e.key === 'Enter' || e.key === ' ') && !e.target.closest('.bookmark-btn')) {
-          e.preventDefault(); openModal(card.dataset.id);
-        }
       });
     });
 
@@ -651,11 +730,21 @@
     }
   }
 
+  // Jobs this page is about: one country on /jobs-<country> pages, else all
+  function pageJobs() {
+    const c = document.body.dataset.country;
+    return c ? allJobs.filter(j => jobCountryIds(j).includes(c)) : allJobs;
+  }
+
   function updateTypeCounts() {
-    const jobs = allJobs;
+    const jobs = pageJobs();
     Object.keys(TYPES).forEach(type => {
       const el = document.getElementById('filter-count-' + type);
-      if (el) el.textContent = jobs.filter(j => j.type === type).length;
+      if (!el) return;
+      const n = jobs.filter(j => j.type === type).length;
+      el.textContent = n;
+      const row = el.closest('.filter-check');
+      if (row) row.style.display = n ? '' : 'none';
     });
   }
 
@@ -667,9 +756,9 @@
     state.regions.forEach(r => tags.push({ label: r, remove: () => { state.regions.delete(r); document.querySelector(`[data-filter-region="${r}"]`).checked = false; applyFilters(); } }));
     if (activeCountry) {
       const c = AFRICAN_COUNTRIES.find(c => c.id === activeCountry);
-      if (c) tags.push({ label: '📍 ' + c.name, remove: () => { activeCountry = null; document.getElementById('map-reset-btn').style.display = 'none'; applyFilters(); } });
+      if (c) tags.push({ label: c.name, remove: () => { activeCountry = null; document.getElementById('map-reset-btn').style.display = 'none'; applyFilters(); } });
     }
-    if (state.remoteOnly) tags.push({ label: '🏠 Remote only', remove: () => { state.remoteOnly = false; document.getElementById('filter-remote-only').checked = false; applyFilters(); } });
+    if (state.remoteOnly) tags.push({ label: 'Remote only', remove: () => { state.remoteOnly = false; document.getElementById('filter-remote-only').checked = false; applyFilters(); } });
     if (state.query) tags.push({ label: `"${state.query}"`, remove: () => { state.query = ''; document.getElementById('search-filter').value = ''; applyFilters(); } });
     if (tags.length === 0) { bar.innerHTML = ''; return; }
     bar.innerHTML = '<span class="active-filters-label">Filters:</span>' + tags.map((tag, i) =>
@@ -683,9 +772,12 @@
   /* ================================================================
      MODAL
   ================================================================= */
+  let modalReturnFocus = null;
   function openModal(id) {
     const job = allJobs.find(j => j.id === id);
     if (!job) return;
+    // Remember where keyboard users were, to put them back on close
+    if (!document.getElementById('modal-backdrop').classList.contains('open')) modalReturnFocus = document.activeElement;
     trackView(id);
     const t       = TYPES[job.type];
     const country = AFRICAN_COUNTRIES.find(c => c.id === job.country);
@@ -693,15 +785,15 @@
     const urgent  = days <= 7;
     document.getElementById('modal-org').textContent   = job.organisation;
     document.getElementById('modal-title').textContent = job.title;
-    document.getElementById('modal-type').innerHTML    = `${job.paid_listing ? '<span class="badge badge-featured"><span class="badge-star">★</span> Featured</span> ' : ''}<span class="badge badge-${job.type}">${t.icon} ${t.label}</span>`;
+    document.getElementById('modal-type').innerHTML    = `${job.paid_listing ? '<span class="badge badge-featured">Featured</span> ' : ''}<span class="badge badge-${job.type}">${t.label}</span>`;
     // Show "City, Country" but avoid "Kenya, Kenya" if location already is the country
-    const locationText = country && job.location !== country.name
-      ? `${job.location}, ${country.name}`
-      : (country ? country.name : job.location);
-    document.getElementById('modal-location').textContent = locationText;
+    document.getElementById('modal-location').textContent = placeText(job, true);
     document.getElementById('modal-deadline').innerHTML = `<span class="${urgent ? 'deadline-pill urgent' : ''}">${formatDate(job.deadline)}${urgent ? ' (' + days + 'd left)' : ''}</span>`;
-    document.getElementById('modal-salary').textContent  = job.salary;
-    document.getElementById('modal-sector').textContent  = job.sector;
+    const salEl = document.getElementById('modal-salary');
+    salEl.textContent = job.salary || '';
+    salEl.closest('.modal-meta-item').style.display = hasSalary(job.salary) ? '' : 'none';
+    document.getElementById('modal-sector').textContent  = job.sector || '';
+    document.getElementById('modal-sector').closest('.modal-meta-item').style.display = job.sector ? '' : 'none';
     const expEl = document.getElementById('modal-experience');
     if (expEl) expEl.textContent = job.experience || '—';
     document.getElementById('modal-posted').textContent  = formatDate(job.posted);
@@ -718,6 +810,7 @@
       const sectorSlug = encodeURIComponent((job.sector || '').toLowerCase().replace(/\s+&\s+/g,'').replace(/\s+/g,'-'));
       sectorLinkEl.href        = `/opportunities?sector=${sectorSlug}`;
       sectorLinkEl.textContent = `More ${job.sector || 'sector'} roles →`;
+      sectorLinkEl.style.display = job.sector ? '' : 'none';
       relatedEl.style.display = 'flex';
     }
 
@@ -725,7 +818,7 @@
     // start a new GA session and wipe the visitor's real source (Google, LinkedIn…)
     const cvNudge = document.getElementById('modal-cv-nudge-btn');
     if (cvNudge) {
-      cvNudge.href = '/cv-analyser';
+      cvNudge.href = '/cv-analyser?job=' + encodeURIComponent(id);  // opens a review for this job
       cvNudge.onclick = () => {
         if (typeof gtag === 'function') gtag('event', 'cv_nudge_click', { listing_id: id, listing_title: job.title });
       };
@@ -746,7 +839,7 @@
         shareBtnEl.insertAdjacentElement('afterend', waBtn);
       }
       const waUrl = `${location.origin}${window.AfroramaSupabase.jobPath(job)}?utm_source=whatsapp&utm_medium=share`;
-      waBtn.href = `https://wa.me/?text=${encodeURIComponent(`${job.title} at ${job.organisation} — apply via afrorama: ${waUrl}`)}`;
+      waBtn.href = `https://wa.me/?text=${encodeURIComponent(`${job.title} at ${job.organisation} · apply via afrorama: ${waUrl}`)}`;
       waBtn.onclick = () => {
         if (typeof gtag === 'function') gtag('event', 'share', { method: 'whatsapp', item_id: id });
       };
@@ -797,9 +890,10 @@
     // Apply Now button — UTM link + click tracking
     const applyBtn = document.getElementById('modal-apply-btn');
     if (applyBtn) {
-      const dest = job.apply_url || job.utm_url || '#';
-      if (job.bitly_url) {
-        applyBtn.href = job.bitly_url; // Use Bitly short link if available
+      const raw = String(job.apply_url || job.utm_url || '').trim();
+      const dest = /^https?:\/\//i.test(raw) ? raw : '#';
+      if (/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(raw)) {
+        applyBtn.href = `mailto:${raw}?subject=${encodeURIComponent(`Application: ${job.title} (via afrorama)`)}`;
       } else if (dest !== '#') {
         // Build UTM link on the fly
         const campaign = encodeURIComponent((job.organisation||'afrorama').toLowerCase().replace(/\s+/g,'-'));
@@ -818,43 +912,51 @@
       // Reset state each time a (possibly different) listing's modal opens —
       // this button is a single reused DOM element, not recreated per job.
       reportBtn.disabled = false;
-      reportBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> Report issue';
+      reportBtn.textContent = 'Report a problem';
       reportBtn.onclick = async () => {
         const reason = prompt('What\'s wrong with this listing? (e.g. "link broken", "deadline already passed", "wrong location")', 'Deadline already passed or link broken');
         if (reason === null) return; // user cancelled
         reportBtn.disabled = true;
         reportBtn.textContent = 'Reporting…';
         try {
-          await fetch('https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/report-listing', {
-            method:  'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
+          // invoke() sends the site's public key, which the function's gateway requires
+          const { error } = await window.AfroramaSupabase.getSupabase().functions.invoke('report-listing', {
+            body: {
               listingId:    job.id,
               title:        job.title,
               organisation: job.organisation,
               applyUrl:     job.apply_url,
               reason,
-            }),
+            },
           });
-          reportBtn.innerHTML = '✓ Reported — thank you';
+          if (error) throw error;
+          reportBtn.textContent = 'Reported. Thank you.';
         } catch (err) {
           console.error('[opportunities] report-listing failed:', err);
-          reportBtn.textContent = 'Report issue';
+          alert('Sorry, that did not send. Please try again in a minute.');
+          reportBtn.textContent = 'Report a problem';
           reportBtn.disabled = false;
         }
       };
     }
 
-    document.getElementById('modal-backdrop').classList.add('open');
+    const backdrop = document.getElementById('modal-backdrop');
+    backdrop.classList.add('open');
     document.body.style.overflow = 'hidden';
+    // Move focus into the popup so keyboard and screen reader users land on it
+    requestAnimationFrame(() => backdrop.focus({ preventScroll: true }));
     // Update URL so this job is shareable/bookmarkable
     const shareUrl = `${location.pathname}?job=${encodeURIComponent(id)}`;
     history.replaceState(null, '', shareUrl);
   }
 
   function closeModal() {
-    document.getElementById('modal-backdrop').classList.remove('open');
+    const backdrop = document.getElementById('modal-backdrop');
+    if (!backdrop.classList.contains('open')) return;
+    backdrop.classList.remove('open');
     document.body.style.overflow = '';
+    if (modalReturnFocus && document.contains(modalReturnFocus)) modalReturnFocus.focus({ preventScroll: true });
+    modalReturnFocus = null;
     // Restore clean URL when modal closes
     history.replaceState(null, '', location.pathname);
   }
@@ -868,8 +970,8 @@
     toast.setAttribute('role', 'status');
     toast.setAttribute('aria-live', 'polite');
     toast.innerHTML = `
-      <span>⏱ This listing has expired — browse current opportunities below.</span>
-      <button aria-label="Dismiss" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;color:inherit;font-size:1.1rem;line-height:1;padding:0 0 0 10px;opacity:.7;">✕</button>
+      <span>This listing has expired. Browse current opportunities below.</span>
+      <button aria-label="Dismiss" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;color:inherit;font-size:1.125rem;line-height:1;padding:0 0 0 10px;opacity:.7;">✕</button>
     `;
     Object.assign(toast.style, {
       position: 'fixed', bottom: '24px', left: '50%',
@@ -913,15 +1015,15 @@
     allJobs = await loadListings();
 
     buildLeafletMap();
-    updateTypeCounts();
 
-    // Pre-filter for country landing pages (e.g. jobs-kenya.html has data-country="KE")
+    // Pre-filter for country landing pages (e.g. /jobs-kenya has data-country="KE")
     const prefilterCountry = document.body.dataset.country;
     if (prefilterCountry) activeCountry = prefilterCountry;
+    updateTypeCounts();
 
-    // Set header count now that allJobs is loaded
+    // Set header count now that allJobs is loaded (country pages count their own country)
     const headerCount = document.getElementById('opp-header-count');
-    if (headerCount) headerCount.textContent = allJobs.length;
+    if (headerCount) headerCount.textContent = pageJobs().length.toLocaleString('en-GB');
 
     applyFilters();
 
@@ -993,6 +1095,47 @@
       });
     }
 
+    // ── Phones: top bar search, filter panel and map toggle ──
+    const mSearch = document.getElementById('search-mobile');
+    if (mSearch && searchEl) {
+      mSearch.addEventListener('input', () => { searchEl.value = mSearch.value; searchEl.dispatchEvent(new Event('input')); });
+    }
+    const sheet = document.getElementById('opp-sidebar');
+    const sheetBackdrop = document.getElementById('sheet-backdrop');
+    const btnFilters = document.getElementById('btn-filters');
+    const setSheet = open => {
+      sheet?.classList.toggle('open', open);
+      if (sheetBackdrop) sheetBackdrop.hidden = !open;
+      btnFilters?.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+    btnFilters?.addEventListener('click', () => setSheet(true));
+    sheetBackdrop?.addEventListener('click', () => setSheet(false));
+    document.getElementById('sheet-close')?.addEventListener('click', () => setSheet(false));
+    document.getElementById('sheet-done')?.addEventListener('click', () => {
+      setSheet(false);
+      document.getElementById('jobs-list')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    // Badge: how many filters are ticked
+    const updateBadge = () => {
+      const n = document.querySelectorAll('#opp-sidebar input[type="checkbox"]:checked').length;
+      const badge = document.getElementById('filter-badge');
+      if (badge) { badge.textContent = n; badge.hidden = n === 0; }
+      const done = document.getElementById('sheet-done');
+      const count = document.getElementById('results-count')?.textContent.match(/[\d,]+/)?.[0];
+      if (done) done.textContent = count ? `Show ${count} roles` : 'Show roles';
+    };
+    sheet?.addEventListener('change', () => setTimeout(updateBadge, 50));
+    sheet?.addEventListener('click', e => { if (e.target.closest('.filter-clear')) setTimeout(updateBadge, 50); });
+    const counterEl = document.getElementById('results-count');
+    if (counterEl) new MutationObserver(updateBadge).observe(counterEl, { childList: true, subtree: true, characterData: true });
+    // Map: hidden on phones until asked for
+    document.getElementById('btn-map')?.addEventListener('click', e => {
+      const on = document.body.classList.toggle('show-map');
+      e.currentTarget.setAttribute('aria-expanded', String(on));
+      if (on) setTimeout(() => { oppMap?.invalidateSize(); oppMap?.fitBounds(OPP_AFRICA); document.getElementById('opp-map-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+    });
+
     // Sort
     document.getElementById('sort-select')?.addEventListener('change', e => {
       state.sort = e.target.value;
@@ -1000,6 +1143,17 @@
     });
 
     // Map reset
+    // Country dropdown: the same filter as the map dots, for keyboards, screen readers and small screens
+    const countrySel = document.getElementById('filter-country');
+    if (countrySel) {
+      [...AFRICAN_COUNTRIES].sort((a, b) => a.name.localeCompare(b.name)).forEach(c => countrySel.add(new Option(c.name, c.id)));
+      countrySel.addEventListener('change', () => {
+        activeCountry = countrySel.value || null;
+        document.getElementById('map-reset-btn').style.display = activeCountry ? 'inline-flex' : 'none';
+        applyFilters();
+      });
+    }
+
     document.getElementById('map-reset-btn')?.addEventListener('click', () => {
       activeCountry = null;
       document.getElementById('map-reset-btn').style.display = 'none';
@@ -1010,13 +1164,24 @@
     document.getElementById('modal-backdrop')?.addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
     document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    // Keep Tab inside the job popup while it is open
+    document.addEventListener('keydown', e => {
+      const backdrop = document.getElementById('modal-backdrop');
+      if (e.key !== 'Tab' || !backdrop?.classList.contains('open')) return;
+      const items = [...backdrop.querySelectorAll('a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+        .filter(el => el.offsetParent !== null);
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === backdrop)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
 
     // URL params
     const params    = new URLSearchParams(location.search);
     const q         = params.get('q');
     const type      = params.get('type');
     const countryP  = params.get('country');
-    if (q)       { state.query = q; const el = document.getElementById('search-filter'); if (el) el.value = q; }
+    if (q)       { state.query = q; const el = document.getElementById('search-filter'); if (el) el.value = q; const m = document.getElementById('search-mobile'); if (m) m.value = q; }
     if (type && TYPES[type]) { state.types.add(type); const cb = document.querySelector(`[data-filter-type="${type}"]`); if (cb) cb.checked = true; }
     if (countryP) { activeCountry = countryP; document.getElementById('map-reset-btn').style.display = 'inline-flex'; }
     if (q || type || countryP) applyFilters();

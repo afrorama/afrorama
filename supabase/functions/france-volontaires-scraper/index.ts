@@ -18,6 +18,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { africanIsoIn } from '../_shared/africa.ts';
 import { stripHtml, summariseJob, mapSector } from '../_shared/summarise.ts';
 import { saveListing } from '../_shared/listings.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -60,7 +61,9 @@ function jobPosting(html: string): any | null {
   return null;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  const denied = await cronOnly(req);
+  if (denied) return denied;
   const today = new Date().toISOString().slice(0, 10);
   let inserted = 0, updated = 0, errors = 0, skipped = 0;
 

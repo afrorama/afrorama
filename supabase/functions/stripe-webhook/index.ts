@@ -20,7 +20,9 @@
  */
 
 import Stripe from 'npm:stripe@14';
+import { formatDirectPost } from '../_shared/format-direct.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
+import { sendEmail, escHtml, AFRORAMA_INBOX, SITE } from '../_shared/sponsor.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, {
   apiVersion: '2023-10-16',
@@ -98,7 +100,30 @@ Deno.serve(async (req: Request) => {
             .update({ payment_confirmed: true, payment_confirmed_at: new Date().toISOString() })
             .eq('id', userId);
           if (error) console.error('[webhook] job_listing confirm failed:', error);
-          else        console.log(`[webhook] Listing ${userId} payment confirmed`);
+          else {
+            console.log(`[webhook] Listing ${userId} payment confirmed`);
+            await formatDirectPost(supabase, userId);   // same 5-bullet style as every other role
+          }
+        }
+
+        if (type === 'sponsor_month') {
+          // userId carries the sponsors.id (advertise.html is unauthenticated).
+          // Paid, so it now waits for you to approve it on admin-sponsors.html.
+          const { data: sp, error } = await supabase
+            .from('sponsors')
+            .update({ paid: true, status: 'pending_review', price_usd: session.amount_total != null ? session.amount_total / 100 : 75 })
+            .eq('id', userId).eq('status', 'awaiting_payment')
+            .select().maybeSingle();
+          if (error) console.error('[webhook] sponsor_month update failed:', error);
+          else if (sp) {
+            console.log(`[webhook] Sponsor ${userId} paid, waiting for review`);
+            await sendEmail(AFRORAMA_INBOX, `New sponsored card to approve: ${sp.name}`,
+              `<p><strong>${escHtml(sp.name)}</strong> has paid for a sponsored card from ${escHtml(sp.starts_on)} to ${escHtml(sp.ends_on)}.</p>` +
+              `<p><strong>${escHtml(sp.headline)}</strong><br>${escHtml(sp.body)}<br>Button: ${escHtml(sp.button_label)} → ${escHtml(sp.link)}</p>` +
+              `<p>Contact: ${escHtml(sp.contact_email)}</p><p><a href="${SITE}/admin-sponsors">Approve or reject it</a>. Nothing shows on the site until you approve.</p>`);
+            if (sp.contact_email) await sendEmail(sp.contact_email, 'We have your sponsored card booking',
+              `<p>Hello,</p><p>Thank you: your payment for a sponsored card on afrorama is confirmed. We check every card by hand before it goes live, usually within one working day, and we'll email you as soon as it's approved.</p><p>The afrorama team</p>`);
+          }
         }
         break;
       }

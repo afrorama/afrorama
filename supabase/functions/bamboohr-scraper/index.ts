@@ -20,6 +20,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -121,7 +122,7 @@ async function formatWithClaude(title: string, org: string, description: string)
     return { description: fallbackDesc(description, org), salary: 'See listing' };
   }
 
-  const prompt = `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.
+  const prompt = `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.
 
 Task 1 — Write exactly 5 bullet points:
 - Bullet 1 must be drawn directly from the opening or overview — capture what the role is actually about
@@ -213,7 +214,9 @@ function stripHtml(html: string): string {
     .replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[bamboohr-scraper] Starting...');
 
   // Support ?batch=N to process orgs in rotating batches of 15 (avoids timeout)
@@ -316,7 +319,9 @@ Deno.serve(async (req) => {
           'brazil':'BR','colombia':'CO','mexico':'MX','argentina':'AR','chile':'CL',
           'peru':'PE','ecuador':'EC','hungary':'HU','poland':'PL','czechia':'CZ',
           'czech republic':'CZ','luxembourg':'LU','ukraine':'UA','turkey':'TR',
-          'jordan':'JO','lebanon':'LB','armenia':'AM','georgia':'GE','moldova':'MD',
+          'jordan':'JO','lebanon':'LB','syria':'SY','syrian arab republic':'SY',
+          'damascus':'SY','iraq':'IQ','yemen':'YE','palestine':'PS','afghanistan':'AF',
+          'armenia':'AM','georgia':'GE','moldova':'MD',
           'haiti':'HT','dominican republic':'DO','guatemala':'GT','honduras':'HN',
           'el salvador':'SV','nicaragua':'NI','costa rica':'CR','panama':'PA',
           // African country names — BambooHR's atsLocation.country sometimes

@@ -5,6 +5,7 @@
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
+import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -127,7 +128,7 @@ async function formatWithClaude(title: string, org: string, description: string)
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
       body: JSON.stringify({
         model: 'claude-haiku-4-5-20251001', max_tokens: 400,
-        messages: [{ role: 'user', content: `You are writing a job summary for Afrorama, Africa's social impact job board. Format the job description below in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 must be drawn directly from the opening or overview — capture what the role is actually about\n- Bullets 2–5 must each begin with a strong imperative verb (e.g. Lead, Manage, Develop, Coordinate, Deliver, Foster, Build, Drive)\n- Parallel imperative structure, addressing the reader directly\n- Concise and action-oriented — no fluff, no passive voice\n- British English spelling (organise, programme, analyse, prioritise)\n\nTask 2 — Extract salary or compensation (be thorough):\n- Extract ANY clue — explicit figures, grades (P3/G5/Band C), "Competitive", "Market-related", allowances, per diems\n- Only write: none — if zero mention of pay, salary, grade, or compensation\n\nJob: ${title} at ${org}\n\nDescription:\n${description.slice(0, 2000)}\n\nReturn in this exact format:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
+        messages: [{ role: 'user', content: `You are writing a job summary for afrorama, Africa's social impact job board. Format the job description below in British English.\n\nTask 1 — Write exactly 5 bullet points:\n- Bullet 1 must be drawn directly from the opening or overview — capture what the role is actually about\n- Bullets 2–5 must each begin with a strong imperative verb (e.g. Lead, Manage, Develop, Coordinate, Deliver, Foster, Build, Drive)\n- Parallel imperative structure, addressing the reader directly\n- Concise and action-oriented — no fluff, no passive voice\n- British English spelling (organise, programme, analyse, prioritise)\n\nTask 2 — Extract salary or compensation (be thorough):\n- Extract ANY clue — explicit figures, grades (P3/G5/Band C), "Competitive", "Market-related", allowances, per diems\n- Only write: none — if zero mention of pay, salary, grade, or compensation\n\nJob: ${title} at ${org}\n\nDescription:\n${description.slice(0, 2000)}\n\nReturn in this exact format:\nBULLETS:\n• [bullet 1]\n• [bullet 2]\n• [bullet 3]\n• [bullet 4]\n• [bullet 5]\nSALARY: [salary or none]` }],
       }),
     });
     if (!res.ok) return { description: fallbackDesc(description, org), salary: 'See listing' };
@@ -139,7 +140,9 @@ async function formatWithClaude(title: string, org: string, description: string)
   } catch { return { description: fallbackDesc(description, org), salary: 'See listing' }; }
 }
 
-Deno.serve(async (req) => {
+Deno.serve(async (req: Request) => {
+  // Only your scheduled jobs may run this (see _shared/cron.ts)
+  const denied = await cronOnly(req); if (denied) return denied;
   console.log('[smartrecruiters-scraper] Starting...');
 
   try {

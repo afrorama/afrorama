@@ -25,10 +25,10 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, {
 
 // ── Paste your Stripe Price IDs here ──────────────────────────────
 const PRICE_IDS: Record<string, string> = {
-  membership:   'price_1TuUbqDSZgGHFDqFxWmgEvYt',    // Afrorama Membership — $9/month
-  cv_boost:     'price_1TigwyDSZgGHFDqF5qDqOnyM',   // No Wahala CV Boost — $3
+  cv_boost:     'price_1UshDqDSZgGHFDqFB4tkVUhq',   // No Wahala CV Boost: $5
   office_hours: 'price_1TigzPDSZgGHFDqFTxYo93oK',   // Office Hours — $49
   job_listing:  'price_1TigyKDSZgGHFDqFLs3p1B5l',   // Job listing — $29
+  sponsor_month: 'price_1UshGQDSZgGHFDqFc6CkW81F',  // Sponsored card, one month: $75
 };
 
 // Types that use subscription mode (recurring billing)
@@ -36,7 +36,7 @@ const RECURRING = new Set(['membership']);
 
 const corsHeaders = {
   'Access-Control-Allow-Origin':  '*',
-  'Access-Control-Allow-Headers': 'authorization, content-type',
+  'Access-Control-Allow-Headers': 'authorization, content-type, apikey, x-client-info',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
 

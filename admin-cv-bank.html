@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <title>CV Bank | afrorama admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <style>
+    [hidden] { display: none !important; }
+    .wrap { max-width: 1300px; margin: 0 auto; padding: 32px 24px 80px; }
+    .wrap > h1 { font-size: 2.25rem !important; margin: 0 0 6px; }
+    .lead { color: #3D3C39; margin: 0 0 22px; max-width: 75ch; line-height: 1.6; }
+    .filters { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: grid; grid-template-columns: 2fr repeat(5, minmax(0, 1fr)); gap: 12px; align-items: end; margin-bottom: 14px; }
+    .filters label { display: block; font-size: .8125rem; font-weight: 700; margin-bottom: 5px; }
+    .filters input, .filters select { width: 100%; box-sizing: border-box; font: inherit; font-size: .9375rem; padding: 9px 12px; border: 1px solid #CFCDC6; border-radius: 10px; background: #fff; }
+    .filters .check { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9375rem; padding-bottom: 9px; }
+    .filters .check input { width: 18px; height: 18px; accent-color: #1A1A1A; }
+    .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin: 6px 0 14px; }
+    .bar p { margin: 0; font-weight: 700; }
+    .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--dark); text-decoration: underline; cursor: pointer; }
+    .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .person { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+    .person-head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+    .person h2 { font-size: 1.125rem; margin: 0; }
+    .person .where { color: #5F5E5A; font-size: .875rem; margin: 2px 0 0; }
+    .score { flex-shrink: 0; text-align: center; background: #F6F5F2; border-radius: 12px; padding: 6px 10px; }
+    .score strong { display: block; font-size: 1.25rem; line-height: 1; }
+    .score span { font-size: .6875rem; color: #5F5E5A; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { font-size: .75rem; font-weight: 600; background: #F0EFEB; border-radius: 100px; padding: 3px 9px; }
+    .meta { font-size: .8125rem; color: #5F5E5A; margin: 0; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 4px; }
+    .actions .btn { font-size: .8125rem; padding: 7px 14px; }
+    .pick { display: flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; margin-left: auto; }
+    .pick input { width: 17px; height: 17px; accent-color: #1A1A1A; }
+    .empty { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 28px; text-align: center; color: #5F5E5A; }
+    .msg { min-height: 1.3em; font-weight: 600; margin: 10px 0 0; }
+    .msg.err { color: #B3261E; } .msg.ok { color: #1E6B3A; }
+    @media (max-width: 1000px) { .filters { grid-template-columns: 1fr 1fr; } }
+  </style>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+<main class="wrap" id="main">
+  <h1>CV Bank</h1>
+  <p class="lead">People who said yes to being put forward to organisations. Only they appear here, and they disappear as soon as they leave. CVs open through a private link that works for 10 minutes. Please only share a CV with an organisation for a specific role, and tell the person you did.</p>
+
+  <form class="filters" id="filters" role="search" aria-label="Filter the CV Bank" onsubmit="return false">
+    <div><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, location or email"></div>
+    <div><label for="f-sector">Sector</label><select id="f-sector"><option value="">Any sector</option></select></div>
+    <div><label for="f-type">Looking for</label><select id="f-type"><option value="">Any type</option></select></div>
+    <div><label for="f-years">Experience</label><select id="f-years"><option value="">Any</option></select></div>
+    <div><label for="f-score">CV score</label><select id="f-score"><option value="">Any</option><option value="60">60 or more</option><option value="70">70 or more</option><option value="80">80 or more</option></select></div>
+    <div><label class="check"><input id="f-cv" type="checkbox"> Has a CV</label></div>
+  </form>
+
+  <div class="bar">
+    <p id="count" aria-live="polite">Loading…</p>
+    <div><button class="linkbtn" id="copy-picked" type="button">Copy the people I ticked</button> &nbsp;·&nbsp; <button class="linkbtn" id="export" type="button">Download as a spreadsheet</button></div>
+  </div>
+  <ul class="people" id="people" role="list"></ul>
+  <p class="msg" id="msg" role="status" aria-live="polite"></p>
+</main>
+
+<script src="/js/admin-auth.js"></script>
+<script>
+(function () {
+  const FN  = 'https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/admin-cv-bank';
+  const KEY = 'sb_publishable_HeGZfQZEDI_IR46a2Ezp-Q_tIUdhF6_';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = d => d ? new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+  const YEARS = { '0-1': 'Less than 2 years', '2-4': '2 to 4 years', '5-8': '5 to 8 years', '9-14': '9 to 14 years', '15+': '15 years or more' };
+  const yrs = v => YEARS[v] || v;
+  const TYPE = { jobs: 'Jobs', internship: 'Internships', consultancy: 'Consultancies', capacity: 'Fellowships' };
+  const safeUrl = u => /^https:\/\/([a-z]+\.)?linkedin\.com\//i.test(u || '') ? u : null;
+  let people = [], picked = new Set();
+
+  async function call(action, payload = {}) {
+    const res = await fetch(FN, { method: 'POST',
+      headers: { apikey: KEY, Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json', 'x-admin-password': AfroramaAdmin.password() },
+      body: JSON.stringify({ action, ...payload }) });
+    if (res.status === 401) { AfroramaAdmin.logout(); location.href = '/admin?next=/admin-cv-bank'; }
+    return { ok: res.ok, data: await res.json().catch(() => ({})) };
+  }
+
+  function fillSelect(sel, values, label = v => v) {
+    [...new Set(values)].filter(Boolean).sort().forEach(v => sel.insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(label(v))}</option>`));
+  }
+
+  function filtered() {
+    const q = $('f-q').value.trim().toLowerCase(), sector = $('f-sector').value, type = $('f-type').value,
+          years = $('f-years').value, score = +$('f-score').value || 0, cv = $('f-cv').checked;
+    return people.filter(p =>
+      (!q || [p.name, p.location, p.email].join(' ').toLowerCase().includes(q)) &&
+      (!sector || p.sectors.includes(sector)) && (!type || p.types.includes(type)) &&
+      (!years || p.years === years) && (!score || (p.score || 0) >= score) && (!cv || p.has_cv));
+  }
+
+  function render() {
+    const list = filtered();
+    $('count').textContent = `${list.length} of ${people.length} ${people.length === 1 ? 'person' : 'people'}`;
+    $('people').innerHTML = list.length ? list.map(p => {
+      const li = safeUrl(p.linkedin);
+      return `<li class="person">
+        <div class="person-head">
+          <div><h2>${esc(p.name || 'No name given')}</h2><p class="where">${esc(p.location || 'Location not given')}${p.years ? ' · ' + esc(yrs(p.years)) : ''}</p></div>
+          ${p.score != null ? `<div class="score"><strong>${p.score}</strong><span>CV score</span></div>` : ''}
+        </div>
+        ${p.sectors.length || p.types.length ? `<div class="tags">${p.types.map(t => `<span>${esc(TYPE[t] || t)}</span>`).join('')}${p.sectors.map(s => `<span>${esc(s)}</span>`).join('')}</div>` : ''}
+        <p class="meta">${p.has_cv ? `CV added ${fmt(p.cv_updated)}` : 'No CV uploaded yet'}${p.last_review ? ` · last review ${fmt(p.last_review)}` : ''}</p>
+        <div class="actions">
+          ${p.has_cv ? `<button class="btn btn-yellow" type="button" data-cv="${esc(p.id)}">Open CV</button>` : ''}
+          ${li ? `<a class="btn btn-outline" href="${esc(li)}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
+          ${p.email ? `<a class="btn btn-outline" href="mailto:${esc(p.email)}?subject=${encodeURIComponent('A role that might suit you, from afrorama')}">Email</a>` : ''}
+          <label class="pick"><input type="checkbox" data-pick="${esc(p.id)}"${picked.has(p.id) ? ' checked' : ''}> Shortlist</label>
+        </div>
+      </li>`; }).join('') : '<li class="empty">Nobody matches these filters.</li>';
+  }
+
+  $('people').addEventListener('click', async e => {
+    const b = e.target.closest('[data-cv]'); if (!b) return;
+    b.disabled = true;
+    const tab = window.open('', '_blank');
+    const { ok, data } = await call('cv', { id: b.dataset.cv });
+    b.disabled = false;
+    if (ok && data.url) { if (tab) tab.location = data.url; else location.href = data.url; }
+    else { tab?.close(); $('msg').className = 'msg err'; $('msg').textContent = data.error || 'Could not open that CV.'; }
+  });
+  $('people').addEventListener('change', e => {
+    const c = e.target.closest('[data-pick]'); if (!c) return;
+    c.checked ? picked.add(c.dataset.pick) : picked.delete(c.dataset.pick);
+  });
+  $('filters').addEventListener('input', render);
+
+  $('copy-picked').addEventListener('click', async () => {
+    const list = people.filter(p => picked.has(p.id));
+    if (!list.length) { $('msg').className = 'msg err'; $('msg').textContent = 'Tick "Shortlist" on the people you want first.'; return; }
+    const text = list.map(p => [p.name, p.location, p.years && yrs(p.years), p.email, p.linkedin].filter(Boolean).join(' | ')).join('\n');
+    await navigator.clipboard.writeText(text);
+    $('msg').className = 'msg ok'; $('msg').textContent = `Copied ${list.length} ${list.length === 1 ? 'person' : 'people'}.`;
+  });
+  $('export').addEventListener('click', () => {
+    // Text cells start with ' if they could be read as a formula by a spreadsheet
+    const cell = v => { let s = String(v ?? ''); if (/^[=+\-@]/.test(s)) s = "'" + s; return `"${s.replace(/"/g, '""')}"`; };
+    const rows = [['Name', 'Email', 'Location', 'Experience', 'Looking for', 'Sectors', 'CV score', 'Has CV', 'LinkedIn']]
+      .concat(filtered().map(p => [p.name, p.email, p.location, yrs(p.years || ''), p.types.map(t => TYPE[t] || t).join('; '), p.sectors.join('; '), p.score, p.has_cv ? 'Yes' : 'No', p.linkedin]));
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([rows.map(r => r.map(cell).join(',')).join('\n')], { type: 'text/csv' }));
+    a.download = `afrorama-cv-bank-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  });
+
+  AfroramaAdmin.isLoggedIn().then(async ok => {
+    if (!ok) return;
+    const { ok: good, data } = await call('list');
+    if (!good) { $('count').textContent = ''; $('msg').className = 'msg err'; $('msg').textContent = `Could not load the CV Bank: ${data.error || 'unknown error'}. Has supabase/cv-bank.sql been run and admin-cv-bank deployed?`; return; }
+    people = data.people || [];
+    fillSelect($('f-sector'), people.flatMap(p => p.sectors));
+    fillSelect($('f-type'), people.flatMap(p => p.types), t => TYPE[t] || t);
+    fillSelect($('f-years'), people.map(p => p.years), yrs);
+    render();
+  });
+})();
+</script>
+<script src="/js/admin-shell.js"></script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-/* ===== AFRORAMA — SUPABASE CLIENT =====
+/* ===== afrorama — SUPABASE CLIENT =====
  *
  * Setup:
  *  1. Create a free project at https://supabase.com
@@ -85,7 +85,7 @@ let _supabase = null;
 function getSupabase() {
   if (!_supabase) {
     if (typeof supabase === 'undefined') {
-      console.warn('[Afrorama] Supabase JS not loaded. Add the CDN script before supabase.js.');
+      console.warn('[afrorama] Supabase JS not loaded. Add the CDN script before supabase.js.');
       return null;
     }
     _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -104,7 +104,7 @@ function isDemoMode() {
 // notification flags are private (column grants in supabase/security-hardening.sql, part B1);
 // a new public column must be added here AND granted there.
 const PUBLIC_LISTING_COLUMNS =
-  'id,title,organisation,type,sector,location,country,deadline,posted,salary,description,requirements,apply_url,bitly_url,utm_url,source,views,apply_clicks,paid_listing,created_at,org_domain,experience,payment_confirmed';
+  'id,title,organisation,type,sector,location,country,deadline,posted,salary,description,requirements,apply_url,utm_url,source,views,apply_clicks,paid_listing,created_at,org_domain,experience,payment_confirmed';
 
 // Canonical job page URL — must match slugify()/jobPath() in api/_shared.js
 // (a mismatched slug still works: the server 301s to the canonical URL).

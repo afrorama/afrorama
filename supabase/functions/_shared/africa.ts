@@ -19,6 +19,7 @@ const CITY_ISO: Record<string, string> = {
   'cotonou':'BJ','libreville':'GA','yaoundé':'CM','yaounde':'CM','douala':'CM','banjul':'GM',
   'cairo':'EG','tunis':'TN','rabat':'MA','casablanca':'MA','khartoum':'SD','juba':'SS',
   'mogadishu':'SO','hargeisa':'SO','asmara':'ER','bujumbura':'BI','n\'djamena':'TD',
+  'brazzaville':'CG','pointe-noire':'CG','republic of the congo':'CG','congo-brazzaville':'CG',
 };
 
 const NAMES: [string, string][] = Object.entries({ ...AFRICA_TEXT_ISO, ...CITY_ISO })

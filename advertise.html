@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQCQTDVQG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-2VQCQTDVQG");
+  </script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertise on afrorama | Reach social impact job seekers</title>
+  <meta name="description" content="Book a sponsored card in the afrorama job list and reach people looking for NGO, UN and social enterprise roles across Africa. Every card is checked.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    .adv-wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
+    .adv-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 48px; }
+    .adv-intro h1 { margin: 0 0 16px; }
+    body:has(#main-nav) #adv-h { font-size: clamp(2.5rem, 4.4vw, 4rem) !important; }  /* smaller than the site-wide h1 so the price sits beside it */
+    .adv-intro .lead { font-size: 1.125rem; line-height: 1.6; color: #3D3C39; margin: 0 0 24px; max-width: 60ch; }
+    .adv-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 0; }
+    .adv-facts div { background: #F6F5F2; border-radius: 16px; padding: 16px 18px; }
+    .adv-facts dt { font-size: .8125rem; font-weight: 700; color: var(--gray-dark); }
+    .adv-facts dd { margin: 4px 0 0; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; }
+    .adv-price { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 26px 28px; }
+    .adv-price h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    .adv-price .amount { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.04em; margin: 6px 0 2px; color: var(--dark); }
+    .adv-price .amount small { font-size: 1rem; font-weight: 600; color: var(--gray-dark); letter-spacing: 0; }
+    .adv-price ul { margin: 14px 0 0; padding-left: 20px; line-height: 1.7; color: #3D3C39; }
+    .adv-rules { background: #FFFBE0; border: 1px solid #F0DF6B; border-radius: 16px; padding: 18px 22px; margin-bottom: 32px; }
+    .adv-rules h2 { font-size: 1.0625rem; margin: 0 0 6px; }
+    .adv-rules p, .adv-rules li { font-size: .9375rem; line-height: 1.6; color: #3D3C39; }
+    .adv-rules ul { margin: 6px 0 0; padding-left: 20px; }
+    .adv-form-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+    .adv-form h2, .adv-prev h2 { font-size: 1.375rem; margin: 0 0 6px; }
+    .adv-form > p { color: #3D3C39; margin: 0 0 22px; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-weight: 700; font-size: .9375rem; margin-bottom: 4px; }
+    .field .hint { display: block; font-size: .8125rem; color: var(--gray-dark); margin-bottom: 8px; line-height: 1.45; }
+    .field input[type=text], .field input[type=url], .field input[type=email], .field input[type=date], .field textarea {
+      width: 100%; box-sizing: border-box; font: inherit; font-size: 1rem; padding: 11px 14px;
+      border: 1px solid #CFCDC6; border-radius: 12px; background: #fff; color: var(--dark);
+    }
+    .field textarea { min-height: 88px; resize: vertical; }
+    .field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; border-color: var(--dark); }
+    .count { display: block; text-align: right; font-size: .75rem; color: var(--gray-dark); margin-top: 4px; }
+    .count.over { color: #B3261E; font-weight: 700; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .check { display: flex; gap: 10px; align-items: flex-start; font-size: .9375rem; line-height: 1.5; margin: 6px 0 18px; }
+    .check input { width: 20px; height: 20px; margin-top: 2px; flex-shrink: 0; accent-color: var(--dark); }
+    .logo-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .logo-row img { width: 48px; height: 48px; object-fit: contain; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .msg { font-size: .9375rem; margin: 12px 0 0; min-height: 1.3em; }
+    .msg.err { color: #B3261E; font-weight: 600; }
+    .msg.ok { color: #1E6B3A; font-weight: 600; }
+    .adv-prev { position: sticky; top: 92px; }
+    .adv-prev h3 { font-size: .875rem; font-weight: 800; color: var(--gray-dark); margin: 18px 0 10px; }
+    .adv-prev .phone { max-width: 360px; }
+    .adv-steps { margin: 20px 0 0; padding-left: 20px; line-height: 1.7; color: #3D3C39; font-size: .9375rem; }
+    @media (max-width: 900px) {
+      .adv-intro, .adv-form-wrap { grid-template-columns: minmax(0, 1fr); }
+      .adv-prev { position: static; }
+      .adv-facts { grid-template-columns: 1fr 1fr 1fr; }
+      .row2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .adv-wrap { padding-top: 32px; }
+      .adv-facts { gap: 8px; }
+      .adv-facts div { padding: 12px; }
+      .adv-facts dt { font-size: .75rem; }
+      .adv-facts dd { font-size: 1.25rem; }
+      .adv-price { padding: 22px 20px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="canonical" href="https://www.afrorama.org/advertise">
+  <meta property="og:image" content="https://www.afrorama.org/assets/hero.jpg">
+</head>
+<body>
+
+<nav class="nav" id="main-nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-inner">
+    <a class="nav-logo" href="/" aria-label="afrorama home">
+      <img src="/assets/logo-mark-96.png" class="nav-logo-icon" alt="" aria-hidden="true">
+      <span class="nav-logo-text">afrorama</span>
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="/opportunities">Find opportunities</a></li>
+      <li><a href="/career-explorer">Find your path</a></li>
+      <li><a href="/cv-analyser">Prepare your CV</a></li>
+      <li><a href="/salary">Compare salaries</a></li>
+    </ul>
+    <div class="nav-cta-group">
+      <a href="/post" class="btn btn-primary btn-sm">Post a role</a>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="nav-mobile-menu" id="nav-mobile-menu" role="dialog" aria-label="Mobile menu">
+  <a href="/opportunities">Find opportunities</a>
+  <a href="/career-explorer">Find your path</a>
+  <a href="/cv-analyser">Prepare your CV</a>
+  <a href="/salary">Compare salaries</a>
+  <a href="/post" class="btn btn-primary">Post a role</a>
+</div>
+
+<main class="adv-wrap" id="main">
+  <section class="adv-intro" aria-labelledby="adv-h">
+    <div>
+      <h1 id="adv-h">Reach people building a <span class="hl">career</span> in social impact</h1>
+      <p class="lead">Put your offer in front of people looking for NGO, UN and social enterprise roles across Africa. Your card sits in the afrorama job list, looks like part of the page, and is always labelled "Sponsored".</p>
+      <dl class="adv-facts">
+        <div><dt>Visitors a month</dt><dd>3,000+</dd></div>
+        <div><dt title="Share of job page visitors who click Apply, last 30 days">Click-through to apply</dt><dd><span id="adv-ctr">8%</span></dd></div>
+        <div><dt>Live roles</dt><dd><span id="adv-roles">900+</span></dd></div>
+      </dl>
+    </div>
+    <div class="adv-price">
+      <h2>Sponsored card, one month</h2>
+      <p class="amount">$75 <small>founding price</small></p>
+      <ul>
+        <li>On the job list and all country pages: after the 3rd job, then every 10 jobs</li>
+        <li>Plus one line in our weekly job alert email</li>
+        <li>One sponsor at a time, so you're never next to a competitor</li>
+        <li>A report at the end of the month: views and clicks</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="adv-rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">We check every card before it goes live</h2>
+    <p>We only run offers that help people working in social impact, such as training, CV and interview help, fellowships, study programmes and tools. We don't run:</p>
+    <ul>
+      <li>loans, crypto or investment schemes</li>
+      <li>"guaranteed job", visa or relocation offers, or fees to apply for jobs</li>
+      <li>anything we wouldn't recommend to a friend</li>
+    </ul>
+    <p style="margin:8px 0 0">If we can't run your card, we tell you why and refund you in full.</p>
+  </section>
+
+  <section class="adv-form-wrap" aria-labelledby="form-h">
+    <form class="adv-form" id="adv-form" novalidate>
+      <h2 id="form-h">Book your card</h2>
+      <p>Write your card, check the preview, then pay. We review it within one working day and email you when it's approved.</p>
+
+      <div class="field">
+        <label for="f-name">Company name</label>
+        <span class="hint" id="f-name-hint">As you'd like it shown on the card.</span>
+        <input type="text" id="f-name" data-max="40" autocomplete="organization" aria-describedby="f-name-hint f-name-count" required>
+        <span class="count" id="f-name-count" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="f-email">Your email</label>
+        <span class="hint" id="f-email-hint">We send the receipt, the approval and the monthly report here. It's never shown on the card.</span>
+        <input type="email" id="f-email" autocomplete="email" aria-describedby="f-email-hint" required>
+      </div>
+      <div class="field">
+        <label for="f-logo">Logo (optional)</label>
+        <span class="hint" id="f-logo-hint">Square works best. PNG, JPG or WebP, under 500 KB. Without one, the card shows your initials.</span>
+        <div class="logo-row"><img id="f-logo-img" alt="" hidden><input type="file" id="f-logo" accept="image/png,image/jpeg,image/webp" aria-describedby="f-logo-hint"></div>
+        <input type="hidden" id="f-logo-url">
+      </div>
+      <div class="field">
+        <label for="f-headline">Headline</label>
+        <span class="hint" id="f-headline-hint">What you offer, in plain words. Up to 60 characters (about 8 to 10 words).</span>
+        <input type="text" id="f-headline" data-max="60" aria-describedby="f-headline-hint f-headline-count" required>
+        <span class="count" id="f-headline-count" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label for="f-body">Sentence</label>
+        <span class="hint" id="f-body-hint">Why it helps someone building a career in social impact. Up to 140 characters (about 20 to 25 words).</span>
+        <textarea id="f-body" data-max="140" aria-describedby="f-body-hint f-body-count" required></textarea>
+        <span class="count" id="f-body-count" aria-live="polite"></span>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="f-button">Button label</label>
+          <span class="hint" id="f-button-hint">Up to 20 characters, e.g. "Book a free call".</span>
+          <input type="text" id="f-button" data-max="20" aria-describedby="f-button-hint f-button-count" required>
+          <span class="count" id="f-button-count" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="f-link">Button link</label>
+          <span class="hint" id="f-link-hint">The page people land on. Must start with https://</span>
+          <input type="url" id="f-link" placeholder="https://" aria-describedby="f-link-hint" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-start">Start date</label>
+        <span class="hint" id="f-start-hint">Your card runs for one month from this date, once approved.</span>
+        <input type="date" id="f-start" aria-describedby="f-start-hint f-start-end" required>
+        <span class="count" id="f-start-end" style="text-align:left"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="f-rules" required> <span>My offer follows the rules above, and I understand afrorama checks every card before it goes live.</span></label>
+      <button class="btn btn-yellow btn-lg" type="submit" id="f-pay">Pay $75 and send for review</button>
+      <p class="msg" id="f-msg" role="status" aria-live="polite"></p>
+      <ol class="adv-steps">
+        <li>You pay securely with Stripe.</li>
+        <li>We check your card, usually within one working day.</li>
+        <li>We email you when it's approved. It goes live on your start date.</li>
+      </ol>
+    </form>
+    <div class="adv-prev" aria-hidden="true">
+      <h2>Preview</h2>
+      <h3>On a laptop</h3>
+      <div id="prev"></div>
+      <h3>On a phone</h3>
+      <div class="phone" id="prev-phone"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" aria-label="Site footer">
+  <div class="container">
+    <div class="footer-signup">
+      <div class="footer-signup-text">
+        <h2>Social impact jobs in your inbox</h2>
+        <p>A free weekly email with new roles across Africa. Unsubscribe anytime.</p>
+      </div>
+      <form class="footer-signup-form" data-footer-signup novalidate>
+        <label class="sr-only" for="footer-email">Email address</label>
+        <input id="footer-email" name="email" type="email" required placeholder="Your email address" autocomplete="email">
+        <button class="btn btn-primary" type="submit">Sign up</button>
+        <p class="footer-signup-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="/assets/logo-mark-96.png" class="footer-logo-icon" alt="" aria-hidden="true">
+          <span style="font-size:1.125rem;font-weight:800;letter-spacing:-.03em;">afrorama</span>
+        </div>
+        <p>Africa's dedicated platform for social impact careers. Connecting talent with organisations driving meaningful change across all 54 countries.</p>
+        <a href="https://www.linkedin.com/company/afrorama" class="footer-social" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+          <span>Follow us on LinkedIn</span>
+        </a>
+      </div>
+      <div class="footer-col">
+        <h3>Tools</h3>
+        <ul>
+          <li><a href="/cv-analyser">Prepare your CV</a></li>
+          <li><a href="/salary">Compare salaries</a></li>
+          <li><a href="/employers">Find employers</a></li>
+          <li><a href="/post">Post an opportunity</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Opportunities</h3>
+        <ul>
+          <li><a href="/opportunities?type=jobs">Jobs</a></li>
+          <li><a href="/opportunities?type=internship">Internships</a></li>
+          <li><a href="/opportunities?type=capacity">Fellowships</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="/privacy">Privacy policy</a></li>
+          <li><a href="/terms">Terms of use</a></li>
+          <li><a href="/advertise">Advertise</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span class="footer-year">2027</span> afrorama. All rights reserved.</span>
+      <span>Social impact jobs across Africa, updated every morning</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/supabase.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/main.js"></script>
+<script src="js/stripe.js"></script>
+<script src="js/sponsor.js"></script>
+<script src="js/advertise.js"></script>
+</body>
+</html>
