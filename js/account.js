@@ -195,6 +195,8 @@
     $('edit-location').value = profile.location || '';
     $('edit-linkedin').value = profile.linkedin_url || '';
     $('edit-experience').value = profile.years_exp || '';
+    $('edit-age').value = profile.age_range || '';
+    $('edit-gender').value = profile.gender || '';
     (profile.job_type_prefs || []).forEach(v => { const c = document.querySelector(`.pref-check[value="${CSS.escape(v)}"]`); if (c) c.checked = true; });
 
     $('details-form').addEventListener('submit', async e => {
@@ -212,6 +214,7 @@
       const { error } = await Auth.upsertProfile(user.id, {
         full_name: [first, $('edit-lastname').value.trim()].filter(Boolean).join(' '),
         location: loc, linkedin_url: li, years_exp: $('edit-experience').value,
+        age_range: $('edit-age').value || null, gender: $('edit-gender').value || null,
         sector_prefs: sectors, job_type_prefs: [...document.querySelectorAll('.pref-check:checked')].map(i => i.value),
       });
       btn.disabled = false;
