@@ -27,6 +27,7 @@ const ORGS: { subdomain: string; name: string; country: string }[] = [
   { subdomain: 'katapult',             name: 'Katapult',                  country: 'KE' },
   { subdomain: 'cdpworldwide',         name: 'CDP Worldwide',             country: 'ZA' },
   { subdomain: 'birdlifeinternational',name: 'BirdLife International',    country: 'KE' },
+  { subdomain: 'impactinitiatives',    name: 'IMPACT Initiatives',        country: 'KE' },
 ];
 
 const AFRICA_ISO = new Set([

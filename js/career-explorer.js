@@ -342,6 +342,66 @@
     share: SVG('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
   };
 
+  /* ── Share picture: the design's "My social impact profile is" card ── */
+  async function makeShareCard(P) {
+    try {
+      const W = 1080, PAD = 88, INK = '#1A1A1A';
+      const c = document.createElement('canvas'); c.width = W; c.height = W;
+      const g = c.getContext('2d');
+      await Promise.all(['800 104px Inter', '600 34px Inter', 'italic 700 104px "Playfair Display"'].map(f => document.fonts.load(f).catch(() => {})));
+      g.fillStyle = '#FFE400'; g.fillRect(0, 0, W, W);
+      g.fillStyle = INK; g.textBaseline = 'alphabetic';
+      g.font = '800 30px Inter'; g.fillText('afrorama', PAD, PAD + 24);
+
+      // Text block sits on the footer; the character sits above it
+      g.font = '600 30px Inter';
+      g.fillText("What's yours? afrorama.org/career-explorer", PAD, W - PAD);
+      g.font = '400 34px Inter';
+      const lines = []; let line = '';
+      for (const w of P.lane.split(' ')) {
+        const t = line ? line + ' ' + w : w;
+        if (g.measureText(t).width > W - PAD * 2 && line) { lines.push(line); line = w; } else line = t;
+      }
+      if (line) lines.push(line);
+      let y = W - PAD - 76 - (lines.length - 1) * 46;
+      lines.forEach((l, i) => g.fillText(l, PAD, y + i * 46));
+
+      const [first, ...rest] = P.name.split(' ');
+      const lead = first + ' ', tail = rest.join(' ');
+      let size = 104, wLead = 0, wTail = 0;
+      for (; size > 56; size -= 4) {
+        g.font = `800 ${size}px Inter`; wLead = g.measureText(lead).width;
+        g.font = `italic 700 ${size}px "Playfair Display"`; wTail = g.measureText(tail).width + size * 0.32;
+        if (wLead + wTail <= W - PAD * 2) break;
+      }
+      const base = y - 70;
+      g.font = `800 ${size}px Inter`; g.fillText(lead, PAD, base);
+      const hx = PAD + wLead;
+      g.fillStyle = '#fff'; g.beginPath();
+      g.roundRect ? g.roundRect(hx, base - size * 0.86, wTail, size * 1.1, size * 0.16) : g.rect(hx, base - size * 0.86, wTail, size * 1.1);
+      g.fill();
+      g.fillStyle = INK; g.font = `italic 700 ${size}px "Playfair Display"`; g.fillText(tail, hx + size * 0.16, base);
+      g.font = '600 34px Inter';
+      const kick = base - size - 36;
+      g.fillText('My social impact profile is', PAD, kick);
+
+      // Character in a white circle, centred in the space above
+      const top = PAD + 60, bottom = kick - 34 - 30;
+      const R = Math.min(180, (bottom - top) / 2), cx = PAD + R, cy = top + (bottom - top) / 2;
+      g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+      g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
+      const svg = (window.CE_CHAR ? window.CE_CHAR(P.icon) : '').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"');
+      if (svg) {
+        const img = new Image();
+        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        await img.decode();
+        const d = R * 2 * 0.89;
+        g.drawImage(img, cx - d / 2, cy - d / 2, d, d);
+      }
+      return await new Promise(res => c.toBlob(res, 'image/png'));
+    } catch (e) { return null; }
+  }
+
   /* ── Render a result ───────────────────────────────────────── */
   async function renderResult(key, s, second, fromQuiz) {
     const P = PERSONAS[key];
@@ -351,7 +411,7 @@
     const rolesTitle = !known ? 'Typical roles' : isStudent ? 'Your first job might be' : s === 'early' ? 'Roles to aim for next' : 'Roles at your level';
     const roles = !known ? [...P.student.slice(0, 2), ...P.senior.slice(0, 2)] : isStudent ? P.student : P.senior;
     const shareUrl = `${SITE}/career-explorer?r=${key}`;
-    const shareText = `I got ${P.name} on the afrorama career explorer. Which one are you?`;
+    const shareText = `This is my result: my social impact profile is ${P.name}. What's yours?`;
 
     $('ce-card-inner').innerHTML = `
       <div class="ce-result-head">
@@ -382,23 +442,40 @@
           <a class="btn btn-dark btn-lg" href="/opportunities?q=${encodeURIComponent(P.q)}">See open roles →</a>
           <span class="ce-jobs-note" id="ce-jobs-note">Counting live roles…</span>
         </div>
-        <div class="ce-share">
-          <h3 class="ce-share-label">Share your result</h3>
-          <div class="ce-share-btns">
-            <button type="button" class="ce-share-btn ce-share-native" id="ce-native" hidden>${SHARE_ICON.share}<span>Share…</span></button>
-            <a class="ce-share-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}">${SHARE_ICON.linkedin}<span>LinkedIn</span></a>
-            <a class="ce-share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">${SHARE_ICON.facebook}<span>Facebook</span></a>
-            <a class="ce-share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}">${SHARE_ICON.whatsapp}<span>WhatsApp</span></a>
-            <a class="ce-share-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}">${SHARE_ICON.x}<span>X</span></a>
-            <a class="ce-share-btn" href="mailto:?subject=${encodeURIComponent('My social impact profile: ' + P.name)}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}">${SHARE_ICON.email}<span>Email</span></a>
-            <button type="button" class="ce-share-btn" id="ce-copy">${SHARE_ICON.link}<span>Copy link</span></button>
-          </div>
-          <p class="ce-share-msg" id="ce-share-msg" role="status" aria-live="polite"></p>
-        </div>
         ${second ? `<p class="ce-also">Close second: <a href="?r=${second}${s ? '&s=' + s : ''}">${esc(PERSONAS[second].name)}</a></p>` : ''}
+        </div>
+        <div class="ce-share ce-share-wide">
+          <a class="ce-share-card" id="ce-card-link" href="#" download="afrorama-${key}.png" aria-label="Download your result picture">
+            <img id="ce-card-img" width="104" height="104" alt="">
+          </a>
+          <div class="ce-share-main">
+            <h3 class="ce-share-label">Share your result</h3>
+            <div class="ce-share-btns">
+              <button type="button" class="ce-share-btn ce-share-native" id="ce-native" hidden>${SHARE_ICON.share}<span>Share…</span></button>
+              <a class="ce-share-btn ce-share-native" id="ce-download" href="#" download="afrorama-${key}.png">${SHARE_ICON.share}<span>Save picture</span></a>
+              <a class="ce-share-btn" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}">${SHARE_ICON.linkedin}<span>LinkedIn</span></a>
+              <a class="ce-share-btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}">${SHARE_ICON.facebook}<span>Facebook</span></a>
+              <a class="ce-share-btn" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(shareText + ' ' + shareUrl)}">${SHARE_ICON.whatsapp}<span>WhatsApp</span></a>
+              <a class="ce-share-btn" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}">${SHARE_ICON.x}<span>X</span></a>
+              <a class="ce-share-btn" href="mailto:?subject=${encodeURIComponent('My social impact profile: ' + P.name)}&body=${encodeURIComponent(shareText + '\n\n' + shareUrl)}">${SHARE_ICON.email}<span>Email</span></a>
+              <button type="button" class="ce-share-btn" id="ce-copy">${SHARE_ICON.link}<span>Copy link</span></button>
+            </div>
+            <p class="ce-share-msg" id="ce-share-msg" role="status" aria-live="polite"></p>
+          </div>
         </div>
       </div>`;
 
+    // The "this is my result" picture (1080 x 1080), drawn in the browser
+    const cardReady = makeShareCard(P).then(blob => {
+      if (!blob) { $('ce-card-link').hidden = true; $('ce-download').hidden = true; return null; }
+      const url = URL.createObjectURL(blob);
+      $('ce-card-img').src = url; $('ce-card-img').alt = `Your result picture: ${P.name}`;
+      $('ce-card-link').href = url; $('ce-download').href = url;
+      return blob;
+    });
+    ['ce-card-link', 'ce-download'].forEach(id => $(id).addEventListener('click', () => {
+      if (typeof gtag === 'function') gtag('event', 'ce_share', { method: 'picture', result: key });
+    }));
     const shareMsg = $('ce-share-msg');
     $('ce-copy').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(shareUrl); shareMsg.textContent = 'Link copied. Paste it anywhere to share.'; }
@@ -408,7 +485,13 @@
     // Phones: the device's own share menu (Instagram, Messages, Telegram...)
     if (navigator.share && matchMedia('(pointer: coarse)').matches) {
       const nb = $('ce-native'); nb.hidden = false;
-      nb.addEventListener('click', () => navigator.share({ title: 'My social impact profile: ' + P.name, text: shareText, url: shareUrl }).catch(() => {}));
+      nb.addEventListener('click', async () => {
+        const blob = await cardReady;
+        const file = blob && new File([blob], `afrorama-${key}.png`, { type: 'image/png' });
+        const withPic = file && navigator.canShare && navigator.canShare({ files: [file] });
+        navigator.share(withPic ? { files: [file], text: `${shareText} ${shareUrl}` } : { title: 'My social impact profile: ' + P.name, text: shareText, url: shareUrl }).catch(() => {});
+      });
+      $('ce-download').hidden = true;
     }
     document.querySelectorAll('.ce-share a.ce-share-btn').forEach(a => a.addEventListener('click', () => {
       if (typeof gtag === 'function') gtag('event', 'ce_share', { method: a.textContent.trim().toLowerCase(), result: key });

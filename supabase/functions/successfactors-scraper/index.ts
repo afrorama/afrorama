@@ -40,6 +40,8 @@ const ORGS: { domain: string; name: string; hqCountry: string; sector?: string }
 const LEGACY_ORGS: { host: string; company: string; name: string; hqCountry: string; sector?: string }[] = [
   { host: 'career5.successfactors.eu', company: 'PlanInt', name: 'Plan International', hqCountry: 'GB' },
   { host: 'career5.successfactors.eu', company: 'WelthungerP', name: 'Welthungerhilfe', hqCountry: 'DE', sector: 'Agriculture & Food Security' },
+  { host: 'career10.successfactors.com', company: 'thefredhol', name: 'The Fred Hollows Foundation', hqCountry: 'AU', sector: 'Health' },
+  { host: 'career2.successfactors.eu', company: 'africafina', name: 'Africa Finance Corporation', hqCountry: 'NG', sector: 'Finance & Economics' },
 ];
 
 const MONTHS: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };

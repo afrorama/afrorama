@@ -42,6 +42,7 @@ const ORGS: Org[] = [
   { host: 'worldvision.wd1.myworkdayjobs.com', tenant: 'worldvision', site: 'WorldVisionInternational', name: 'World Vision', remoteCountry: null },
   { host: 'habitat.wd12.myworkdayjobs.com', tenant: 'habitat', site: 'External', name: 'Habitat for Humanity', sector: 'Infrastructure & Urban Development', remoteCountry: null },
   { host: 'ipas.wd5.myworkdayjobs.com', tenant: 'ipas', site: 'Ipas', name: 'Ipas', sector: 'Health', remoteCountry: null },
+  { host: 'fhi.wd1.myworkdayjobs.com', tenant: 'fhi', site: 'FHI_360_External_Career_Portal', name: 'FHI 360', sector: 'Health', remoteCountry: null },
   { host: 'nature.wd108.myworkdayjobs.com', tenant: 'nature', site: 'ExternalCareers', name: 'The Nature Conservancy', sector: 'Climate & Environment', remoteCountry: null },
   { host: 'msfoca.wd103.myworkdayjobs.com', tenant: 'msfoca', site: 'artsen_zonder_grenzen', name: 'Médecins Sans Frontières', sector: 'Health', remoteCountry: null },
   { host: 'wd3.myworkdaysite.com', tenant: 'wfp', site: 'job_openings', name: 'World Food Programme', remoteCountry: null, applyBase: 'https://wd3.myworkdaysite.com/recruiting/wfp/job_openings' },

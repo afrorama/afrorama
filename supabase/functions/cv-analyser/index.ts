@@ -32,9 +32,9 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type, Authorization, apikey, x-client-info',
 };
 
-const ANON_PER_DAY     = 2;    // analyses per anonymous visitor per 24 hours
+const ANON_PER_DAY     = 1;    // analyses per anonymous visitor per 24 hours
 const ANON_DAILY_CAP   = 400;  // anonymous analyses across the whole site per 24 hours
-const FREE_PER_MONTH   = 3;    // free analyses per signed-in user per 30 days
+const FREE_PER_MONTH   = 2;    // free analyses per signed-in user per 30 days
 
 const CRITERIA = ['language', 'impact', 'summary', 'structure', 'tailoring'] as const;
 const MAX: Record<typeof CRITERIA[number], number> = { language: 20, impact: 25, summary: 15, structure: 20, tailoring: 20 };
@@ -115,7 +115,11 @@ Deno.serve(async (req) => {
       profile = data;
       isMember = profile?.is_member === true;
       const history = Array.isArray(profile?.cv_score_history) ? profile!.cv_score_history! : [];
-      const lastMonth = history.filter(h => h?.date && h.date >= since(30)).length;
+      // Count from the usage log (one row per review, written even if the
+      // score history fails to save); the history is only a fallback.
+      const used = await admin.from('cv_analyses').select('id', { count: 'exact', head: true })
+        .eq('user_id', user.id).in('kind', ['free', 'boost']).gte('created_at', since(30));
+      const lastMonth = used.error ? history.filter(h => h?.date && h.date >= since(30)).length : (used.count ?? 0);
       needsBoost = !isMember && lastMonth >= FREE_PER_MONTH;
       if (needsBoost && (profile?.cv_extra_boosts ?? 0) <= 0) {
         return json({ error: 'free_used', message: `You've used your ${FREE_PER_MONTH} free reviews this month. Get a boost to review again.` }, 402);
@@ -128,7 +132,7 @@ Deno.serve(async (req) => {
       // No usage log yet (cv-analyses.sql not run): don't hand out unlimited free reviews
       if (mine.error) return json({ error: 'signin_required', message: 'Sign in to review your CV.' }, 401);
       if ((mine.count ?? 0) >= ANON_PER_DAY) {
-        return json({ error: 'anon_limit', message: `That's your ${ANON_PER_DAY} free reviews for today. Create a free account for ${FREE_PER_MONTH} a month, with your keyword gaps and progress saved.` }, 429);
+        return json({ error: 'anon_limit', message: `That's your free review for today. Create a free account for ${FREE_PER_MONTH} a month, with your keyword gaps and progress saved.` }, 429);
       }
       const all = await admin.from('cv_analyses').select('id', { count: 'exact', head: true })
         .is('user_id', null).gte('created_at', since(1));
@@ -227,8 +231,11 @@ Fields:
         ...(Array.isArray(profile?.cv_score_history) ? profile!.cv_score_history! as any[] : []),
         { score: total, filename: filename || 'CV', date: new Date().toISOString(), ...(targeted ? { job: jobTitle } : {}) },
       ].slice(-20);
-      const { error } = await admin.from('profiles')
-        .upsert({ id: user.id, cv_score: total, cv_score_history: history }, { onConflict: 'id' });
+      // Update the existing row. (An upsert also checks every required column
+      // of a new row first, so it can fail even when the row already exists.)
+      const fields = { cv_score: total, cv_score_history: history };
+      let { data: saved, error } = await admin.from('profiles').update(fields).eq('id', user.id).select('id');
+      if (!error && !saved?.length) ({ error } = await admin.from('profiles').insert({ id: user.id, ...fields }));
       if (error) { console.error('[cv-analyser] history save failed:', error.message); history = null; }
     }
     const kind = !user ? 'anon' : isMember ? 'member' : needsBoost ? 'boost' : 'free';
