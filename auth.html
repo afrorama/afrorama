@@ -158,6 +158,32 @@
           <input class="form-input" id="reg-location" type="text" placeholder="e.g. Nairobi, Kenya">
         </div>
 
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="reg-age">Age</label>
+            <select class="form-input" id="reg-age">
+                <option value="">Choose one (optional)</option>
+                <option value="18-24">18 to 24</option>
+                <option value="25-34">25 to 34</option>
+                <option value="35-44">35 to 44</option>
+                <option value="45-54">45 to 54</option>
+                <option value="55+">55 or over</option>
+                <option value="prefer-not">Prefer not to say</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin:0;">
+            <label class="form-label" for="reg-gender">Gender</label>
+            <select class="form-input" id="reg-gender">
+                <option value="">Choose one (optional)</option>
+                <option value="woman">Woman</option>
+                <option value="man">Man</option>
+                <option value="another">Another way</option>
+                <option value="prefer-not">Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <span class="form-hint" style="display:block;line-height:1.5;margin-top:6px;">Optional. We only use these in totals, to show employers who's looking for work. Never on your profile.</span>
+
         <!-- Role preferences for email alerts -->
         <div style="margin-top:20px;">
           <div class="form-label" style="margin-bottom:4px;">What roles are you looking for?</div>
@@ -430,6 +456,8 @@
     const password = document.getElementById('reg-password').value;
     const linkedin    = document.getElementById('reg-linkedin').value.trim();
     const loc         = document.getElementById('reg-location').value.trim();
+    const ageRange    = document.getElementById('reg-age').value || null;
+    const gender      = document.getElementById('reg-gender').value || null;
     const looking     = document.getElementById('reg-looking').checked;
     const alerts      = document.getElementById('reg-alerts').checked;
     const sectorPrefs = [...document.querySelectorAll('input[name="sector"]:checked')].map(i => i.value);
@@ -443,7 +471,7 @@
 
     if (user) {
       await Auth.upsertProfile(user.id, {
-        full_name: name, linkedin_url: linkedin, location: loc,
+        full_name: name, linkedin_url: linkedin, location: loc, age_range: ageRange, gender,
         is_actively_looking: looking, email_alerts: alerts,
         job_type_prefs: prefs, sector_prefs: sectorPrefs,
       });
