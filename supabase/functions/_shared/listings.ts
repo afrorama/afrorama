@@ -33,3 +33,28 @@ export async function saveListing(supabase: any, l: ScrapedListing, opts: { subm
   }
   return 'inserted';
 }
+
+/**
+ * Close roles that have disappeared from an employer's job board.
+ * For boards without closing dates (Jobvite, some Workday and Oracle roles):
+ * a saved role with the given id prefix that is no longer on the board gets
+ * yesterday as its deadline, so it leaves the site. Safety check: nothing is
+ * closed if the board looks broken (empty, or most saved roles missing at once).
+ */
+// deno-lint-ignore no-explicit-any
+export async function closeMissing(supabase: any, prefix: string, onBoard: Set<string>): Promise<number> {
+  if (onBoard.size === 0) return 0;
+  const { data } = await supabase.from('listings').select('id, deadline').like('id', `${prefix}%`);
+  const today = new Date().toISOString().slice(0, 10);
+  const open = (data || []).filter((r: { deadline: string | null }) => !r.deadline || r.deadline >= today);
+  const gone = open.filter((r: { id: string }) => !onBoard.has(r.id));
+  if (open.length >= 5 && gone.length > open.length * 0.6) {
+    console.warn(`[closeMissing] ${prefix}: ${gone.length} of ${open.length} missing, not closing (board may be down)`);
+    return 0;
+  }
+  if (!gone.length) return 0;
+  const yesterday = new Date(Date.now() - 86_400_000).toISOString().slice(0, 10);
+  const { error } = await supabase.from('listings').update({ deadline: yesterday }).in('id', gone.map((r: { id: string }) => r.id));
+  if (error) { console.error(`[closeMissing] ${prefix}: ${error.message}`); return 0; }
+  return gone.length;
+}

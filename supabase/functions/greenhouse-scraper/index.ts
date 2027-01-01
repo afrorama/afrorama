@@ -102,6 +102,13 @@ const ORGS: { token: string; name: string; country: string }[] = [
   { token: 'technoserve',                               name: 'TechnoServe',                              country: 'KE' },
   { token: 'familyplanning2030',                        name: 'FP2030',                                   country: 'KE' },
   { token: 'emergent',                                  name: 'Emergent',                                 country: 'KE' },
+  { token: 'goal', name: 'GOAL', country: 'KE' },
+  { token: 'goaluganda', name: 'GOAL', country: 'UG' },
+  { token: 'goalethiopia', name: 'GOAL', country: 'ET' },
+  { token: 'goalsouthsudan', name: 'GOAL', country: 'SS' },
+  { token: 'goalsierraleone', name: 'GOAL', country: 'SL' },
+  { token: 'goalniger', name: 'GOAL', country: 'NE' },
+  { token: 'globalgreengrowthinstitute', name: 'Global Green Growth Institute (GGGI)', country: 'RW' },
 ];
 
 const AFRICA_ISO = new Set([
