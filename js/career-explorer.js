@@ -309,11 +309,23 @@
     return ranked;
   }
 
+  // Count the result (no personal data) and, for a signed-in person, make it
+  // their profile picture. Remembered on this device so it can be set later
+  // if they sign up after the quiz.
+  function saveResult(key, s) {
+    try { localStorage.setItem('afrorama_changemaker', key); } catch (e) {}
+    const Supa = window.AfroramaSupabase;
+    if (!Supa || Supa.isDemoMode()) return;
+    Supa.getSupabase().rpc('record_quiz_result', { p_result: key, p_stage: s || null })
+      .then(({ error }) => { if (error) console.warn('[career-explorer] result not saved:', error.message); });
+  }
+
   function finish() {
     const [top, second] = score();
     const s = stage();
     history.replaceState(null, '', `?r=${top}&s=${s}`);
     if (typeof gtag === 'function') gtag('event', 'career_quiz_complete', { result: top, stage: s });
+    saveResult(top, s);
     renderResult(top, s, second, true);
   }
 

@@ -36,6 +36,23 @@
     upd();
   }
 
+  /* ---- Changemaker picture (career explorer result) ---- */
+  function loadCharacters() {
+    if (window.CE_CHAR) return Promise.resolve();
+    return new Promise(res => {
+      const sc = document.createElement('script');
+      sc.src = '/js/ce-characters.js'; sc.onload = res; sc.onerror = res;
+      document.head.appendChild(sc);
+    });
+  }
+  async function showChangemaker(el, key) {
+    if (!el) return;
+    await loadCharacters();
+    const svg = window.CE_CHAR && window.CE_CHAR(key);
+    if (svg) { el.innerHTML = svg; el.classList.add('has-changemaker'); }
+  }
+  window.AfroramaChangemaker = { show: showChangemaker };
+
   /* ---- Auth state in nav ---- */
   async function updateNavAuth() {
     const Auth = window.AfroramaAuth;
@@ -63,6 +80,16 @@
       return;
     }
 
+    // Changemaker picture: the latest career explorer result. If they took the
+    // quiz before signing in, save it to their profile now.
+    let changemaker = null;
+    try { changemaker = (await Auth.getProfile(user.id)).profile?.changemaker || null; } catch (e) {}
+    if (!changemaker) {
+      try { changemaker = localStorage.getItem('afrorama_changemaker'); } catch (e) {}
+      if (changemaker && window.AfroramaSupabase && !window.AfroramaSupabase.isDemoMode()) {
+        window.AfroramaSupabase.getSupabase().rpc('set_my_changemaker', { p_result: changemaker }).then(() => {});
+      }
+    }
     const name      = user.full_name || user.user_metadata?.full_name || user.email?.split('@')[0] || 'Account';
     const firstName = name.split(' ')[0];
     const initials  = name.split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
@@ -84,6 +111,7 @@
           <button class="nav-signout-btn">Sign out</button>
         </div>`;
       ctaGroup.appendChild(menu);
+      if (changemaker) showChangemaker(menu.querySelector('.nav-user-avatar'), changemaker);
 
       const btn      = menu.querySelector('.nav-user-btn');
       const dropdown = menu.querySelector('.nav-user-dropdown');
