@@ -11,13 +11,20 @@
  * Imported: roles located in Africa, plus roles whose title is about Africa
  * (kept under their real location).
  *
+ * Older SuccessFactors boards (career5.successfactors.eu, used by Plan
+ * International and Welthungerhilfe) have no sitemap but publish an XML
+ * feed: /career?company=X&career_ns=job_listing_summary&resultType=XML.
+ * It gives title, id and description only; the location comes from the
+ * advert's "Location:" line, the deadline from its "Closing Date:" line.
+ * Roles already saved are not summarised again.
+ *
  * Deploy: supabase functions deploy successfactors-scraper
  */
 
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { africanIsoIn } from '../_shared/africa.ts';
 import { stripHtml, summariseJob, mapSector, mapType } from '../_shared/summarise.ts';
-import { saveListing } from '../_shared/listings.ts';
+import { saveListing, closeMissing } from '../_shared/listings.ts';
 import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
@@ -28,6 +35,21 @@ const supabase = createClient(
 const ORGS: { domain: string; name: string; hqCountry: string; sector?: string }[] = [
   { domain: 'jobs.ebrd.com', name: 'EBRD', hqCountry: 'GB', sector: 'Finance & Economics' },
 ];
+
+// Older boards: https://{host}/career?company={company}
+const LEGACY_ORGS: { host: string; company: string; name: string; hqCountry: string; sector?: string }[] = [
+  { host: 'career5.successfactors.eu', company: 'PlanInt', name: 'Plan International', hqCountry: 'GB' },
+  { host: 'career5.successfactors.eu', company: 'WelthungerP', name: 'Welthungerhilfe', hqCountry: 'DE', sector: 'Agriculture & Food Security' },
+];
+
+const MONTHS: Record<string, string> = { jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06', jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12' };
+// "Closing Date: 7th January 2027", "Closing date: 15 Jan 2027" or "Deadline: 07/01/2027"
+function closingDate(flat: string): string | null {
+  const m = flat.match(/(?:Closing Date|Deadline|Application deadline|Date limite)\s*:?\s*(\d{1,2})(?:st|nd|rd|th)?\s+([A-Za-zéû]+)\.?,?\s+(\d{4})/i);
+  if (m && MONTHS[m[2].slice(0, 3).toLowerCase()]) return `${m[3]}-${MONTHS[m[2].slice(0, 3).toLowerCase()]}-${m[1].padStart(2, '0')}`;
+  const d = flat.match(/(?:Closing Date|Deadline|Application deadline)\s*:?\s*(\d{1,2})[./](\d{1,2})[./](\d{4})/i);
+  return d ? `${d[3]}-${d[2].padStart(2, '0')}-${d[1].padStart(2, '0')}` : null;
+}
 
 // Non-African offices, for Africa-focused roles based abroad
 const COUNTRY_ISO: Record<string, string> = {
@@ -99,6 +121,54 @@ Deno.serve(async (req: Request) => {
           salary, description,
           apply_url: link,
           org_domain: org.domain,
+          source: 'SuccessFactors',
+        }, { submitSalary: !!africanIso });
+        if (result === 'inserted') inserted++; else if (result === 'updated') updated++; else errors++;
+      }
+    } catch (err) {
+      console.warn(`[successfactors-scraper] ${org.name} failed:`, (err as Error).message);
+    }
+  }
+
+  for (const org of LEGACY_ORGS) {
+    try {
+      const res = await fetch(`https://${org.host}/career?company=${org.company}&career_ns=job_listing_summary&resultType=XML`, { headers: UA });
+      if (!res.ok) { console.warn(`[successfactors-scraper] ${org.name}: HTTP ${res.status}`); continue; }
+      const jobs = (await res.text()).match(/<Job>[\s\S]*?<\/Job>/g) || [];
+      const { data: have } = await supabase.from('listings').select('id').like('id', `sf-${org.company}-%`);
+      const saved = new Set((have || []).map((r: { id: string }) => r.id));
+      console.log(`[successfactors-scraper] ${org.name}: ${jobs.length} open roles`);
+      await closeMissing(supabase, `sf-${org.company}-`, new Set(jobs.map(j => `sf-${org.company}-${tag(j, 'ReqId')}`)));
+
+      for (const job of jobs) {
+        const reqId = tag(job, 'ReqId');
+        const id = `sf-${org.company}-${reqId}`;
+        if (!reqId) continue;
+        if (saved.has(id)) { skipped++; continue; }
+        const title = decodeEntities(tag(job, 'JobTitle')).trim();
+        const bodyText = stripHtml(decodeEntities(tag(job, 'Job-Description')));
+        const flat = bodyText.replace(/\s+/g, ' ');
+        const where = flat.match(/(?:Location|Duty station|Based in)\s*:\s*(.{0,90}?)(?=\s+(?:Reports? to|Type of|Closing|Grade|Contract|Salary|Vacancy|$))/i)?.[1]?.trim() || '';
+        const africanIso = africanIsoIn(where) || africanIsoIn(title) || africanIsoIn(flat.slice(0, 1500));
+        const titleAboutAfrica = /\bafric/i.test(title) || /\bafrica\b|\bROA\b/i.test(where);
+        let iso: string;
+        if (africanIso) iso = africanIso;
+        else if (titleAboutAfrica) iso = org.hqCountry;
+        else { skipped++; continue; }
+
+        const deadline = closingDate(flat);
+        if (deadline && deadline < today) { skipped++; continue; }
+        const { description, salary } = await summariseJob(title, org.name, bodyText);
+        const result = await saveListing(supabase, {
+          id, title,
+          organisation: org.name,
+          type: mapType(title, flat.match(/Type of (?:Role|Contract)\s*:\s*([^.]{0,40})/i)?.[1] || ''),
+          sector: org.sector || mapSector(`${title} ${flat.slice(0, 800)}`),
+          location: where.slice(0, 120) || iso, country: iso, deadline,
+          posted: today,
+          salary, description,
+          apply_url: `https://${org.host}/sfcareer/jobreqcareer?jobId=${reqId}&company=${org.company}`,
+          org_domain: org.host,
           source: 'SuccessFactors',
         }, { submitSalary: !!africanIso });
         if (result === 'inserted') inserted++; else if (result === 'updated') updated++; else errors++;

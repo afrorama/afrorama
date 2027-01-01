@@ -24,6 +24,8 @@ const ORGS: { id: string; name: string; country: string }[] = [
   { id: 'AceliAfrica',                   name: 'Aceli Africa',                       country: 'KE' },
   { id: 'ConstanterPhilanthropyServices',name: 'Constanter Philanthropy Services',   country: 'ZA' },
   { id: 'Verisk',                        name: 'Verisk',                             country: 'ZA' },
+  { id: 'unitednationscapitaldevelopmentfund', name: 'United Nations Capital Development Fund (UNCDF)', country: 'KE' },
+  { id: 'womensrefugeecommission', name: "Women's Refugee Commission", country: 'KE' },
 ];
 
 const AFRICA_ISO = new Set([

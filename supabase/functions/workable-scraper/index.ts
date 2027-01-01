@@ -81,6 +81,9 @@ const ORGS: { subdomain: string; name: string; country: string }[] = [
   { subdomain: 'weworld',                                name: 'WeWorld',                                  country: 'KE' },
   { subdomain: 'plan-international',                     name: 'Plan International',                       country: 'KE' },
   { subdomain: 'oxfam-international',                    name: 'Oxfam International',                     country: 'KE' },
+  { subdomain: 'nutritionintl', name: 'Nutrition International', country: 'KE' },
+  { subdomain: 'laterite', name: 'Laterite', country: 'RW' },
+  { subdomain: 'mag-international', name: 'Mines Advisory Group', country: 'KE' },
 ];
 
 const AFRICA_ISO = new Set([

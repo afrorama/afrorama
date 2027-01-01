@@ -6,6 +6,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { africanIsoIn } from '../_shared/africa.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -17,6 +18,9 @@ const DISCLAIMER = '\n\n──────────────────�
 // Recruitee orgs — subdomain.recruitee.com
 const RECRUITEE_ORGS: { subdomain: string; name: string; country: string }[] = [
   { subdomain: 'adamsmithinternational1', name: 'Adam Smith International', country: 'KE' },
+  { subdomain: 'medecinssansfrontiereswaca', name: 'Médecins Sans Frontières', country: 'CI' },
+  { subdomain: 'europeanforestinstitute', name: 'European Forest Institute', country: 'KE' },
+  { subdomain: 'crisisgroup', name: 'International Crisis Group', country: 'KE' },
 ];
 
 // Pinpoint HQ orgs — subdomain.pinpointhq.com
@@ -54,7 +58,8 @@ function isAfrican(countryCode: string, countryName: string, location: string, f
   // Name check
   const text = [countryName, location].join(' ').toLowerCase();
   for (const name of AFRICA_NAMES_LOWER) {
-    if (text.includes(name)) return fallback;
+    // The real country when it can be read, else the organisation's own
+    if (text.includes(name)) return africanIsoIn(text) || fallback;
   }
   return null;
 }
