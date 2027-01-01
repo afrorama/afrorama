@@ -171,7 +171,7 @@
   function showLimit(body) {
     show('upload');
     $('btn-analyse').hidden = true;
-    $('limit-title').textContent = body.error === 'anon_limit' ? "That's your free reviews for today" : 'Sign in to keep going';
+    $('limit-title').textContent = body.error === 'anon_limit' ? "That's your free review for today" : 'Sign in to keep going';
     $('limit-text').textContent  = body.message || '';
     $('limit-card').hidden = false;
   }

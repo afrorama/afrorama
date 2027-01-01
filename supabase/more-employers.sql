@@ -11,6 +11,10 @@
 --    Services, Save the Children, UNFPA, UN Women), also every 3 hours.
 -- 4. New: jobvite-scraper (Prosper Global, Heifer International), daily.
 -- 5. New: lever-scraper (Ashoka, Tala, World Relief), daily.
+-- 6. New, daily: dayforce-scraper (Action Against Hunger), cornerstone-scraper
+--    (Première Urgence, Palladium, Project HOPE), ultipro-scraper (Mercy Corps),
+--    trakstar-scraper (BRAC, Lutheran World Federation, Trickle Up),
+--    taleo-scraper (CARE).
 --
 -- Run once in the Supabase SQL Editor, after deploying the functions.
 -- ============================================================
@@ -97,6 +101,30 @@ BEGIN
     'https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/lever-scraper', 'Bearer ' || k));
 END $$;
 
+-- 6. Five more scrapers, once a day each, 15 minutes apart
+DO $$
+DECLARE k text; f record;
+BEGIN
+  SELECT substring(command from 'sb_secret_[A-Za-z0-9_-]+') INTO k
+  FROM cron.job WHERE command LIKE '%sb_secret_%' LIMIT 1;
+  FOR f IN SELECT * FROM (VALUES
+    ('dayforce-daily', '25 5 * * *', 'dayforce-scraper'),
+    ('cornerstone-daily', '40 5 * * *', 'cornerstone-scraper'),
+    ('ultipro-daily', '55 5 * * *', 'ultipro-scraper'),
+    ('trakstar-daily', '10 6 * * *', 'trakstar-scraper'),
+    ('taleo-daily', '25 6 * * *', 'taleo-scraper')) AS v(job, sched, fn)
+  LOOP
+    PERFORM cron.schedule(f.job, f.sched, format(
+      $f$SELECT net.http_post(
+           url := %L,
+           headers := jsonb_build_object('Authorization', %L, 'Content-Type', 'application/json'),
+           body := '{}'::jsonb,
+           timeout_milliseconds := 150000
+         )$f$,
+      'https://vqchwioyhyiuunpyildz.supabase.co/functions/v1/' || f.fn, 'Bearer ' || k));
+  END LOOP;
+END $$;
+
 -- Check
 SELECT 'bamboohr boards' AS item, count(*)::text AS value FROM public.bamboohr_orgs
   WHERE subdomain IN ('solidaridadnetworkeca', 'wusc', 'triggerise', 'ylabs', 'legalactionworldwide', 'restlessdevelopment', 'equalityfund', 'westafricablue', 'actionaidinternational', 'neareast', 'equalitynow', 'hivos', 'globalinnovationfund', 'ifpim', 'ri', 'civilians', 'sparkmicrogrants', 'nonviolentpeaceforce', 'catalysteplus', 'seedglobal', 'lminternational')
@@ -107,4 +135,6 @@ SELECT 'oracle schedule', schedule FROM cron.job WHERE jobname = 'oracle-3h'
 UNION ALL
 SELECT 'jobvite schedule', schedule FROM cron.job WHERE jobname = 'jobvite-daily'
 UNION ALL
-SELECT 'lever schedule', schedule FROM cron.job WHERE jobname = 'lever-daily';
+SELECT 'lever schedule', schedule FROM cron.job WHERE jobname = 'lever-daily'
+UNION ALL
+SELECT 'five new daily scrapers', count(*)::text FROM cron.job WHERE jobname IN ('dayforce-daily', 'cornerstone-daily', 'ultipro-daily', 'trakstar-daily', 'taleo-daily');
