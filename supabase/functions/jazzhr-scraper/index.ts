@@ -25,6 +25,9 @@ const supabase = createClient(
 // remoteCountry: ISO stored for fully remote roles, or null to skip them
 const ORGS: { subdomain: string; name: string; sector?: string; remoteCountry: string | null }[] = [
   { subdomain: 'digitalgreen', name: 'Digital Green', sector: 'Agriculture & Food Security', remoteCountry: null },
+  { subdomain: 'crossboundary', name: 'CrossBoundary', sector: 'Finance & Economics', remoteCountry: null },
+  { subdomain: 'corpsafrica', name: 'CorpsAfrica', remoteCountry: null },
+  { subdomain: 'opencapitaladvisors', name: 'Open Capital Advisors', sector: 'Finance & Economics', remoteCountry: null },
 ];
 
 const UA = { 'User-Agent': 'Mozilla/5.0 (compatible; Afrorama/1.0; +https://www.afrorama.org)' };

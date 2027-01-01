@@ -19,6 +19,7 @@ const DISCLAIMER = '\n\n──────────────────�
 const RECRUITEE_ORGS: { subdomain: string; name: string; country: string }[] = [
   { subdomain: 'adamsmithinternational1', name: 'Adam Smith International', country: 'KE' },
   { subdomain: 'medecinssansfrontiereswaca', name: 'Médecins Sans Frontières', country: 'CI' },
+  { subdomain: 'msf', name: 'Médecins Sans Frontières', country: 'CH' },
   { subdomain: 'europeanforestinstitute', name: 'European Forest Institute', country: 'KE' },
   { subdomain: 'crisisgroup', name: 'International Crisis Group', country: 'KE' },
 ];
