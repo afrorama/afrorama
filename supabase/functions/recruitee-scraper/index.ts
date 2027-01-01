@@ -6,6 +6,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 import { africanIsoIn } from '../_shared/africa.ts';
 
 const supabase = createClient(
@@ -137,7 +138,7 @@ Deno.serve(async (req: Request) => {
   console.log('[recruitee-scraper] Starting...');
 
   try {
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   // ── Recruitee ────────────────────────────────────────────────────
   for (const org of RECRUITEE_ORGS) {
@@ -151,6 +152,11 @@ Deno.serve(async (req: Request) => {
       const json = await res.json() as any;
       const offers: any[] = json?.offers || [];
       console.log(`[recruitee-scraper] ${org.name}: ${offers.length} offers`);
+      // The list shows every open job, so roles we saved that are no longer on it have closed.
+      if (Array.isArray(json?.offers)) {
+        totalClosed += await closeMissing(supabase, `rt-${org.subdomain}-`,
+          new Set(offers.map((o: any) => `rt-${org.subdomain}-${o.id ? String(o.id) : o.guid || ''}`)));
+      }
 
       for (const offer of offers) {
         const iso = isAfrican(offer.country_code || '', offer.country || '', offer.location || '', org.country);
@@ -204,6 +210,10 @@ Deno.serve(async (req: Request) => {
       const json = await res.json() as any;
       const jobs: any[] = json?.data || json?.jobs || (Array.isArray(json) ? json : []);
       console.log(`[recruitee-scraper] Pinpoint ${org.name}: ${jobs.length} jobs`);
+      if (jobs.length) {
+        totalClosed += await closeMissing(supabase, `pp-${org.subdomain}-`,
+          new Set(jobs.map((j: any) => `pp-${org.subdomain}-${j.id}`)));
+      }
       if (jobs[0]) console.log(`[recruitee-scraper] Pinpoint first item keys:`, Object.keys(jobs[0]).join(', '));
 
       for (const job of jobs) {
@@ -273,7 +283,8 @@ Deno.serve(async (req: Request) => {
   }
 
   console.log(`[recruitee-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[recruitee-scraper] Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 
   } catch (topErr) {
     console.error('[recruitee-scraper] UNCAUGHT:', (topErr as Error).message, (topErr as Error).stack);

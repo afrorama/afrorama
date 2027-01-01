@@ -13,6 +13,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -256,7 +257,7 @@ Deno.serve(async (req: Request) => {
   const denied = await cronOnly(req); if (denied) return denied;
   console.log('[teamtailor-scraper] Starting...');
 
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   for (const org of ORGS) {
     await new Promise(r => setTimeout(r, 300));
@@ -298,6 +299,11 @@ Deno.serve(async (req: Request) => {
       const jobs: any[] = json?.items || json?.data || (Array.isArray(json) ? json : []);
       const included: any[] = json?.included || [];
       console.log(`[teamtailor-scraper] ${org.name}: ${jobs.length} jobs`);
+      // If this is the whole list (no next page), roles we saved that are no longer on it have closed.
+      if (!json?.links?.next) {
+        const idOf = (j: any) => String(j.id || '').replace(/^.*\/(\d+)[^/]*$/, '$1') || String(j.id || '');
+        totalClosed += await closeMissing(supabase, `tt-${org.subdomain}-`, new Set(jobs.map(j => `tt-${org.subdomain}-${idOf(j)}`)));
+      }
 
       // Log first item structure so we know the field names
       if (jobs[0]) {
@@ -410,5 +416,6 @@ Deno.serve(async (req: Request) => {
   }
 
   console.log(`[teamtailor-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[teamtailor-scraper] Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 });

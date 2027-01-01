@@ -155,7 +155,7 @@ function buildEmail(sub: Subscriber, listings: Listing[]): { subject: string; ht
   const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;background:#FAFAF7;font-family:Inter,-apple-system,Arial,sans-serif;color:#1C1D1C;">
 <div style="max-width:560px;margin:0 auto;padding:32px 16px;">
-  <p style="font-weight:800;font-size:20px;margin:0 0 20px;">afrorama <span style="font-size:12px;font-weight:600;color:#55534E;">${freq} job alerts</span></p>
+  <p style="font-weight:800;font-size:20px;margin:0 0 20px;letter-spacing:-.03em;"><img src="${SITE_URL}/assets/logo-mark-96.png" width="28" height="28" alt="" style="vertical-align:-6px;margin-right:8px;border:0;">afrorama <span style="font-size:12px;font-weight:600;color:#55534E;">${freq} job alerts</span></p>
   <div style="background:#fff;border:1px solid #E6E4DD;border-radius:16px;padding:26px 26px 20px;">
     <p style="margin:0 0 6px;font-size:16px;font-weight:700;">${greeting}</p>
     <p style="margin:0 0 18px;font-size:15px;color:#55534E;line-height:1.6;">
@@ -170,7 +170,7 @@ function buildEmail(sub: Subscriber, listings: Listing[]): { subject: string; ht
   </div>
   <div style="background:#FFF8C2;border-radius:16px;padding:18px 22px;margin-top:14px;">
     <p style="font-size:14px;font-weight:700;margin:0 0 4px;">Applying for one of these?</p>
-    <p style="font-size:13px;color:#3A3935;line-height:1.55;margin:0;">Get free feedback on your CV for a specific role with <a href="${SITE_URL}/cv-analyser" style="color:#1C1D1C;font-weight:700;">No Wahala CV</a>.</p>
+    <p style="font-size:13px;color:#3A3935;line-height:1.55;margin:0;">Get free feedback on your CV for a specific role with our <a href="${SITE_URL}/cv-analyser" style="color:#1C1D1C;font-weight:700;">free CV review</a>.</p>
   </div>
   <p style="font-size:12px;color:#55534E;line-height:1.7;text-align:center;margin:20px 0 0;">
     You asked for ${freq} job alerts from <a href="${SITE_URL}" style="color:#55534E;">afrorama</a>.

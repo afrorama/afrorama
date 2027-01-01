@@ -14,7 +14,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { africanIsoIn } from '../_shared/africa.ts';
 import { stripHtml, summariseJob, mapSector, mapType } from '../_shared/summarise.ts';
-import { saveListing } from '../_shared/listings.ts';
+import { saveListing, closeMissing } from '../_shared/listings.ts';
 import { cronOnly } from '../_shared/cron.ts';
 
 const supabase = createClient(
@@ -52,7 +52,7 @@ Deno.serve(async (req: Request) => {
   // Only your scheduled jobs may run this (see _shared/cron.ts)
   const denied = await cronOnly(req); if (denied) return denied;
   const today = new Date().toISOString().slice(0, 10);
-  let inserted = 0, updated = 0, errors = 0, skipped = 0;
+  let inserted = 0, updated = 0, errors = 0, skipped = 0, closed = 0;
 
   for (const org of ORGS) {
     const base = `https://${org.subdomain}.applytojob.com`;
@@ -61,6 +61,10 @@ Deno.serve(async (req: Request) => {
       if (!res.ok) { console.warn(`[jazzhr-scraper] ${org.name}: list HTTP ${res.status}`); continue; }
       const rows = parseList(await res.text());
       console.log(`[jazzhr-scraper] ${org.name}: ${rows.length} open roles`);
+      // The list shows every open role, so roles we saved that are no longer on it have closed.
+      const onBoard = new Set<string>();
+      for (const r of rows) { const c = r.url.match(/\/apply\/([A-Za-z0-9]+)\//)?.[1]; if (c) onBoard.add(`jazz-${org.subdomain}-${c}`); }
+      closed += await closeMissing(supabase, `jazz-${org.subdomain}-`, onBoard);
 
       for (const row of rows) {
         const africanIso = africanIsoIn(`${row.location} ${row.title}`);
@@ -103,6 +107,6 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  console.log(`[jazzhr-scraper] Done. Inserted ${inserted}, updated ${updated}, skipped ${skipped}, errors ${errors}`);
-  return Response.json({ inserted, updated, skipped, errors });
+  console.log(`[jazzhr-scraper] Done. Inserted ${inserted}, updated ${updated}, skipped ${skipped}, errors ${errors}, closed ${closed}`);
+  return Response.json({ inserted, updated, skipped, errors, closed });
 });

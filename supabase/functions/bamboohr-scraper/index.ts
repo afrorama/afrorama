@@ -21,6 +21,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -239,7 +240,7 @@ Deno.serve(async (req: Request) => {
   const orgs  = [...allOrgs, ...allOrgs].slice(start, start + batchSize);
   console.log(`[bamboohr-scraper] Batch ${batch}: orgs ${start + 1}–${start + orgs.length} of ${allOrgs.length}`);
 
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   for (const org of orgs) {
     await new Promise(r => setTimeout(r, 300));
@@ -260,6 +261,11 @@ Deno.serve(async (req: Request) => {
 
       const jobs = json.result || json.jobs || (Array.isArray(json) ? json : []);
       console.log(`[bamboohr-scraper] ${org.name}: ${jobs.length} jobs`);
+      // The list shows every open job, so roles we saved that are no longer on it have closed.
+      if (Array.isArray(jobs)) {
+        const onBoard = new Set<string>(jobs.map((j: any) => `bhr-${org.subdomain}-${j.id || j.jobOpeningId}`));
+        totalClosed += await closeMissing(supabase, `bhr-${org.subdomain}-`, onBoard);
+      }
 
       for (const job of jobs) {
         const jobId = String(job.id || job.jobOpeningId || '');
@@ -425,5 +431,6 @@ Deno.serve(async (req: Request) => {
   }
 
   console.log(`[bamboohr-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[bamboohr-scraper] Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 });

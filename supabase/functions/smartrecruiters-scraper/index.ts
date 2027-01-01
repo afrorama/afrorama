@@ -6,6 +6,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -154,7 +155,7 @@ Deno.serve(async (req: Request) => {
     const orgs  = [...ORGS, ...ORGS].slice(start, start + batchSize);
     console.log(`[smartrecruiters-scraper] Batch ${batch}: orgs ${start + 1}–${start + orgs.length}`);
 
-    let totalImported = 0, totalSkipped = 0;
+    let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
     for (const org of orgs) {
       await new Promise(r => setTimeout(r, 300));
@@ -162,9 +163,11 @@ Deno.serve(async (req: Request) => {
         // Collect all African jobs across pages first, then process (cap per org to avoid timeout)
         const MAX_AFRICAN = 15;
         const africanJobs: any[] = [];
-        let offset = 0;
+        const onBoard = new Set<string>();
+        let offset = 0, complete = false;
 
-        while (africanJobs.length < MAX_AFRICAN) {
+        // Read every page so we know which saved roles have closed.
+        for (let page = 0; page < 20; page++) {
           const res = await fetch(
             `https://api.smartrecruiters.com/v1/companies/${org.id}/postings?status=PUBLISHED&limit=100&offset=${offset}`,
             { headers: { 'Accept': 'application/json', 'User-Agent': 'Afrorama/1.0' } },
@@ -177,17 +180,19 @@ Deno.serve(async (req: Request) => {
           console.log(`[smartrecruiters-scraper] ${org.name}: page offset=${offset}, ${jobs.length} jobs (total ${total})`);
 
           for (const job of jobs) {
+            onBoard.add(`sr-${org.id}-${job.uuid || String(job.id || '')}`);
+            if (africanJobs.length >= MAX_AFRICAN) continue;
             const loc = resolveLocation(job, org.country);
             if (loc) africanJobs.push({ job, loc });
-            if (africanJobs.length >= MAX_AFRICAN) break;
           }
 
           offset += 100;
-          if (jobs.length < 100 || offset >= total) break;
+          if (jobs.length < 100 || offset >= total) { complete = true; break; }
           await new Promise(r => setTimeout(r, 200));
         }
 
         console.log(`[smartrecruiters-scraper] ${org.name}: ${africanJobs.length} African jobs to process`);
+        if (complete) totalClosed += await closeMissing(supabase, `sr-${org.id}-`, onBoard);
 
         for (const { job, loc } of africanJobs) {
           const jobId  = job.uuid || String(job.id || '');
@@ -245,7 +250,8 @@ Deno.serve(async (req: Request) => {
     }
 
     console.log(`[smartrecruiters-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-    return Response.json({ imported: totalImported, skipped: totalSkipped });
+    console.log(`[smartrecruiters-scraper] Closed: ${totalClosed}`);
+    return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 
   } catch (topErr) {
     console.error('[smartrecruiters-scraper] UNCAUGHT:', (topErr as Error).message, (topErr as Error).stack);
