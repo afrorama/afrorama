@@ -73,6 +73,32 @@ function textToHtml(text) {
   return out.join('\n');
 }
 
+// Turn salary text into Google's baseSalary, but only when it is clear:
+// one currency, one amount or range, and a stated period. Anything vaguer
+// ("See listing", grades, several countries, US-only ranges) is left out,
+// because a wrong salary in search results is worse than none.
+const CURRENCY = { '$': 'USD', '€': 'EUR', '£': 'GBP', KSH: 'KES' };
+function baseSalaryLd(text) {
+  const t = String(text || '').replace(/\b(\d+|one|two|three|four|five|six)[- ](month|year|week)s?\b/gi, '');
+  if (!t || /R\$|revenue|target|budget|allowance of|\bonly\b|\b(US|USA|United States|UK|United Kingdom)\b.*\b(only|based)\b|\bin the (US|UK)\b|;|\bgrade\b/i.test(t)) return null;
+  const codes = t.match(/\b(USD|EUR|GBP|KES|KSH|NGN|ZAR|GHS|UGX|RWF|TZS|ETB|XOF|XAF|MWK|ZMW|CHF)\b|[$€£]/g) || [];
+  const uniq = [...new Set(codes.map(c => CURRENCY[c.toUpperCase()] || CURRENCY[c] || c.toUpperCase()))];
+  if (uniq.length !== 1) return null;
+  const nums = (t.match(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d{3,}(?:\.\d+)?/g) || []).map(n => Number(n.replace(/,/g, '')));
+  if (nums.length < 1 || nums.length > 2 || nums.some(n => !(n > 0))) return null;
+  // Two amounts must be a range ("40,000 - 45,000", "USD 20,000 to USD 22,000"), not a salary plus an extra.
+  const N = '\\d[\\d,.]*', C = '(?:[A-Z]{3}\\s*)?[$€£]?\\s*';
+  if (nums.length === 2 && !new RegExp(`${N}\\s*${C}(?:-|–|—|to)\\s*${C}${N}`).test(t)) return null;
+  const unit = /\b(year|yr|annum|annual|annually|p\.?a\.?)\b/i.test(t) ? 'YEAR'
+    : /\b(month|monthly|mo)\b/i.test(t) ? 'MONTH'
+    : /\b(hour|hourly|hr)\b/i.test(t) ? 'HOUR' : null;
+  if (!unit) return null;
+  const value = nums.length === 2
+    ? { minValue: Math.min(...nums), maxValue: Math.max(...nums) }
+    : { value: nums[0] };
+  return { '@type': 'MonetaryAmount', currency: uniq[0], value: { '@type': 'QuantitativeValue', ...value, unitText: unit } };
+}
+
 function jobPostingLd(job, url, descHtml) {
   const ld = {
     '@context': 'https://schema.org',
@@ -88,6 +114,8 @@ function jobPostingLd(job, url, descHtml) {
   if (job.org_domain) ld.hiringOrganization.sameAs = `https://${job.org_domain.replace(/^https?:\/\//, '')}`;
   if (job.deadline) ld.validThrough = `${job.deadline}T23:59:59Z`;
   if (EMPLOYMENT_TYPES[job.type]) ld.employmentType = EMPLOYMENT_TYPES[job.type];
+  const pay = baseSalaryLd(job.salary);
+  if (pay) ld.baseSalary = pay;
   if (isRemote(job)) {
     ld.jobLocationType = 'TELECOMMUTE';
     if (job.country) ld.applicantLocationRequirements = { '@type': 'Country', name: countryName(job.country) };
