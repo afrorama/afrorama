@@ -20,6 +20,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -274,7 +275,7 @@ Deno.serve(async (req: Request) => {
   // Only your scheduled jobs may run this (see _shared/cron.ts)
   const denied = await cronOnly(req); if (denied) return denied;
   console.log('[jobsoid-scraper] Starting...');
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   for (const org of ORGS) {
     const base = `https://${org.subdomain}.jobsoid.com`;
@@ -289,6 +290,8 @@ Deno.serve(async (req: Request) => {
       const listHtml = await listRes.text();
       const rows = parseListPage(listHtml);
       console.log(`[jobsoid-scraper] ${org.name}: ${rows.length} open vacancies`);
+      // The page lists every open vacancy, so roles we saved that are no longer on it have closed.
+      totalClosed += await closeMissing(supabase, `jobsoid-${org.subdomain}-`, new Set(rows.map(r => `jobsoid-${org.subdomain}-${r.jobId}`)));
 
       for (const row of rows) {
         const locationMatch = isAfricanLocation(row.location, org.fallbackCountry);
@@ -357,5 +360,6 @@ Deno.serve(async (req: Request) => {
   }
 
   console.log(`[jobsoid-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[jobsoid-scraper] Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 });

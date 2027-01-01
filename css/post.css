@@ -27,6 +27,7 @@
 .steps {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   max-width: 480px;
   margin: 0 auto;
 }
@@ -34,18 +35,6 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  flex: 1;
-  position: relative;
-}
-.step + .step::before {
-  content: '';
-  height: 2px;
-  flex: 1;
-  background: var(--gray-mid);
-  margin: 0 -4px;
-  order: -1;
-  flex-shrink: 0;
-  width: 40px;
 }
 .step-num {
   width: 34px; height: 34px;
@@ -68,8 +57,6 @@
 .step.active .step-label { color: var(--dark); font-weight: 700; }
 .step.done .step-num    { background: var(--yellow); border-color: var(--dark); color: var(--dark); box-shadow: var(--shadow-card); }
 .step.done .step-label  { color: var(--gray-dark); }
-.step + .step.active::before,
-.step + .step.done::before { background: var(--yellow); }
 
 /* --- Layout --- */
 .post-layout {

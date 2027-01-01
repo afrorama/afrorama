@@ -14,6 +14,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -303,36 +304,47 @@ Deno.serve(async (req: Request) => {
   const orgs       = [...ORGS, ...ORGS].slice(start, start + batchSize);
   console.log(`[workable-scraper] Batch ${batch}: orgs ${start + 1}–${start + orgs.length} of ${ORGS.length}`);
 
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   for (const org of orgs) {
     await new Promise(r => setTimeout(r, 300));
 
     try {
-      // Workable v3 public jobs API (POST, remote must be array not boolean)
-      const res = await fetch(`https://apply.workable.com/api/v3/accounts/${org.subdomain}/jobs`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Afrorama/1.0' },
-        body: JSON.stringify({ query: '', location: [], department: [], worktype: [], remote: [] }),
-      });
-      if (!res.ok) {
-        console.warn(`[workable-scraper] ${org.name}: HTTP ${res.status}`);
-        continue;
+      // Workable v3 public jobs API (POST, remote must be array not boolean).
+      // It gives 10 jobs a page, with a nextPage token for the rest.
+      const jobs: any[] = [];
+      let token: string | null = null, complete = false;
+      for (let page = 0; page < 30; page++) {
+        const res = await fetch(`https://apply.workable.com/api/v3/accounts/${org.subdomain}/jobs`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': 'Afrorama/1.0' },
+          body: JSON.stringify({ query: '', location: [], department: [], worktype: [], remote: [], ...(token ? { token } : {}) }),
+        });
+        if (!res.ok) { console.warn(`[workable-scraper] ${org.name}: HTTP ${res.status}`); break; }
+        let json: any;
+        try { json = await res.json(); } catch { console.warn(`[workable-scraper] ${org.name}: invalid JSON`); break; }
+        jobs.push(...(json?.results || []));
+        token = json?.nextPage || null;
+        if (!token) { complete = true; break; }
+        await new Promise(r => setTimeout(r, 300));
       }
+      if (!jobs.length) continue;
+      console.log(`[workable-scraper] ${org.name}: ${jobs.length} jobs${complete ? '' : ' (incomplete list)'}`);
 
-      let json: any;
-      try { json = await res.json(); } catch {
-        console.warn(`[workable-scraper] ${org.name}: invalid JSON`);
-        continue;
-      }
-
-      const jobs: any[] = json?.results || (Array.isArray(json) ? json : []);
-      console.log(`[workable-scraper] ${org.name}: ${jobs.length} jobs`);
+      // Jobs already saved are left as they are: this keeps their view counts
+      // and avoids paying to summarise the same advert every day.
+      const prefix = `wk-${org.subdomain}-`;
+      const ids = jobs.map(j => prefix + (j.shortcode || String(j.id || '')));
+      const { data: existing } = await supabase.from('listings').select('id').in('id', ids);
+      const existingSet = new Set((existing || []).map((r: any) => r.id));
+      // Only close roles when the whole board was read.
+      if (complete) totalClosed += await closeMissing(supabase, prefix, new Set(ids));
 
       for (const job of jobs) {
         const title  = job.title || 'Untitled';
         const jobId  = job.shortcode || String(job.id || '');
         if (!jobId) continue;
+        if (existingSet.has(`wk-${org.subdomain}-${jobId}`)) { totalSkipped++; continue; }
 
         // Workable returns countryCode directly — use it for fast Africa check
         const locCode    = (job.location?.countryCode || '').toUpperCase();
@@ -412,6 +424,6 @@ Deno.serve(async (req: Request) => {
     }
   }
 
-  console.log(`[workable-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[workable-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}, Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 });

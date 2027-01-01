@@ -12,6 +12,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { trySubmitSalary } from '../_shared/currency.ts';
 import { sanitizeBullets, sanitizeSalary } from '../_shared/claude.ts';
 import { cronOnly } from '../_shared/cron.ts';
+import { closeMissing } from '../_shared/listings.ts';
 
 const supabase = createClient(
   Deno.env.get('SUPABASE_URL')!,
@@ -362,7 +363,7 @@ Deno.serve(async (req: Request) => {
   const orgs       = [...ORGS, ...ORGS].slice(start, start + batchSize);
   console.log(`[greenhouse-scraper] Batch ${batch}: orgs ${start + 1}–${start + orgs.length} of ${ORGS.length}`);
 
-  let totalImported = 0, totalSkipped = 0;
+  let totalImported = 0, totalSkipped = 0, totalClosed = 0;
 
   for (const org of orgs) {
     await new Promise(r => setTimeout(r, 100));
@@ -382,6 +383,10 @@ Deno.serve(async (req: Request) => {
       const json  = await res.json() as any;
       const jobs: any[] = json?.jobs || [];
       console.log(`[greenhouse-scraper] ${org.name}: ${jobs.length} jobs`);
+      // The board lists every open job, so roles we saved that are no longer on it have closed.
+      if (Array.isArray(json?.jobs)) {
+        totalClosed += await closeMissing(supabase, `gh-${org.token}-`, new Set(jobs.map((j: any) => `gh-${org.token}-${j.id}`)));
+      }
 
       // Pre-filter to Africa jobs, then check which are already in the DB
       interface CandidateJob {
@@ -469,5 +474,6 @@ Deno.serve(async (req: Request) => {
   }
 
   console.log(`[greenhouse-scraper] Done. Imported: ${totalImported}, Skipped: ${totalSkipped}`);
-  return Response.json({ imported: totalImported, skipped: totalSkipped });
+  console.log(`[greenhouse-scraper] Closed: ${totalClosed}`);
+  return Response.json({ imported: totalImported, skipped: totalSkipped, closed: totalClosed });
 });
