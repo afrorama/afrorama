@@ -24,13 +24,13 @@
       what: "Every NGO project has someone making sure the plan, the budget and the people actually line up. That's you. Programme teams are the backbone of the sector, and programme roles are the most common job on afrorama.",
       real: "It's less glamorous than it sounds: workplans, donor reports, deadlines. But programme people move up fast, and a few years in you can be running a whole project or country office.",
       student: ['Programme Assistant', 'Project Officer', 'Programme Intern'],
-      senior: ['Project Manager', 'Programme Coordinator', 'Grants and Programme Manager'],
-      bring: 'Project managers, consultants, operations people, and anyone who has run an event without it falling apart.',
+      senior: ['Project Manager', 'Programme Coordinator', 'Programme Manager'],
+      bring: 'Project managers, account managers, event organisers, and anyone who has run something big without it falling apart.',
     },
     field: {
       icon: 'field', name: 'The Field Operator', q: 'protection',
       lane: 'Humanitarian response · International NGOs',
-      what: "You want to be where things are actually happening. Humanitarian teams run camps, get food and cash to families, keep children safe and get supplies through when roads close. NRC, IRC, DRC and MSF hire for this across the Sahel, Sudan, DRC and the Horn.",
+      what: "You want to be where things are actually happening. Humanitarian teams run camps, get food and cash to families, keep children safe and get supplies through when roads close. NRC, IRC and DRC hire for this across the Sahel, Sudan, DRC and the Horn.",
       real: "You learn faster in the field than anywhere else, and you can burn out faster too. Contracts are often short and in hard places. Speak French or Arabic? You go straight to the front of the queue.",
       student: ['Protection Assistant', 'Logistics Assistant', 'Distribution Officer', 'Field Monitor'],
       senior: ['Protection Officer', 'Logistics or Supply Chain Officer', 'Area Coordinator', 'Security Focal Point'],
@@ -38,53 +38,53 @@
     },
     evidence: {
       icon: 'evidence', name: 'The Evidence Nerd', q: 'research',
-      lane: 'Research, data and M&E · Research groups and NGOs',
-      what: "You want proof. Monitoring, evaluation and research teams find out whether a programme actually works, and what to fix when it doesn't. IDinsight, IPA and Precision Development do this full time, and every big NGO has a team for it.",
-      real: "Good data people are hard to find in this sector. Learn one tool properly (Excel, Kobo, Stata, R or Python) and you're useful from day one.",
-      student: ['M&E Assistant', 'Research Assistant', 'Data Collection Officer', 'Enumerator'],
-      senior: ['M&E Officer', 'Data Analyst', 'Research Manager', 'MEL Specialist'],
-      bring: 'Analysts, economists, statisticians, data scientists and market researchers.',
+      lane: 'Research, data, M&E and strategy · Research groups, consultancies and NGOs',
+      what: "You want proof, and you want it to change what people do. Research and M&E teams find out whether a programme works and what to fix when it doesn't. Consultancies like Dalberg and Genesis Analytics use the same evidence to advise governments and foundations on what to do next. IDinsight and IPA do a bit of both.",
+      real: "Good data people are hard to find in this sector. Learn one tool properly (Excel, Kobo, Stata, R or Python) and you're useful from day one. Consulting pays more and moves faster, but expect long hours and a lot of slides.",
+      student: ['M&E Assistant', 'Research Assistant', 'Data Collection Officer', 'Junior Analyst'],
+      senior: ['M&E Officer', 'Research Manager', 'Data Analyst', 'Associate Consultant'],
+      bring: 'Economists, statisticians, data scientists, management consultants and market researchers.',
     },
     money: {
       icon: 'money', name: 'The Money Mover', q: 'finance',
-      lane: 'Finance, grants and impact investing · DFIs, funds and NGOs',
-      what: "Someone has to make the money work. That means NGO finance and grants teams, plus development banks and impact investors putting money into African businesses: think AfDB, Acumen, Inkomoko and CIFF.",
+      lane: 'Finance, grants management and impact investing · DFIs, funds and NGOs',
+      what: "Someone has to make the money work. That means NGO finance teams keeping grants on budget, plus development banks and impact investors putting money into African businesses: think AfDB, Acumen, Inkomoko and CIFF.",
       real: "Finance is the easiest way in if you're switching careers. NGOs are always short of people who can read a budget, and impact investors want bankers who care about more than returns.",
-      student: ['Finance Assistant', 'Grants Assistant', 'Investment Analyst Intern'],
-      senior: ['Finance Manager', 'Grants Manager', 'Investment Officer', 'Portfolio Manager'],
+      student: ['Finance Assistant', 'Accounts Assistant', 'Investment Analyst Intern'],
+      senior: ['Finance Manager', 'Grants Compliance Manager', 'Investment Officer', 'Portfolio Manager'],
       bring: 'Accountants, bankers, auditors, analysts, and anyone with an ACCA or CFA.',
     },
     builder: {
       icon: 'builder', name: 'The Builder', q: 'operations',
-      lane: 'Social enterprise · Startups with a mission',
-      what: "You'd rather build the fix than write a report about the problem. Social enterprises sell solar, farm inputs, credit and healthcare to the people big companies ignore. One Acre Fund, M-KOPA and Sun King are the big names.",
+      lane: 'Social enterprise and operations · Startups, and the teams that run organisations',
+      what: "You'd rather build the fix than write a report about the problem. Social enterprises sell solar, farm inputs, credit and healthcare to the people big companies ignore, and jobs programmes help people earn a living. One Acre Fund, M-KOPA and Sun King are the big names. Every organisation also needs people to run it: operations, HR, IT and procurement.",
       real: "Expect startup energy: fast, messy, sometimes chaotic. Titles matter less than results, and you'll get real responsibility much earlier than at an NGO.",
-      student: ['Operations Associate', 'Field Sales Agent', 'Customer Experience Associate', 'Fellow'],
-      senior: ['Operations Manager', 'Business Development Lead', 'Country Manager', 'Product Manager'],
-      bring: 'Sales, operations, product, startup and FMCG people.',
+      student: ['Operations Associate', 'Field Sales Agent', 'HR or Admin Assistant', 'Fellow'],
+      senior: ['Operations Manager', 'Business Development Lead', 'HR or People Manager', 'Product Manager'],
+      bring: 'Sales, operations, HR, IT, product, startup and FMCG people.',
     },
     story: {
       icon: 'story', name: 'The Storyteller', q: 'communication',
-      lane: 'Communications, advocacy and fundraising',
-      what: "Good work dies quietly if nobody hears about it. Comms, advocacy and fundraising teams make people care, whether that's a donor, a minister or someone scrolling on their phone at midnight.",
+      lane: 'Communications, campaigns and fundraising',
+      what: "Good work dies quietly if nobody hears about it. Comms, campaigns and fundraising teams make people care and give, whether that's a foundation, a donor or someone scrolling on their phone at midnight.",
       real: "Everyone thinks they can do comms, so show, don't tell. A portfolio of posts, videos or a campaign you ran (even for a friend's business) beats any certificate.",
-      student: ['Communications Assistant', 'Social Media Officer', 'Advocacy Intern'],
-      senior: ['Communications Officer', 'Advocacy Manager', 'Fundraising and Partnerships Manager'],
+      student: ['Communications Assistant', 'Social Media Officer', 'Fundraising Assistant'],
+      senior: ['Communications Officer', 'Campaigns Manager', 'Fundraising and Partnerships Manager', 'Proposal Writer'],
       bring: 'Marketers, journalists, designers, PR people and content creators.',
     },
     health: {
       icon: 'health', name: 'The Health Hero', q: 'health',
-      lane: 'Global health · Health NGOs and agencies',
-      what: "You care about people not dying of things we already know how to treat. Amref, Partners In Health, MSF and Village Health Works run clinics, vaccination drives, nutrition programmes and the systems behind them.",
-      real: "You don't have to be a doctor. Health programmes need managers, data people, logisticians and community workers just as much as clinicians.",
+      lane: 'Global health · Clinical, public health and nutrition',
+      what: "You care about people not dying of things we already know how to treat. Amref, Partners In Health and Village Health Works run clinics, vaccination drives, nutrition and clean water programmes, and the systems behind them.",
+      real: "You don't have to be a doctor, but health training is your edge: nursing, public health, nutrition or pharmacy. Rather manage health projects than deliver them? The Programme Engine is your way in.",
       student: ['Community Health Officer', 'Health Programme Assistant', 'Public Health Intern'],
-      senior: ['Health Programme Manager', 'Clinical Officer', 'Nutrition Specialist', 'Health Systems Advisor'],
+      senior: ['Public Health Specialist', 'Clinical Officer', 'Nutrition Specialist', 'Health Systems Advisor'],
       bring: 'Nurses, doctors, pharmacists, lab scientists and public health grads.',
     },
     earth: {
       icon: 'earth', name: 'The Earth Fixer', q: 'climate',
       lane: 'Climate, environment and agriculture',
-      what: "Climate change hits African farmers first, and you want to do something about it. Clean energy, conservation, climate finance, and helping farmers grow more with less. SNV, AFD and One Acre Fund all hire here.",
+      what: "Climate change hits African farmers first, and you want to do something about it. Clean energy, conservation, climate finance, and helping farmers grow more with less. SNV, AFD and IUCN all hire here.",
       real: "\"Climate\" on its own is a crowded CV line. Pair it with something practical like agriculture, finance or engineering and you'll stand out.",
       student: ['Climate Intern', 'Agronomy Assistant', 'Environmental Officer'],
       senior: ['Climate Finance Specialist', 'Agriculture Advisor', 'Renewable Energy Engineer'],
@@ -92,20 +92,20 @@
     },
     rights: {
       icon: 'rights', name: 'The Rights Defender', q: 'rights',
-      lane: 'Human rights, justice and policy',
-      what: "You want to change the rules, not just work around them. Human rights, legal aid and policy organisations push governments to do better, and protect people when they don't. Think Human Rights Watch and AWID.",
+      lane: 'Human rights, gender, justice and policy',
+      what: "You want to change the rules, not just work around them. Human rights, gender, legal aid and policy organisations push governments to do better, and protect people when they don't. Think Human Rights Watch, AWID and Equality Now.",
       real: "There are fewer of these jobs and they're competitive, so most people get in through research, legal aid or a fellowship first. Check the fellowships on afrorama.",
-      student: ['Research Assistant', 'Legal Intern', 'Policy Fellow'],
-      senior: ['Legal Advisor', 'Policy Analyst', 'Advocacy Lead'],
+      student: ['Paralegal', 'Legal Intern', 'Policy Fellow'],
+      senior: ['Legal Advisor', 'Policy Analyst', 'Gender Advisor', 'Policy Advocacy Lead'],
       bring: 'Lawyers, political scientists, journalists, and anyone who has worked in government.',
     },
     education: {
       icon: 'education', name: 'The Educator', q: 'education',
       lane: 'Education · Schools, edtech and NGOs',
-      what: "You believe the next generation should get a better deal than the last. Education organisations train teachers, run schools in hard places and build learning tools. Teaching at the Right Level Africa and NRC both hire here.",
+      what: "You believe the next generation should get a better deal than the last. Education organisations train teachers, run schools in hard places and build learning tools. Teaching at the Right Level Africa and Educate! both hire here.",
       real: "Classroom experience counts for a lot. If you've taught, even for one year, put it at the top of your CV.",
-      student: ['Education Assistant', 'Teaching Fellow', 'Programme Intern'],
-      senior: ['Education Programme Manager', 'Teacher Trainer', 'Curriculum Specialist'],
+      student: ['Education Assistant', 'Teaching Fellow', 'Teaching Assistant'],
+      senior: ['Education Specialist', 'Teacher Trainer', 'Curriculum Specialist'],
       bring: 'Teachers, tutors, trainers and edtech people.',
     },
   };
@@ -128,43 +128,44 @@
       q: s => s === 'student' ? 'What are you studying (or what did you study)?' : "What's your background?",
       two: true,
       opts: [
-        { t: 'Business, finance or economics', p: { money: 3 } },
+        { t: 'Business, finance or economics', p: { money: 3, evidence: 1 } },
         { t: 'Marketing, media or journalism', p: { story: 3 } },
         { t: 'Health, medicine or nursing', p: { health: 3 } },
         { t: 'Engineering, agriculture or environment', p: { earth: 3 } },
         { t: 'Law, politics or international relations', p: { rights: 3 } },
         { t: 'Education or teaching', p: { education: 3 } },
         { t: 'Maths, stats, data or tech', p: { evidence: 3, builder: 1 } },
-        { t: 'Social sciences, or something else', p: { programme: 2, field: 1 } },
+        { t: 'Social sciences, or something else', p: { programme: 3, field: 1 } },
       ],
     },
     {
       q: 'Be honest. How do you feel about spreadsheets?',
       opts: [
-        { i: 'heart', t: 'Love them. I colour-code.', p: { evidence: 2, money: 2 } },
-        { i: 'thumb', t: 'Fine, if they help me get things done', p: { programme: 2, builder: 1 } },
-        { i: 'neutral', t: "I'll cope", p: { health: 1, education: 1, rights: 1 } },
-        { i: 'no', t: 'Please don’t make me', p: { field: 2, story: 2 } },
+        { i: 'heart', t: 'Love them. I colour-code.', p: { evidence: 1, money: 1 } },
+        { i: 'thumb', t: 'Fine, if they help me get things done', p: { programme: 2 } },
+        { i: 'neutral', t: "I'll cope", p: { health: 1, education: 1, earth: 1 } },
+        { i: 'no', t: 'Please don’t make me', p: { field: 2, story: 1 } },
       ],
     },
     {
       q: 'Pick your ideal Tuesday.',
       two: true,
       opts: [
-        { i: 'pin', t: 'Out in a community, boots on', p: { field: 2, health: 1, earth: 1 } },
+        { i: 'pin', t: 'Out in a community, boots on', p: { field: 2, health: 2 } },
         { i: 'programme', t: 'Running the plan and keeping everyone on track', p: { programme: 2 } },
         { i: 'pitch', t: 'Pitching an idea to someone with money', p: { builder: 2, money: 1 } },
         { i: 'camera', t: 'Writing, filming or posting', p: { story: 2 } },
         { i: 'document', t: 'Reading a new law and arguing about it', p: { rights: 2 } },
         { i: 'people', t: 'Running a workshop or a class', p: { education: 2 } },
+        { i: 'seedling', t: 'Outdoors, on a farm or in a forest', p: { earth: 2 } },
       ],
     },
     {
       q: 'A truck of supplies is stuck at a border. You…',
       opts: [
         { t: 'Get on the phone and sort it out', p: { field: 2 } },
-        { t: 'Rework the plan and the budget', p: { programme: 1, money: 1 } },
-        { t: 'Write the update for donors before they ask', p: { story: 2 } },
+        { t: 'Rework the plan and the budget', p: { programme: 2, money: 1 } },
+        { t: 'Write the update for donors before they ask', p: { story: 1, programme: 1 } },
         { t: 'Ask why that border rule exists in the first place', p: { rights: 2 } },
         { t: 'Find a faster route, then a business in it', p: { builder: 2 } },
         { t: 'Start counting how often this happens', p: { evidence: 2 } },
@@ -181,18 +182,19 @@
         { t: 'Talented people with no jobs', p: { builder: 2, money: 1 } },
         { t: 'Corruption and rights being ignored', p: { rights: 3 } },
         { t: 'Wars and crises pushing people from home', p: { field: 3 } },
-        { t: "Money spent on things that don't work", p: { evidence: 3 } },
+        { t: "Money spent on things that don't work", p: { evidence: 2, money: 1 } },
         { t: "Nobody hearing about the good work", p: { story: 3 } },
       ],
     },
     {
       q: 'Big organisation or startup?',
       opts: [
-        { i: 'columns', t: 'UN or a big international NGO. I like a pension.', p: { field: 1, programme: 1, rights: 1, health: 1 } },
+        { i: 'columns', t: 'UN or a big international NGO. I like a pension.', p: { field: 1, programme: 1, health: 1 } },
         { i: 'house', t: 'A local NGO, close to the community', p: { education: 1, health: 1, programme: 1 } },
         { i: 'builder', t: 'A startup. Chaos, equity, let’s go.', p: { builder: 3, earth: 1 } },
         { i: 'money', t: 'A funder or investor, deciding where money goes', p: { money: 3 } },
         { i: 'flask', t: 'A research group or think tank', p: { evidence: 2, rights: 1 } },
+        { i: 'briefcase', t: 'A consulting firm, advising lots of organisations', p: { evidence: 2, money: 1 } },
       ],
     },
     {
@@ -342,65 +344,81 @@
     share: SVG('<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>'),
   };
 
-  /* ── Share picture: the design's "My social impact profile is" card ── */
-  async function makeShareCard(P) {
+  /* ── Share picture: the design's "My social impact profile is" card ──
+     Square (1080) to save and post; wide (1200 x 630) is the link preview
+     that LinkedIn and Facebook show (assets/share/{key}.png). */
+  const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+  async function makeShareCard(P, wide = false) {
     try {
-      const W = 1080, PAD = 88, INK = '#1A1A1A';
-      const c = document.createElement('canvas'); c.width = W; c.height = W;
+      const W = wide ? 1200 : 1080, H = wide ? 630 : 1080, PAD = wide ? 64 : 88, INK = '#1A1A1A';
+      const k = wide ? 0.62 : 1;                       // type scale for the wide card
+      const c = document.createElement('canvas'); c.width = W; c.height = H;
       const g = c.getContext('2d');
-      await Promise.all(['800 104px Inter', '600 34px Inter', 'italic 700 104px "Playfair Display"'].map(f => document.fonts.load(f).catch(() => {})));
-      g.fillStyle = '#FFE400'; g.fillRect(0, 0, W, W);
+      await Promise.all(['800 104px Inter', '600 34px Inter', '400 34px Inter', 'italic 700 104px "Playfair Display"'].map(f => document.fonts.load(f).catch(() => {})));
+      g.fillStyle = '#FFE400'; g.fillRect(0, 0, W, H);
       g.fillStyle = INK; g.textBaseline = 'alphabetic';
-      g.font = '800 30px Inter'; g.fillText('afrorama', PAD, PAD + 24);
 
-      // Text block sits on the footer; the character sits above it
-      g.font = '600 30px Inter';
-      g.fillText("What's yours? afrorama.org/career-explorer", PAD, W - PAD);
-      g.font = '400 34px Inter';
-      const lines = []; let line = '';
+      // Logo mark, then "afrorama"
+      const logoH = wide ? 40 : 52;
+      try {
+        const logo = await loadImg('/assets/logo-mark-256.png');
+        g.drawImage(logo, PAD, PAD - 6, logoH * logo.width / logo.height, logoH);
+        g.font = `800 ${wide ? 30 : 36}px Inter`;
+        g.fillText('afrorama', PAD + logoH * logo.width / logo.height + 12, PAD - 6 + logoH * 0.78);
+      } catch { g.font = '800 30px Inter'; g.fillText('afrorama', PAD, PAD + 24); }
+
+      const textW = wide ? W - PAD * 2 - 380 : W - PAD * 2;   // the wide card keeps the right side for the character
+      g.font = `600 ${Math.round(30 * (wide ? 0.8 : 1))}px Inter`;
+      g.fillText("What's yours? afrorama.org/career-explorer", PAD, H - PAD);
+      g.font = `400 ${Math.round(34 * k)}px Inter`;
+      const lh = Math.round(46 * k), lines = []; let line = '';
       for (const w of P.lane.split(' ')) {
         const t = line ? line + ' ' + w : w;
-        if (g.measureText(t).width > W - PAD * 2 && line) { lines.push(line); line = w; } else line = t;
+        if (g.measureText(t).width > textW && line) { lines.push(line); line = w; } else line = t;
       }
       if (line) lines.push(line);
-      let y = W - PAD - 76 - (lines.length - 1) * 46;
-      lines.forEach((l, i) => g.fillText(l, PAD, y + i * 46));
+      const y = H - PAD - Math.round(76 * k) - (lines.length - 1) * lh;
+      lines.forEach((l, i) => g.fillText(l, PAD, y + i * lh));
 
       const [first, ...rest] = P.name.split(' ');
       const lead = first + ' ', tail = rest.join(' ');
-      let size = 104, wLead = 0, wTail = 0;
-      for (; size > 56; size -= 4) {
+      let size = Math.round(104 * (wide ? 0.8 : 1)), wLead = 0, wTail = 0;
+      for (; size > 40; size -= 4) {
         g.font = `800 ${size}px Inter`; wLead = g.measureText(lead).width;
         g.font = `italic 700 ${size}px "Playfair Display"`; wTail = g.measureText(tail).width + size * 0.32;
-        if (wLead + wTail <= W - PAD * 2) break;
+        if (wLead + wTail <= textW) break;
       }
-      const base = y - 70;
+      const base = y - Math.round(70 * k);
       g.font = `800 ${size}px Inter`; g.fillText(lead, PAD, base);
       const hx = PAD + wLead;
       g.fillStyle = '#fff'; g.beginPath();
       g.roundRect ? g.roundRect(hx, base - size * 0.86, wTail, size * 1.1, size * 0.16) : g.rect(hx, base - size * 0.86, wTail, size * 1.1);
       g.fill();
       g.fillStyle = INK; g.font = `italic 700 ${size}px "Playfair Display"`; g.fillText(tail, hx + size * 0.16, base);
-      g.font = '600 34px Inter';
-      const kick = base - size - 36;
+      g.font = `600 ${Math.round(34 * k)}px Inter`;
+      const kick = base - size - Math.round(36 * k);
       g.fillText('My social impact profile is', PAD, kick);
 
-      // Character in a white circle, centred in the space above
-      const top = PAD + 60, bottom = kick - 34 - 30;
-      const R = Math.min(180, (bottom - top) / 2), cx = PAD + R, cy = top + (bottom - top) / 2;
+      // Character in a white circle: above the text (square) or on the right (wide)
+      let R, cx, cy;
+      if (wide) { R = 165; cx = W - PAD - R; cy = H / 2 + 10; }
+      else {
+        const top = PAD + 80, bottom = kick - 64;
+        R = Math.min(180, (bottom - top) / 2); cx = PAD + R; cy = top + (bottom - top) / 2;
+      }
       g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
       g.lineWidth = 3; g.strokeStyle = INK; g.stroke();
       const svg = (window.CE_CHAR ? window.CE_CHAR(P.icon) : '').replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"');
       if (svg) {
-        const img = new Image();
-        img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        await img.decode();
+        const img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg));
         const d = R * 2 * 0.89;
         g.drawImage(img, cx - d / 2, cy - d / 2, d, d);
       }
       return await new Promise(res => c.toBlob(res, 'image/png'));
     } catch (e) { return null; }
   }
+  // Used once to make the link-preview pictures in assets/share/
+  window.CE_SHARE_CARD = (key, wide) => PERSONAS[key] ? makeShareCard(PERSONAS[key], wide) : Promise.resolve(null);
 
   /* ── Render a result ───────────────────────────────────────── */
   async function renderResult(key, s, second, fromQuiz) {
@@ -410,12 +428,12 @@
     const known = !!s;                      // false when opened from a shared link
     const rolesTitle = !known ? 'Typical roles' : isStudent ? 'Your first job might be' : s === 'early' ? 'Roles to aim for next' : 'Roles at your level';
     const roles = !known ? [...P.student.slice(0, 2), ...P.senior.slice(0, 2)] : isStudent ? P.student : P.senior;
-    const shareUrl = `${SITE}/career-explorer?r=${key}`;
+    const shareUrl = `${SITE}/career-explorer/r/${key}`;   // has this result's own link preview (api/ce-share.js)
     const shareText = `This is my result: my social impact profile is ${P.name}. What's yours?`;
 
     $('ce-card-inner').innerHTML = `
       <div class="ce-result-head">
-        <div class="ce-result-kicker">${fromQuiz ? 'You are' : 'Career explorer result'}</div>
+        <div class="ce-result-kicker">${fromQuiz ? 'You are' : '<em>Result</em>'}</div>
         <div class="ce-result-name"><span class="ce-char ce-char-lg" aria-hidden="true">${window.CE_CHAR ? window.CE_CHAR(P.icon) : window.CE_ICON(P.icon)}</span> <span class="ce-result-name-text">${esc(P.name)}</span></div>
         <div class="ce-result-lane">${esc(P.lane)}</div>
       </div>

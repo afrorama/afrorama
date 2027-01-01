@@ -2,6 +2,10 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/career-explorer/r/:key",
+      "destination": "/api/ce-share?r=:key"
+    },
+    {
       "source": "/employers",
       "destination": "/api/employers"
     },

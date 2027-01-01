@@ -11,7 +11,7 @@ function page({ title, description, canonical, robots, body, ld, ogTitle, css = 
 <html lang="en">
 <head>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-2VQCQTDVQG"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2VQCQTDVQG");</script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());/(^|\.)afrorama\.org$/.test(location.hostname)&&gtag('config','G-2VQCQTDVQG');</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">

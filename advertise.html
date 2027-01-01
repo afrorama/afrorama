@@ -7,7 +7,7 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag("js", new Date());
-    gtag("config", "G-2VQCQTDVQG");
+    /(^|\.)afrorama\.org$/.test(location.hostname)&&gtag('config','G-2VQCQTDVQG');
   </script>
   <meta charset="UTF-8">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/auth.css">
   <style>
     .adv-wrap { max-width: 1200px; margin: 0 auto; padding: 48px 24px 80px; }
     .adv-intro { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: start; margin-bottom: 48px; }
@@ -277,11 +277,11 @@
   </div>
 </footer>
 
-<script src="js/supabase.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/main.js"></script>
-<script src="js/stripe.js"></script>
-<script src="js/sponsor.js"></script>
-<script src="js/advertise.js"></script>
+<script src="/js/supabase.js"></script>
+<script src="/js/auth.js"></script>
+<script src="/js/main.js"></script>
+<script src="/js/stripe.js"></script>
+<script src="/js/sponsor.js"></script>
+<script src="/js/advertise.js"></script>
 </body>
 </html>
