@@ -13,6 +13,28 @@
 
   let user, profile;
 
+  // Career explorer result, shown as their picture (names as in js/career-explorer.js)
+  const CHANGEMAKERS = {
+    programme: 'The Programme Engine', field: 'The Field Operator', evidence: 'The Evidence Nerd',
+    money: 'The Money Mover', builder: 'The Builder', story: 'The Storyteller', health: 'The Health Hero',
+    earth: 'The Earth Fixer', rights: 'The Rights Defender', education: 'The Educator',
+  };
+  function renderChangemaker() {
+    let key = profile.changemaker;
+    if (!key) { try { key = localStorage.getItem('afrorama_changemaker'); } catch (e) {} }
+    const link = $('acct-changemaker');
+    if (!CHANGEMAKERS[key]) {
+      link.hidden = false;
+      $('acct-cm-name').textContent = 'Find out yours';
+      $('acct-cm-pic').innerHTML = '?';
+      link.querySelector('.acct-cm-link').textContent = 'Take the 2-minute quiz';
+      return;
+    }
+    link.hidden = false;
+    $('acct-cm-name').textContent = CHANGEMAKERS[key];
+    if (window.AfroramaChangemaker) window.AfroramaChangemaker.show($('acct-cm-pic'), key);
+  }
+
   async function init() {
     user = await Auth.requireAuth('/auth');
     if (!user) return;
@@ -25,6 +47,7 @@
     $('acct-email-2').textContent = user.email || '';
     if (new URLSearchParams(location.search).get('setup') === '1') $('setup-banner').hidden = false;
 
+    renderChangemaker();
     renderScore();
     renderBank();
     renderSaved();

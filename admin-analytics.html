@@ -69,6 +69,18 @@
       <!-- Headline stats -->
       <div class="stat-row" id="stat-row"></div>
 
+      <!-- Career explorer results -->
+      <div class="section-card">
+        <div class="section-head">Career explorer: changemaker results <select id="quiz-days" aria-label="Period" style="margin-left:10px;font:inherit;font-size:.8rem;"><option value="3650">All time</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select></div>
+        <div class="section-body">
+          <table id="table-quiz">
+            <thead><tr><th>Profile</th><th>People</th><th>Share</th><th>Students</th><th>Early career</th><th>Switchers</th><th>In social impact</th></tr></thead>
+            <tbody><tr><td colspan="7">Loading…</td></tr></tbody>
+          </table>
+          <p class="note" id="quiz-note">Counted since the results started being saved (1 January 2027). Signed-in people's latest result is also their profile picture.</p>
+        </div>
+      </div>
+
       <!-- Two columns: top listings + top sources -->
       <div class="two-col">
         <div class="section-card">
@@ -155,7 +167,38 @@
    'BR:Brazil','CO:Colombia','MX:Mexico','AR:Argentina','HT:Haiti','AU:Australia',
   ].forEach(s => { const [id, name] = s.split(':'); countryName[id] = name; });
 
+  const CHANGEMAKERS = {
+    programme: 'The Programme Engine', field: 'The Field Operator', evidence: 'The Evidence Nerd',
+    money: 'The Money Mover', builder: 'The Builder', story: 'The Storyteller', health: 'The Health Hero',
+    earth: 'The Earth Fixer', rights: 'The Rights Defender', education: 'The Educator',
+  };
+  async function loadQuiz() {
+    const days = document.getElementById('quiz-days').value;
+    const tbody = document.querySelector('#table-quiz tbody');
+    try {
+      const res = await fetch(`${SUPA_URL}/rest/v1/rpc/career_quiz_stats`, {
+        method: 'POST',
+        headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_days: Number(days) }),
+      });
+      if (!res.ok) throw new Error(res.status);
+      const rows = await res.json();
+      const by = {};
+      rows.forEach(r => { const b = by[r.result] = by[r.result] || { total: 0 }; b.total += r.people; b[r.stage] = (b[r.stage] || 0) + r.people; });
+      const all = Object.values(by).reduce((a, b) => a + b.total, 0);
+      const keys = Object.keys(CHANGEMAKERS).sort((a, b) => (by[b]?.total || 0) - (by[a]?.total || 0));
+      tbody.innerHTML = all ? keys.map(k => { const b = by[k] || { total: 0 };
+        return `<tr><td>${esc(CHANGEMAKERS[k])}</td><td><strong>${b.total}</strong></td><td>${all ? Math.round(b.total / all * 100) : 0}%</td><td>${b.student || 0}</td><td>${b.early || 0}</td><td>${b.switcher || 0}</td><td>${b.insider || 0}</td></tr>`; }).join('')
+        + `<tr><td><strong>Total</strong></td><td><strong>${all}</strong></td><td colspan="5"></td></tr>`
+        : '<tr><td colspan="7">No results saved yet.</td></tr>';
+    } catch (e) {
+      tbody.innerHTML = '<tr><td colspan="7">Could not load results. Has supabase/career-quiz.sql been run?</td></tr>';
+    }
+  }
+  document.getElementById('quiz-days').addEventListener('change', loadQuiz);
+
   async function loadData() {
+    loadQuiz();
     const res = await fetch(
       `${SUPA_URL}/rest/v1/listings?select=id,title,organisation,source,country,deadline,apply_clicks,paid_listing,payment_confirmed,created_at&order=apply_clicks.desc`,
       { headers: { apikey: ANON_KEY, Authorization: `Bearer ${ANON_KEY}` } }
